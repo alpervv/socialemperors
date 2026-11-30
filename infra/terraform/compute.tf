@@ -96,6 +96,14 @@ resource "google_project_iam_member" "vm" {
   member   = google_service_account.vm.member
 }
 
+# Player saves live on their own disk, so replacing the VM does not delete them.
+resource "google_compute_disk" "redis_data" {
+  name       = "${var.name}-redis-data"
+  zone       = var.zone
+  size       = 10
+  depends_on = [google_project_service.api]
+}
+
 resource "google_compute_instance" "redis" {
   name                      = "${var.name}-redis"
   zone                      = var.zone
@@ -103,13 +111,23 @@ resource "google_compute_instance" "redis" {
   tags                      = ["redis"]
   desired_status            = var.redis_running ? "RUNNING" : "TERMINATED"
   allow_stopping_for_update = true
-  metadata_startup_script   = file("${path.module}/startup/redis.sh")
+
+  # Not metadata_startup_script: changing that argument replaces the VM.
+  # An edited script runs at the next boot.
+  metadata = {
+    startup-script = file("${path.module}/startup/redis.sh")
+  }
 
   boot_disk {
     initialize_params {
       image = "debian-cloud/debian-12"
       size  = 10
     }
+  }
+
+  attached_disk {
+    source      = google_compute_disk.redis_data.id
+    device_name = "redis-data" # startup/redis.sh finds it as /dev/disk/by-id/google-redis-data
   }
 
   network_interface {
