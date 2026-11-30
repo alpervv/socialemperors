@@ -59,6 +59,33 @@ resource "google_storage_bucket_iam_member" "avatar_write" {
   member = google_service_account.fn["avatar"].member
 }
 
+# Game pods upload profile pictures as this account, through Workload Identity.
+# The Kubernetes service account must be named local.upload_ksa in namespace local.k8s_namespace,
+# with the annotation iam.gke.io/gcp-service-account set to the game_service_account output.
+locals {
+  k8s_namespace = "default"
+  upload_ksa    = "village"
+}
+
+resource "google_service_account" "game" {
+  account_id = "${var.name}-game"
+  depends_on = [google_project_service.api]
+}
+
+resource "google_service_account_iam_member" "game_workload_identity" {
+  service_account_id = google_service_account.game.name
+  role               = "roles/iam.workloadIdentityUser"
+  member             = "serviceAccount:${var.project_id}.svc.id.goog[${local.k8s_namespace}/${local.upload_ksa}]"
+  depends_on         = [google_container_cluster.main] # the cluster creates the identity pool
+}
+
+# objectUser, not objectCreator: a second upload overwrites the first, and objectCreator cannot overwrite.
+resource "google_storage_bucket_iam_member" "game_uploads" {
+  bucket = google_storage_bucket.bucket["uploads"].name
+  role   = "roles/storage.objectUser"
+  member = google_service_account.game.member
+}
+
 # Cloud Storage publishes the upload events that Eventarc delivers.
 data "google_storage_project_service_account" "gcs" {
   depends_on = [google_project_service.api]

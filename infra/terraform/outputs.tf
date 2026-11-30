@@ -17,3 +17,7 @@ output "static_bucket" {
 output "uploads_bucket" {
   value = google_storage_bucket.bucket["uploads"].name
 }
+
+output "game_service_account" {
+  value = google_service_account.game.email
+}
