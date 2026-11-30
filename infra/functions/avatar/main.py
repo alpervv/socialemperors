@@ -3,8 +3,9 @@ import os
 import re
 
 import functions_framework
+from google.api_core.exceptions import NotFound
 from google.cloud import storage
-from PIL import Image, ImageOps, UnidentifiedImageError
+from PIL import Image, ImageOps
 
 MAX_BYTES = 5 * 1024 * 1024
 MAX_PIXELS = 20_000_000
@@ -35,11 +36,17 @@ def resize(event):
         print(f"rejected upload name={name!r} size={size}")
         return
     client = storage.Client()
-    data = client.bucket(event.data["bucket"]).blob(name).download_as_bytes()
+    try:
+        data = client.bucket(event.data["bucket"]).blob(name).download_as_bytes()
+    except NotFound:
+        print(f"upload is gone name={name!r}")
+        return
+    # Pillow raises many exception types on corrupt files (SyntaxError, zlib.error, ...), and
+    # decoding the same bytes again cannot succeed, so any failure here is permanent.
     try:
         avatar = make_avatar(data)
-    except (UnidentifiedImageError, Image.DecompressionBombError, ValueError, OSError) as e:
-        print(f"rejected image name={name!r}: {e}")
+    except Exception as e:
+        print(f"rejected image name={name!r}: {type(e).__name__}: {e}")
         return
     blob = client.bucket(os.environ["OUTPUT_BUCKET"]).blob(target)
     blob.cache_control = "public, max-age=60"
