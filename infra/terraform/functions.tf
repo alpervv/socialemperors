@@ -19,6 +19,7 @@ data "archive_file" "fn" {
   for_each    = toset(["avatar", "error_reports"])
   type        = "zip"
   source_dir  = "${path.module}/../functions/${each.key}"
+  excludes    = ["__pycache__", "**/__pycache__/**"] # running a function locally must not change its zip
   output_path = "${path.module}/.build/${each.key}.zip"
 }
 
