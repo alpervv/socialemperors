@@ -100,6 +100,7 @@ resource "google_project_iam_member" "vm" {
 resource "google_compute_disk" "redis_data" {
   name       = "${var.name}-redis-data"
   zone       = var.zone
+  type       = "pd-balanced" # pd-standard at 10 GiB allows only 15 write IOPS and 1.2 MiB/s
   size       = 10
   depends_on = [google_project_service.api]
 }
@@ -122,6 +123,7 @@ resource "google_compute_instance" "redis" {
     initialize_params {
       image = "debian-cloud/debian-12"
       size  = 10
+      type  = "pd-balanced"
     }
   }
 
