@@ -3,16 +3,9 @@ resource "google_storage_bucket" "bucket" {
   name                        = "${var.project_id}-${each.key}"
   location                    = var.region
   uniform_bucket_level_access = true
-  public_access_prevention    = each.key == "static" && var.static_public ? "inherited" : "enforced"
+  public_access_prevention    = "enforced" # the load balancer reads the static bucket with its own service account
   force_destroy               = true
   depends_on                  = [google_project_service.api]
-}
-
-resource "google_storage_bucket_iam_member" "static_public" {
-  count  = var.static_public ? 1 : 0
-  bucket = google_storage_bucket.bucket["static"].name
-  role   = "roles/storage.objectViewer"
-  member = "allUsers"
 }
 
 data "archive_file" "fn" {

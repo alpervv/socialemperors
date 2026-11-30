@@ -62,12 +62,6 @@ variable "locust_enabled" {
   default     = false
 }
 
-variable "static_public" {
-  description = "Public read on the static bucket. Off by default: turn it on only for files you have the right to publish."
-  type        = bool
-  default     = false
-}
-
 variable "error_reports_public" {
   description = "Let the load balancer call the error-report function without authentication (grants allUsers, which an org policy may block)."
   type        = bool
