@@ -21,7 +21,7 @@ resource "google_container_cluster" "main" {
 
   # GKE creates this pool, then removes it in favor of the one below.
   node_config {
-    machine_type    = var.machine_type
+    machine_type    = var.node_machine_type
     disk_size_gb    = 30
     disk_type       = "pd-standard"
     service_account = google_service_account.node.email
@@ -57,6 +57,11 @@ resource "google_container_node_pool" "game" {
   location   = var.zone
   node_count = var.node_max == 0 ? 0 : null
 
+  # Without this the pool starts empty: GKE does not raise a pool to its minimum on its own.
+  # The same is true when leaving node_max = 0. Pending pods bring nodes back, but for an exact count run
+  #   gcloud container clusters resize NAME --node-pool game --num-nodes 2 --zone ZONE
+  initial_node_count = var.node_max == 0 ? null : var.node_min
+
   dynamic "autoscaling" {
     for_each = var.node_max == 0 ? [] : [1]
     content {
@@ -72,7 +77,7 @@ resource "google_container_node_pool" "game" {
   }
 
   node_config {
-    machine_type    = var.machine_type
+    machine_type    = var.node_machine_type
     disk_size_gb    = 30
     disk_type       = "pd-standard"
     service_account = google_service_account.node.email
@@ -81,6 +86,11 @@ resource "google_container_node_pool" "game" {
     workload_metadata_config {
       mode = "GKE_METADATA"
     }
+  }
+
+  # Only used at creation. Any later change would replace the pool.
+  lifecycle {
+    ignore_changes = [initial_node_count]
   }
 }
 
@@ -108,7 +118,7 @@ resource "google_compute_disk" "redis_data" {
 resource "google_compute_instance" "redis" {
   name                      = "${var.name}-redis"
   zone                      = var.zone
-  machine_type              = var.machine_type
+  machine_type              = var.redis_machine_type
   tags                      = ["redis"]
   desired_status            = var.redis_running ? "RUNNING" : "TERMINATED"
   allow_stopping_for_update = true
@@ -148,7 +158,7 @@ resource "google_compute_instance" "locust" {
   count                   = var.locust_enabled ? 1 : 0
   name                    = "${var.name}-locust"
   zone                    = var.zone
-  machine_type            = var.machine_type
+  machine_type            = var.locust_machine_type
   tags                    = ["locust"]
   metadata_startup_script = file("${path.module}/startup/locust.sh")
 

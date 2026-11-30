@@ -19,10 +19,19 @@ variable "name" {
   default = "cmpe48a"
 }
 
-variable "machine_type" {
-  description = "Used by GKE nodes, the Redis VM and the Locust VM."
-  type        = string
-  default     = "e2-standard-2"
+variable "node_machine_type" {
+  type    = string
+  default = "e2-standard-2"
+}
+
+variable "redis_machine_type" {
+  type    = string
+  default = "e2-standard-2"
+}
+
+variable "locust_machine_type" {
+  type    = string
+  default = "e2-standard-2"
 }
 
 variable "node_min" {
@@ -34,6 +43,11 @@ variable "node_max" {
   description = "0 parks the node pool (zero nodes, autoscaling off) between sessions."
   type        = number
   default     = 4
+
+  validation {
+    condition     = var.node_max == 0 || var.node_max >= var.node_min
+    error_message = "node_max must be 0 (parked) or at least node_min."
+  }
 }
 
 variable "redis_running" {
