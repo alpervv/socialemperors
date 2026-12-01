@@ -6,7 +6,39 @@ Team: Alper Vural, İbrahim Fırat Yoğurtçi
 
 We are moving the Social Empires server to Google Cloud and load-testing it with Locust to find where it slows down. The plan for Phase 1: game servers on Kubernetes (GKE), the player database (Redis) on a Compute Engine VM, game files in Cloud Storage, and two Cloud Run functions.
 
-We start from the `nerroth-rewrite` branch of [AcidCaos/socialemperors](https://github.com/AcidCaos/socialemperors), which is the default branch of this fork. Our deployment files and test scripts will be added here as we build them.
+We start from the `nerroth-rewrite` branch of [AcidCaos/socialemperors](https://github.com/AcidCaos/socialemperors), which is the default branch of this fork. Our deployment files are in [`infra`](infra/README.md), which also says how to set everything up from scratch, and the load test is in [`loadtest`](loadtest/locustfile.py).
+
+### What is different from the original
+
+- All player state is in Redis instead of memory and the `saves` folder, so any number of server processes can run at once. Every request that changes state is one transaction: if two requests change the same player, one of them runs again, and a refused or failed request writes nothing.
+- Every process builds the same shop and event config, based on UTC time.
+- The server runs in a container with gunicorn, and has `/healthz` and Prometheus metrics (on port 9090).
+- Players can upload a profile picture.
+- The server does not download game files or pictures from other sites anymore. In the cloud, the game files come from Cloud Storage and are not part of the image.
+
+### Running the server
+
+```
+docker network create se
+docker run -d --name se-redis --network se redis:7.0 redis-server --appendonly yes --maxmemory-policy noeviction
+docker build -t se-game .
+docker run -d --name se-game --network se -p 8080:8080 -e REDIS_HOST=se-redis -e SECRET_KEY=change-me se-game
+```
+
+Then open `http://localhost:8080`. Without Docker, `pip install -r requirements.txt` and `python server.py` work as before, but they need a Redis on `127.0.0.1:6379` (or set `REDIS_HOST`). In this mode the game files are read from the `assets` folder.
+
+| Variable | Default | |
+| --- | --- | --- |
+| `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | where the player state is |
+| `SECRET_KEY` | none, required | signs the login cookies, must be the same everywhere |
+| `WEB_CONCURRENCY`, `WEB_THREADS` | `1`, `4` | worker processes, threads in each |
+| `UPLOADS_BUCKET` | none | bucket for uploaded pictures, uploads are off without it |
+| `PUBLIC_ORIGIN` | address in the request | address players use, such as `http://203.0.113.10` |
+| `METRICS_PORT` | `9090` | the only port that answers `/metrics` |
+| `TXN_MAX_ATTEMPTS` | `12` | attempts before a request gives up with 503 |
+| `LOG_LEVEL` | `INFO` | |
+
+Saves made with the original server can be copied into Redis with `python tools/import_saves.py saves`.
 
 The original project README continues below.
 

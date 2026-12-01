@@ -1,0 +1,146 @@
+# Running the game on Google Cloud
+
+| | |
+|---|---|
+| `terraform/` | the network, the cluster, the Redis VM, the Locust VM, the buckets, the functions, the load balancer, the dashboard |
+| `k8s/` | the four server groups. `template` is one group, `base` is all four, `setups` has the six test setups |
+| `functions/` | the code of the two functions |
+| `deploy.sh` | builds the image and puts the game on the cluster |
+| `upload_assets.sh` | copies the game files to the static bucket |
+| `loadtest.sh` | runs one load test |
+| `seed_players.sh` | puts the load test's players into the database |
+
+Everything from `terraform apply` on costs money: about $0.27 an hour with two nodes, Redis and the load balancer, and
+$0.52 with four nodes and the Locust VM.
+
+## What you need
+
+A Google Cloud project with billing, and `gcloud`, `terraform` (1.9 or newer), `kubectl`, `gke-gcloud-auth-plugin` and
+`openssl`. Cloud Shell has all of them. On Windows, use Git Bash.
+
+```
+gcloud auth login
+gcloud auth application-default login
+```
+
+The project needs a quota of 12 vCPUs (`CPUS_ALL_REGIONS`): four nodes, Redis and Locust.
+
+## Setting it up
+
+**1. The bucket for Terraform's state.** Once, by hand:
+
+```
+gcloud storage buckets create gs://PROJECT_ID-tfstate --project PROJECT_ID --location europe-west1 \
+  --uniform-bucket-level-access --public-access-prevention
+gcloud storage buckets update gs://PROJECT_ID-tfstate --versioning
+```
+
+**2. Everything but the load balancer.** It needs the pods' endpoint groups, which the cluster makes in step 3.
+
+```
+cd infra/terraform
+cp terraform.tfvars.example terraform.tfvars      # and change project_id in it
+terraform init -backend-config=bucket=PROJECT_ID-tfstate
+terraform apply
+```
+
+In a new project, `gcloud services enable compute.googleapis.com cloudresourcemanager.googleapis.com` may be needed
+first. An apply that fails because an API was only just enabled, or because a service account is not known yet, works
+when it is run again.
+
+**3. The game.**
+
+```
+infra/deploy.sh
+```
+
+**4. The load balancer.** Set `lb_enabled = true` in `terraform.tfvars`, then:
+
+```
+cd infra/terraform
+terraform apply
+terraform output url
+```
+
+It takes a few minutes until the address answers. The first apply can fail once on the account
+`service-...@https-lb.iam.gserviceaccount.com`, which Google makes together with the first backend bucket. Run it again.
+
+**5. The game files.** `infra/upload_assets.sh`. The bucket is private and only the load balancer can read it, but
+anyone who has the load balancer's address can get the files through it.
+
+## After a change
+
+`infra/deploy.sh` again. Pods are replaced one by one and no request is lost. `infra/deploy.sh sha256:...` goes back to
+an earlier image, its digest is in Artifact Registry.
+
+## Load tests
+
+Set `locust_enabled = true` and apply. Two minutes later:
+
+```
+infra/loadtest.sh c500-w1-m1
+```
+
+One run takes about 40 minutes, 30 of them under load. The results land in `loadtest/results`, and the first file to
+read is `summary.md`. [The six setups](k8s/setups/README.md) differ in CPU per copy, workers per copy and the most
+copies. Each run starts with new pods, the same 4,000 players in the database and two nodes.
+
+A run has five steps of six minutes. In each step, new players log in for about 200 seconds (1, 2, 4, 5 and 8 per
+second), and afterwards everyone plays: 200, 600, 1,400, 2,400 and 4,000 players. The summary judges the two parts of a
+step separately, because logging in is far more work for the servers than playing.
+
+Afterwards run `infra/deploy.sh` with the last digest (it is in the run's `run.txt`) to have the normal setup back, and
+set `locust_enabled = false`.
+
+The load test also runs from any other machine, as long as its players are in the database:
+
+```
+pip install locust==2.47.0
+locust -f loadtest/locustfile.py --headless --only-summary --processes -1 --host http://ADDRESS
+```
+
+`--processes` does not work on Windows, leave it out there. A slower machine or connection then limits the load, which
+Locust reports as a CPU warning. A run sends each of the 4,000 players about 4 MB, so try it with `--peak 100` first.
+
+`infra/seed_players.sh` puts the players into the database, and `infra/seed_players.sh 0` removes them again. They show
+up in the game's login list like everyone else.
+
+## The dashboard
+
+Cloud Monitoring, Dashboards, `cmpe48a`. From top to bottom: what the players see (load balancer), the game servers
+(copies, CPU, memory, busy workers, database time, transactions), and the database and machines. When the "CPU per
+machine" of the Locust VM is at its limit, the run says nothing about the system.
+
+"Database time per request" is the time a request waits for Redis, as the pod sees it. When the pod itself is out of
+CPU, this goes up too, because the pod is late in reading the answer. It points to the database only when "Redis CPU"
+is high as well.
+
+## Saving money between sessions
+
+In `terraform.tfvars`, then `terraform apply`:
+
+```
+node_max      = 0
+redis_running = false
+```
+
+The game is down, the saves and the address stay. What still costs money is the load balancer ($0.025 an hour) and the
+disks. To come back, remove both lines and apply. If the nodes do not come back on their own:
+
+```
+gcloud container clusters resize cmpe48a --node-pool game --num-nodes 2 --zone europe-west1-b
+```
+
+## Taking it down
+
+In this order, because the cluster made the endpoint groups and has to remove them before it goes away:
+
+```
+terraform -chdir=infra/terraform apply -var lb_enabled=false     # the load balancer
+KUBECONFIG=infra/k8s/.generated/kubeconfig kubectl delete service -l app=game
+gcloud compute network-endpoint-groups list                      # wait until the cmpe48a-... groups are gone
+terraform -chdir=infra/terraform destroy
+gcloud storage rm --recursive gs://PROJECT_ID-tfstate            # the state, last of all
+```
+
+This deletes the players' saves.
