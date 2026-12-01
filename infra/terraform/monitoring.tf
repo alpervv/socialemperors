@@ -128,19 +128,18 @@ locals {
   ]
 }
 
+# Google does not store zeros and empty lists, so they are left out here. Otherwise every plan would show a change.
 resource "google_monitoring_dashboard" "main" {
   dashboard_json = jsonencode({
     displayName = var.name
     mosaicLayout = {
       columns = 48
-      tiles = [for i, chart in local.charts : {
-        xPos   = (i % 3) * 16
-        yPos   = floor(i / 3) * 14
+      tiles = [for i, chart in local.charts : merge({ for k, v in { xPos = (i % 3) * 16, yPos = floor(i / 3) * 14 } : k => v if v != 0 }, {
         width  = 16
         height = 14
         widget = {
           title = chart.title
-          xyChart = {
+          xyChart = merge({
             dataSets = [for set in chart.sets : {
               plotType   = try(set.plot, "LINE")
               targetAxis = try(set.axis, "Y1")
@@ -148,20 +147,19 @@ resource "google_monitoring_dashboard" "main" {
                 prometheusQuery = try(set.promql, null)
                 timeSeriesFilter = try({
                   filter = set.filter
-                  aggregation = {
+                  aggregation = { for k, v in {
                     alignmentPeriod    = "60s"
                     perSeriesAligner   = set.align
                     crossSeriesReducer = set.reduce
                     groupByFields      = set.by
-                  }
+                  } : k => v if try(length(v) > 0, true) }
                 }, null)
               } : k => v if v != null }
             }]
-            yAxis      = { label = chart.unit, scale = "LINEAR" }
-            thresholds = [for value in [chart.target] : { value = value, targetAxis = "Y1" } if value != null]
-          }
+            yAxis = { label = chart.unit, scale = "LINEAR" }
+          }, chart.target == null ? null : { thresholds = [{ value = chart.target, targetAxis = "Y1" }] })
         }
-      }]
+      })]
     }
   })
   depends_on = [google_project_service.api]

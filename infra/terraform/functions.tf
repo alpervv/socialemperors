@@ -129,6 +129,8 @@ resource "google_cloudfunctions2_function" "avatar" {
     google_project_iam_member.fn_avatar_events,
     google_project_iam_member.fn_build,
     google_project_iam_member.gcs_pubsub,
+    # One after the other: a project's first two functions at once both make the same bucket, and one of them fails.
+    google_cloudfunctions2_function.error_reports,
   ]
 }
 
