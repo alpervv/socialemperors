@@ -25,6 +25,7 @@ redis_host=$(output redis_host)
 uploads_bucket=$(output uploads_bucket)
 game_account=$(output game_service_account)
 build_account=$(output build_service_account)
+source_bucket=$(output source_bucket)
 
 generated=infra/k8s/.generated
 mkdir -p "$generated"
@@ -34,8 +35,8 @@ digest=${1:-}
 if [ -z "$digest" ]; then
   image="$repo/game:$(date -u +%Y%m%d-%H%M%S)"
   "$gcloud" builds submit . --project "$project" --config infra/cloudbuild.yaml --substitutions "_IMAGE=$image" \
-    --service-account "$build_account"
-  digest=$("$gcloud" artifacts docker images describe "$image" --project "$project" --format "value(image_summary.digest)")
+    --service-account "$build_account" --gcs-source-staging-dir "gs://$source_bucket/game"
+  digest=$("$gcloud" artifacts docker images describe "$image" --project "$project" --format "value(image_summary.digest)" | tr -d "\r")
 fi
 [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "not an image digest: '$digest'" >&2; exit 1; }
 
@@ -45,7 +46,8 @@ export KUBECONFIG="$PWD/$generated/kubeconfig"
 
 # The key that signs the login cookies. It is made once and exists only in the cluster.
 if ! kubectl get secret game >/dev/null 2>&1; then
-  openssl rand -hex 32 | tr -d '\r\n' | kubectl create secret generic game --from-file=SECRET_KEY=/dev/stdin
+  key=$(openssl rand -hex 32 | tr -d "\r")
+  printf "apiVersion: v1\nkind: Secret\nmetadata:\n  name: game\nstringData:\n  SECRET_KEY: \"%s\"\n" "$key" | kubectl create -f -
 fi
 
 cat > "$generated/kustomization.yaml" <<YAML

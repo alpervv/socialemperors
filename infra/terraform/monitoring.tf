@@ -2,7 +2,8 @@
 # the game servers, then the database and the machines. It is also what the demo video and the report's charts show.
 
 locals {
-  lb_filter  = "resource.type=\"https_lb_rule\" resource.label.url_map_name=\"${var.name}\""
+  # without the requests that did not have the secret path
+  lb_filter  = "resource.type=\"https_lb_rule\" resource.label.url_map_name=\"${var.name}\" resource.label.backend_target_name!=\"${var.name}-nothing\""
   pod_filter = "resource.type=\"k8s_container\" resource.label.cluster_name=\"${var.name}\" resource.label.container_name=\"game\""
   redis      = "resource.type=\"gce_instance\" metadata.system_labels.name=\"${var.name}-redis\""
 

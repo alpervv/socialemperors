@@ -32,4 +32,4 @@ def report(request):
         entry["body"] = redact(request.get_data(as_text=True))
     # One JSON line per report becomes one structured Cloud Logging entry.
     print(json.dumps(entry), flush=True)
-    return "", 204
+    return "", 200

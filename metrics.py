@@ -2,18 +2,18 @@
 
 import os
 
-from prometheus_client import CollectorRegistry, Counter, Gauge, Histogram, REGISTRY, generate_latest, multiprocess
+from prometheus_client import CollectorRegistry, Counter, Gauge, REGISTRY, Summary, generate_latest, multiprocess
 
-_LATENCY = (.002, .005, .01, .025, .05, .1, .2, .3, .5, .75, 1, 2, 5, 10)
-_DB_LATENCY = (.0002, .0005, .001, .002, .005, .01, .025, .05, .1, .5, 1, 5)
+# Times are summaries: count and sum are enough for averages, and the load balancer already measures the percentiles.
+# Managed Prometheus bills per sample, so a histogram would cost more, and one without its buckets is not stored at all.
 
 requests = Counter("game_requests", "Finished requests", ["route", "code"])
-request_seconds = Histogram("game_request_seconds", "Request time", ["route"], buckets=_LATENCY)
+request_seconds = Summary("game_request_seconds", "Request time", ["route"])
 requests_busy = Gauge("game_requests_busy", "Requests being handled now", multiprocess_mode="livesum")
 worker_slots = Gauge("game_worker_slots", "Requests this pod can handle at once", multiprocess_mode="livesum")
 
-redis_seconds = Histogram("game_redis_seconds", "Redis round trip time", ["op"], buckets=_DB_LATENCY)
-redis_request_seconds = Histogram("game_redis_request_seconds", "Time one request spent waiting for Redis", ["route"], buckets=_DB_LATENCY)
+redis_seconds = Summary("game_redis_seconds", "Redis round trip time", ["op"])
+redis_request_seconds = Summary("game_redis_request_seconds", "Time one request spent waiting for Redis", ["route"])
 
 # result: committed, unchanged (nothing to write), rejected (the game refused it), error (an exception),
 # conflict (gave up after too many conflicts), unknown (the connection broke during the commit)
