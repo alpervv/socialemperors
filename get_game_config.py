@@ -1,11 +1,19 @@
+import hashlib
 import json
 import os
 import jsonpatch
 import random
+import threading
 import time
 import datetime
 import logging
 
+# Every process must build the same config, so dates must not depend on the machine's time zone
+os.environ["TZ"] = "UTC"
+if hasattr(time, "tzset"):
+	time.tzset()
+
+import metrics
 from mods import *
 from bundle import MODS_DIR, CONFIG_DIR, CONFIG_PATCH_DIR
 from constants import Constant
@@ -17,7 +25,10 @@ __game_config = json.load(open(os.path.join(CONFIG_DIR, "main.json"), 'r', encod
 __rotation = json.load(open(os.path.join(CONFIG_DIR, "shop_rotation.json"), 'r', encoding='utf-8'))
 __goals = json.load(open(os.path.join(CONFIG_DIR, "goals.json"), 'r', encoding='utf-8'))
 __goals_own_big_tiles = []
-__shop_rotation_refresh = None
+__config_lock = threading.Lock()
+__config_epoch = None
+__config_expires = 0
+__config_hash = None
 __animals = {}
 
 # grab server settings
@@ -124,12 +135,54 @@ def get_item(item_id):
 			return item
 	return None
 
-# config refresh
+# The config depends on the time only through its epoch: the start of the current shop rotation or of the current
+# UTC day, whichever is later. All processes in the same epoch have the same config, no matter when they started.
+def config_epoch(ts):
+	rotation = int(get_server_config()["shop"]["rotation_hours"] * 3600)
+	epoch = max(ts // rotation * rotation, ts // 86400 * 86400)
+	expires = min((ts // rotation + 1) * rotation, (ts // 86400 + 1) * 86400)
+	return epoch, expires
+
+# config refresh, must be called before every request
 def config_refresh(ts):
-	if ts >= __shop_rotation_refresh:
-		apply_shop_rotation(ts, True)
-		refresh_darts(get_game_config(), ts)
-		apply_events(ts)
+	if ts < __config_expires:
+		return
+	with __config_lock:
+		if ts >= __config_expires:
+			_config_rebuild(ts)
+
+def _config_rebuild(ts):
+	global __config_epoch
+	global __config_expires
+	global __config_hash
+
+	epoch, expires = config_epoch(ts)
+	apply_shop_rotation(epoch)
+	refresh_darts(__game_config, epoch)
+	apply_events(epoch)
+
+	if __config_hash:
+		metrics.config_info.labels(__config_hash).set(0)
+	__config_epoch = epoch
+	__config_hash = hashlib.sha256(json.dumps(__game_config, sort_keys=True).encode()).hexdigest()[:16]
+	publish_config_version()
+	log.info(f" [+] Config epoch {epoch}, hash {__config_hash}")
+
+	# last, as other threads go by this
+	__config_expires = expires
+
+# called again in each worker, as metrics do not carry over to a forked process
+def publish_config_version():
+	metrics.config_epoch.set(__config_epoch)
+	metrics.config_info.labels(__config_hash).set(1)
+
+def config_version():
+	return { "epoch": __config_epoch, "hash": __config_hash }
+
+# calls use(config) while no other thread can change the config
+def with_game_config(use):
+	with __config_lock:
+		return use(__game_config)
 
 def _cost_str(t):
 	types = {
@@ -170,15 +223,10 @@ def clear_shop_rotation():
 
 			item["in_store"] = "0"
 
-def apply_shop_rotation(ts, refresh = False):
-	if refresh:
-		log.info(" [+] Refreshing shop rotation...")
-	else:
-		log.info(" [+] Setting up shop rotation...")
+def apply_shop_rotation(ts):
+	log.info(" [+] Setting up shop rotation...")
 
 	clear_shop_rotation()
-
-	_rng = random.getstate()
 
 	__settings = get_server_config()["shop"]
 
@@ -186,16 +234,14 @@ def apply_shop_rotation(ts, refresh = False):
 	seed = ts // seconds_interval
 	next_expiration_ts = (seed + 1) * seconds_interval
 	next_expiration_date = ts_to_date(next_expiration_ts)
-	global __shop_rotation_refresh
-	__shop_rotation_refresh = next_expiration_ts
 	__game_config["globals"]["LIMITED_EDITION_EXPIRATION"] = next_expiration_date
-	random.seed(seed)
+	rng = random.Random(seed)
 	log.info(f" * Shop: RNG seed = {seed}")
 	log.info(f" * Shop: Limited Items will expire on {next_expiration_date}")
 
 	# halloween settings
 	spooktober = __settings["spooktober"]
-	now = datetime.datetime.today()
+	now = datetime.datetime.utcfromtimestamp(ts)
 	is_spooktober = now.month == 10 and now.day == 31
 
 	factions = __rotation["factions"]
@@ -212,7 +258,7 @@ def apply_shop_rotation(ts, refresh = False):
 				
 				all_items.append(item)
 
-		random.shuffle(all_items)
+		rng.shuffle(all_items)
 		max_items = min(len(all_items), max_items)
 		idx = 0
 		while idx < max_items:
@@ -235,7 +281,7 @@ def apply_shop_rotation(ts, refresh = False):
 		log.info(f" * Shop: Enabled {max_items} random things in shop!")
 	else:
 		faction_names = list(factions.keys())
-		random.shuffle(faction_names)
+		rng.shuffle(faction_names)
 		if spooktober:
 			# Remove halloween from rotation, it's always picked for halloween anyway
 			faction_names.remove("Halloween")
@@ -273,8 +319,6 @@ def apply_shop_rotation(ts, refresh = False):
 						continue
 
 					item["in_store"] = "1"
-
-	random.setstate(_rng)
 
 def apply_server_config():
 	__game_config["globals"]["PVP_TIMER_SECONDS"] = int(get_server_config()["pvp"]["time_limit_minutes"] * 60)
@@ -350,16 +394,13 @@ def grab_animals():
 			__animals[str(subcat)].append(int(item["id"]))
 
 # do it
-_ts = int(time.time())
+from darts import refresh_darts
 apply_patches()
 apply_mods()
 check_unit_packs()
-apply_shop_rotation(_ts)
-from darts import refresh_darts
-refresh_darts(__game_config, _ts)
-apply_events(_ts)
 apply_server_config()
 grab_animals()
+config_refresh(int(time.time()))
 
 
 

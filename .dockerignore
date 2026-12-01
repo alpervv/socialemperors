@@ -1,0 +1,14 @@
+*
+!*.py
+!requirements.txt
+!server_config.json
+!config
+!mods
+!stub
+!templates
+!villages
+!tools
+tools/*
+!tools/import_saves.py
+!tools/seed_players.py
+**/__pycache__

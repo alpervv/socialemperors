@@ -16,7 +16,7 @@
 		<!-- SESSION HEADER -->
 		<div id="header" style="width: 760px; margin-top: 50px;">
 			<div id="session" style="float: right;">
-				<p style="display:inline">Logged in as <b>{{save_info.name}}</b> lvl {{save_info.level}} (<a href="/">logout</a>)</p>
+				<p style="display:inline">Logged in as <b>{{save_info.name}}</b> lvl {{save_info.level}} (<a href="/avatar" target="_blank">picture</a>, <a href="/">logout</a>)</p>
 			</div>
 		</div>
 		<br>
@@ -98,14 +98,14 @@
 					style: 'width: 760px; height: 600px; background-color: #669C2C;',
 				});
 				player.load({ // https://ruffle.rs/js-docs/master/interfaces/URLLoadOptions.html
-					url: "http://{{SERVERIP}}:{{PORT}}/default01.static.socialpointgames.com/static/socialempires/flash/SELoader.swf?swftoload=http://{{SERVERIP}}:{{PORT}}/default01.static.socialpointgames.com/static/socialempires/flash/{{GAMEVERSION}}",
+					url: "{{ORIGIN}}/default01.static.socialpointgames.com/static/socialempires/flash/SELoader.swf?swftoload={{ORIGIN}}/default01.static.socialpointgames.com/static/socialempires/flash/{{GAMEVERSION}}",
 					backgroundColor: "#669C2C",
 					allowScriptAccess: false,
 					autoplay: true,
 					
 					parameters: 'spdebug=notnull&brk=0\
-						&staticUrl=http://{{SERVERIP}}:{{PORT}}/default01.static.socialpointgames.com/static/socialempires/&brk=0\
-						&dynamicUrl=http://{{SERVERIP}}:{{PORT}}/dynamic.flash1.dev.socialpoint.es/appsfb/socialempiresdev/srvempires/&brk=0\
+						&staticUrl={{ORIGIN}}/default01.static.socialpointgames.com/static/socialempires/&brk=0\
+						&dynamicUrl={{ORIGIN}}/dynamic.flash1.dev.socialpoint.es/appsfb/socialempiresdev/srvempires/&brk=0\
 						&skiphash12341=notnull&brk=0\
 						&fb_sig_user={{save_info.userid}}&brk=0\
 						&user_key=123456789&brk=0\
@@ -141,7 +141,7 @@
 						&offerBuilding=false&brk=0\
 						{% endif %}&squirrel=0&brk=0\
 						&inviteTournament=0&brk=0\
-						&canvasaddress=http%3A%2F%2F{{SERVERIP}}%3A{{PORT}}%2Fplay&brk=0'
+						&canvasaddress={{ORIGIN_QUOTED}}%2Fplay&brk=0'
 					});
 			</script>
 		</object>

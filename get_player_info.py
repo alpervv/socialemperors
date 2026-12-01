@@ -1,18 +1,22 @@
 import os
 import logging
 from quests import get_quest_map
+import store
 from sessions import *
 from engine import timestamp_now
 from version import save_reset_stuff
 
 log = logging.getLogger('__main__')
 
+# Not only a read: loading your own village also resets market trades, darts, daily bonus and so on.
+@store.transaction("load_village")
 def get_player_info(USERID, player_userid = None, town_id = 0):
 	save = session(USERID)
 	friends = neighbors(USERID)
 
 	if player_userid == USERID:
 		save_reset_stuff(save, True)
+		save_session(USERID, False)
 
 	# player
 	response = {
@@ -28,6 +32,8 @@ def get_player_info(USERID, player_userid = None, town_id = 0):
 
 def get_target_info(userid, town_id = 0):
 	save = get_target_session(userid)
+	if not save:
+		return None
 	pvp_simulate_resources(save, userid, town_id)
 
 	save_reset_stuff(save, False)
@@ -43,12 +49,6 @@ def get_target_info(userid, town_id = 0):
 	}
 	return response
 
-def get_target_pic(userid):
-	save = get_target_session(userid)
-	if not save:
-		return None
-	return save["playerInfo"]["pic"]
-	
 def get_enemy_info(userid, town_id = 0):
 	enemy_id = pvp_enemy(userid, town_id)
 	if not enemy_id:
@@ -73,7 +73,7 @@ def get_pvp_search_result(userid, town_id):
 	if not enemy_id:
 		return None
 
-	save = get_pvp_session(enemy_id)
+	save = get_target_session(enemy_id)
 	pvp_simulate_resources(save, enemy_id, town_id)
 
 	save_reset_stuff(save, False)

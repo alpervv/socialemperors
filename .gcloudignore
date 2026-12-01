@@ -1,0 +1,17 @@
+# What is sent to Cloud Build. The same files as in .dockerignore, so no game files.
+/*
+!/.dockerignore
+!/Dockerfile
+!/*.py
+!/requirements.txt
+!/server_config.json
+!/config/
+!/mods/
+!/stub/
+!/templates/
+!/villages/
+!/tools/
+/tools/*
+!/tools/import_saves.py
+!/tools/seed_players.py
+__pycache__/

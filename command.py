@@ -3,6 +3,8 @@ import logging
 import traceback
 
 from datetime import datetime
+from redis.exceptions import RedisError
+import store
 from sessions import session, save_session
 from op import *
 
@@ -199,6 +201,8 @@ commands = {
 	"end_survival":						cmd_survival_end
 }
 
+# The whole batch is written or none of it, together with any other save it changes.
+@store.transaction("command")
 def command(USERID, data, gameversion, last_town_id):
 	timestamp = data["ts"]
 	first_number = data["first_number"]
@@ -207,12 +211,17 @@ def command(USERID, data, gameversion, last_town_id):
 	publishActions = data["publishActions"]
 	commands = data["commands"]
 
+	if not session(USERID):
+		store.reject()
+		return CMD_STATUS_ERROR
+
 	for i, comm in enumerate(commands):
 		cmd = comm["cmd"]
 		args = comm["args"]
 		status = do_command(USERID, cmd, args, gameversion, last_town_id)
 		if status == CMD_STATUS_ERROR or status == CMD_STATUS_FAIL:
 			# error out on these instantly
+			store.reject()
 			return status
 
 	save_session(USERID) # Save session
@@ -225,6 +234,9 @@ def do_command(USERID, cmd, args, gameversion, last_town_id):
 	if cmd in commands:
 		try:
 			result = commands[cmd](save, cmd, args, gameversion, last_town_id)
+		except RedisError:
+			# not the command's fault, the transaction handles it
+			raise
 		except Exception as err:
 			# traceback.print_exc()
 			return _ERROR(save, cmd, args, err)

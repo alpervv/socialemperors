@@ -1,31 +1,44 @@
+# Player state. Everything that changes lives in Redis, so any process can serve any player:
+#
+#   save:<uid>       a player's save
+#   npc:<uid>        a changed copy of a bundled village, missing until a player attacks it
+#   players          hash: uid -> summary of the save, for the lists that show every player
+#   rank:honor       sorted set: uid by honor points
+#   pvp:level        sorted set: uid by level, to find an opponent
+#   pvp:shield       hash: uid -> time the PvP shield ends
+#   search:<uid>     the opponent found for a player        (single use)
+#   attack:<uid>     the attack a player has started        (single use)
+#   unitpack:<uid>   the unit pack a player has bought      (single use)
+#
+# The shared indexes are written in the same MULTI as the save they come from, but they are never watched.
+
 import json
 import os
 import copy
-import shutil
 import uuid
 import random
 import logging
 import re
-from flask import session
-# from flask_session import SqlAlchemySessionInterface, current_app
 
 log = logging.getLogger('__main__')
 
 # grab server settings
 from server_config import get_server_config
 
+import store
 from version import version_code
 from engine import *
 from version import migrate_loaded_save
 from constants import Constant
 from get_game_config import get_game_config
-from avatars import assign_random_avatar
-from bundle import VILLAGES_DIR, SAVES_DIR, ENEMIES_DIR, FRIENDS_DIR
+from avatars import assign_random_avatar, local_pic
+from bundle import VILLAGES_DIR, ENEMIES_DIR
 
-__villages = {}  # ALL static neighbors (excluding friend/ and enemy/)
-__saves = {}  # ALL saved villages
+__villages = {}  # bundled static neighbors, read only
+__npcs = {}  # bundled friends and enemies: uid -> ( session type, JSON text of the original village )
+__npc_pool = []  # PVP pool entries of bundled villages: ( uid, level, shield )
 
-# friend info
+# info of bundled friends
 __friend_info = {}
 __friend_info_neighbor = {}
 
@@ -34,10 +47,11 @@ __friend_info_neighbor = {}
 _PVP_SEARCH_MAX_RETRIES = get_server_config()["pvp"]["search"]["max_attempts"]
 _PVP_SEARCH_RETRIES_BEFORE_EXPAND = get_server_config()["pvp"]["search"]["attempts_before_expanding"]
 _PVP_SEARCH_LEVEL_RANGE = get_server_config()["pvp"]["search"]["level_range"] # -that, +that
+_PVP_SEARCH_FIRST_BATCH = 10 # candidates looked at in the first round trip, doubles with each one
 
 # Any saves under this are excluded from search
 # This is because PVP unlocks at level 8 in the game client
-_PVP_MIN_LEVEL = 8 
+_PVP_MIN_LEVEL = 8
 
 # How long the PVP Shield will be enabled on the player you attack
 # after finishing the attack. Set to 0 to disable, default is 12h (0.5 days)
@@ -48,338 +62,205 @@ _PVP_SHIELD_AFTER_ATTACK_STATIC = int(get_server_config()["pvp"]["shield_hours_a
 _PVP_RESOURCE_STEALING = get_server_config()["pvp"]["resource_stealing_enabled"]
 _PVP_RESOURCE_GENERATION_HOURS = get_server_config()["pvp"]["resource_regeneration_hours"]
 
-# PVP pool data
-__pvp_data = {}
-__pvp_pool = []
-__pvp_search_result = {}
-__pvp_active_data = {}
-
 # PVP blacklist - arthur maps
-_pvp_pool_blacklist = []
-# blacklist arthur IDs
-for uid in arthur_ids:
-	_pvp_pool_blacklist.append(uid)
+_pvp_pool_blacklist = list(arthur_ids)
 # -------------------------------------------------------------------------------
 
-# Unit Packs states
-__unit_pack_state = {}
+# Single-use values expire on their own if the client never comes back for them
+_SEARCH_TTL = 600
+_ATTACK_TTL = 3600
+_UNIT_PACK_TTL = 600
 
 __initial_village = json.load(open(os.path.join(VILLAGES_DIR, "initial.json")))
-# __initial_village1407 = json.load(open(os.path.join(VILLAGES_DIR, "initial1407.json")))
 
 __assign_avatars = get_server_config()["misc"]["assign_random_avatars"]
 
 SESSION_SAVE = 0		# player save
 SESSION_VILLAGE = 1		# arthur
-SESSION_ENEMY = 2		# enemy folder 
+SESSION_ENEMY = 2		# enemy folder
 SESSION_FRIEND = 3		# friend folder
 
-# Intially load saved villages
-def load_saved_villages():
-	global __villages
-	global __saves
-	global __friend_info
-	global __friend_info_neighbor
+# BUNDLED VILLAGES --------------------------------------------------------------
 
-	global __pvp_data
-	global __pvp_pool
-	global __pvp_search_result
-	global __pvp_active_data
-	global __unit_pack_state
+# These come with the server and are the same in every process.
+def load_bundled_villages():
+	load_static_villages()
+	load_npcs(os.path.join(VILLAGES_DIR, "friend_static"), SESSION_FRIEND)
+	if os.path.isdir(ENEMIES_DIR):
+		load_npcs(ENEMIES_DIR, SESSION_ENEMY)
 
-	check_saves()
-	load_saves(True)
-	load_static_villages(True)
-	copy_static_friends()
-	load_friends(True)
-	load_enemies(True)
+	log.info(f" [*] Bundled villages in the PVP pool: {len(__npc_pool)}")
 
-	pvp_pool_size = len(__pvp_pool)
-	log.info(f" [*] PVP pool size: {pvp_pool_size}")
-
-def check_saves():
-	if not os.path.exists(SAVES_DIR):
-		try:
-			log.info(f"Creating '{SAVES_DIR}' folder...")
-			os.mkdir(SAVES_DIR)
-		except:
-			log.info(f"Could not create '{SAVES_DIR}' folder.")
-			exit(1)
-	if not os.path.isdir(SAVES_DIR):
-		log.info(f"'{SAVES_DIR}' is not a folder... Move the file somewhere else.")
-		exit(1)
-
-def reload_saves():
-	global __saves
-	__saves = {}
-
-	load_saves()
-
-	pvp_pool_size = len(__pvp_pool)
-	log.info(f" [*] PVP pool size: {pvp_pool_size}")
-
-def show_player_info(save, player_type):
-	USERID = save["playerInfo"]["pid"]
-	name = save["playerInfo"]["name"]
-	try:
-		map_name = save["playerInfo"]["map_names"][ int(save["playerInfo"]["default_map"]) ]
-	except:
-		map_name = '?'
-	log.info(f" * {player_type} OK! -> {USERID} | {name} | {map_name}")
-
-def load_static_villages(add_to_pvp = False):
-	# Static neighbors in /villages
-	for file in os.listdir(VILLAGES_DIR):
+def _village_files(path):
+	for file in sorted(os.listdir(path)):
 		if file == "initial.json" or file == "initial1407.json" or not file.endswith(".json"):
 			continue
-		#log.info(f" * Loading static {file}... ", end='')
-		village = json.load(open(os.path.join(VILLAGES_DIR, file)))
-		if not is_valid_village(village):
-			#log.info("Invalid neighbour")
-			continue
-		USERID = village["playerInfo"]["pid"]
-		if str(USERID) in __villages:
-			#log.info(f"Ignored: duplicated PID '{USERID}'.")
-			pass
-		else:
-			migrate_loaded_save(village)
-			__villages[str(USERID)] = village
-			if add_to_pvp:
-				pvp_pool_add(USERID, village, SESSION_VILLAGE, 0)
-			#log.info("Ok.")
-
-def load_saves(add_to_pvp = False):
-	# Saves in /saves
-	for file in os.listdir(SAVES_DIR):
-		if not file.endswith(".save.json"):
-			continue
-		
 		try:
-			save = json.load(open(os.path.join(SAVES_DIR, file)))
+			village = json.load(open(os.path.join(path, file)))
 		except json.decoder.JSONDecodeError as e:
-			log.info(f" * Player data corrupted -> {file}")
-			continue
-		if not is_valid_village(save):
-			log.info(f" * Player data invalid -> {file}")
-			continue
-		show_player_info(save, "Player")
-		USERID = save["playerInfo"]["pid"]
-		__saves[str(USERID)] = save
-		if add_to_pvp:
-			pvp_pool_add(USERID, save, SESSION_SAVE, 0)
-		modified = migrate_loaded_save(save) # check save version for migration
-		if __assign_avatars:
-			assign_random_avatar(save)
-		if modified:
-			save_session(USERID, False)
-
-def copy_static_friends():
-	# Copy from villages/friend_static to /friend if it's not there!
-	if not os.path.exists(FRIENDS_DIR):
-		os.mkdir(FRIENDS_DIR)
-
-	path1 = VILLAGES_DIR + "/friend_static/"
-	for file in os.listdir(path1):
-		dest = os.path.join(FRIENDS_DIR, file)
-		if os.path.exists(dest):
-			continue
-
-		shutil.copy(os.path.join(path1, file), dest)
-
-def load_friends(add_to_pvp = False):
-	# Friends in /friend
-	log.info(" * Loading friends...")
-	if not os.path.exists(FRIENDS_DIR):
-		os.mkdir(FRIENDS_DIR)
-
-	for file in os.listdir(FRIENDS_DIR):
-		if file == "initial.json" or not file.endswith(".json"):
-			continue
-		# log.info(f" * Loading static enemy {file}... ", end='')
-		try:
-			village = json.load(open(os.path.join(FRIENDS_DIR, file)))
-		except json.decoder.JSONDecodeError as e:
-			log.info(f"Corrupt friends {file}")
+			log.info(f" * Corrupt village {file}")
 			continue
 		if not is_valid_village(village):
-			log.info(f"Invalid friends {file}")
+			log.info(f" * Invalid village {file}")
 			continue
-		#show_player_info(village, "Friend")
-		USERID = village["playerInfo"]["pid"]
-		if str(USERID) in __pvp_data:
-			log.info(f"Ignored: duplicated friends PID '{USERID}'.")
-		else:
-			# migrate pvp save
-			if "version" in village:
-				log.info(f"migrating friends file for {USERID}...")
-				migrate_loaded_save(village)
-				if __assign_avatars:
-					assign_random_avatar(village)
-				with open(os.path.join(FRIENDS_DIR, file), 'w') as f:
-					json.dump(village, f, indent='\t')
+		yield village
 
+def load_static_villages():
+	# Static neighbors in /villages
+	for village in _village_files(VILLAGES_DIR):
+		USERID = str(village["playerInfo"]["pid"])
+		if USERID in __villages:
+			continue
+		migrate_loaded_save(village)
+		__villages[USERID] = village
+		_npc_pool_add(USERID, village)
+
+def load_npcs(path, session_type):
+	# Friends and enemies, which players can change by attacking them
+	for village in _village_files(path):
+		USERID = str(village["playerInfo"]["pid"])
+		if USERID in __npcs or USERID in __villages:
+			log.info(f" * Ignored: duplicated PID '{USERID}'.")
+			continue
+		# kept as it is in the file: every load migrates it, and fills in missing timestamps with the time of the load
+		__npcs[USERID] = (session_type, store.dumps(village))
+		_prepare_save(village)
+		if session_type == SESSION_FRIEND:
 			__friend_info[USERID] = fb_friend_info(village["playerInfo"])
 			__friend_info_neighbor[USERID] = neighbor_data(village, 0)
-			if add_to_pvp:
-				pvp_pool_add(USERID, village, SESSION_FRIEND, 0)
+		_npc_pool_add(USERID, village)
 
-def load_enemies(add_to_pvp = False):
-	# Enemies in /enemy
-	log.info(" * Loading enemies...")
-	if not os.path.exists(ENEMIES_DIR):
-		os.mkdir(ENEMIES_DIR)
+def _npc_pool_add(userid, village):
+	if pvp_pool_allowed(userid):
+		__npc_pool.append((userid, village["maps"][0]["level"], village["privateState"]["shieldEndTime"]))
 
-	for file in os.listdir(ENEMIES_DIR):
-		if file == "initial.json" or not file.endswith(".json"):
-			continue
-		# log.info(f" * Loading static enemy {file}... ", end='')
-		try:
-			village = json.load(open(os.path.join(ENEMIES_DIR, file)))
-		except json.decoder.JSONDecodeError as e:
-			log.info(f"Corrupt enemy {file}")
-			continue
-		if not is_valid_village(village):
-			log.info(f"Invalid enemy {file}")
-			continue
-		#show_player_info(village, "Enemy")
-		USERID = village["playerInfo"]["pid"]
-		if str(USERID) in __pvp_data:
-			log.info(f"Ignored: duplicated enemy PID '{USERID}'.")
-		else:
-			# migrate pvp save
-			if "version" in village:
-				log.info(f"migrating enemy file for {USERID}...")
-				migrate_loaded_save(village)
-				with open(os.path.join(ENEMIES_DIR, file), 'w') as f:
-					json.dump(village, f, indent='\t')
+# SAVES -------------------------------------------------------------------------
 
-			if add_to_pvp:
-				pvp_pool_add(USERID, village, SESSION_ENEMY, 0)
+# Brings a save up to date. Done when a village is created, imported or opened, not for every command.
+def _prepare_save(save):
+	migrate_loaded_save(save)
+	if __assign_avatars:
+		assign_random_avatar(save)
 
-def get_friend_save(userid):
-	path = os.path.join(FRIENDS_DIR, userid)
-	data = None
-	if os.path.exists(path + ".save.json"):
-		data = json.load(open(path + ".save.json"))
-	if os.path.exists(path + ".json"):
-		data = json.load(open(path + ".json"))
-	if data:
-		migrate_loaded_save(data)
-	return data
+# Queues the index entries that must stay in step with a save
+def _index_save(pipe, save):
+	userid = save["playerInfo"]["pid"]
+	pipe.hset("players", userid, store.dumps(_summary(save)))
+	pipe.zadd("rank:honor", { userid: save["playerInfo"]["honor_points"] })
+	pipe.zadd("pvp:level", { userid: save["maps"][0]["level"] })
+	_index_shield(pipe, save)
 
-def get_enemy_save(userid):
-	path = os.path.join(ENEMIES_DIR, userid)
-	data = None
-	if os.path.exists(path + ".save.json"):
-		data = json.load(open(path + ".save.json"))
-	if os.path.exists(path + ".json"):
-		data = json.load(open(path + ".json"))
-	if data:
-		migrate_loaded_save(data)
-	return data
+def _index_shield(pipe, save):
+	pipe.hset("pvp:shield", save["playerInfo"]["pid"], int(save["privateState"]["shieldEndTime"]))
+
+def _summary(save):
+	info = save["playerInfo"]
+	_map = save["maps"][0]
+	default_map = save["maps"][int(info["default_map"])]
+	return {
+		"pid": info["pid"],
+		"name": info["name"],
+		"pic": info["pic"],
+		"level": _map["level"],
+		"xp": _map["xp"],
+		"world_id": info["world_id"],
+		"default_level": default_map["level"],
+		"default_xp": default_map["xp"],
+		"last_logged_in": info["last_logged_in"],
+		"honor": info["honor_points"],
+		"w": info["attacks_won"],
+		"l": info["attacks_lost"]
+	}
+
+# Summaries of every player, in the same order every time
+def _all_summaries():
+	return store.cached("summaries", _load_summaries)
+
+def _load_summaries():
+	values = store.read("hgetall", "players")
+	return json.loads("[" + ",".join(values[userid] for userid in sorted(values)) + "]")
+
+# Returns the player's save. Inside a transaction, changes to it are kept once save_session() is called.
+def session(USERID: str):
+	assert(isinstance(USERID, str))
+	return store.load(f"save:{USERID}")
+
+def save_session(USERID, write_ts = True):
+	# update timestamp
+	if write_ts:
+		session(USERID)["playerInfo"]["last_logged_in"] = timestamp_now()
+
+	store.save(f"save:{USERID}", _index_save)
+
+def save_target_session(userid, session_type):
+	if session_type == SESSION_SAVE:
+		save_session(userid, False)
+	elif session_type == SESSION_ENEMY or session_type == SESSION_FRIEND:
+		store.save(f"npc:{userid}", _index_shield)
+
+	# not allowed for static!
+
+def session_exists(USERID):
+	return store.exists(f"save:{USERID}")
 
 # New village
-def new_village(username, skip_tutorial = False, draggy = None, avatar = ""):
-	# draggies = {
-	# 	"GREEN": 698,
-	# 	"BLUE": 651,
-	# 	"GOLD": 710
-	# }
-
+@store.transaction("register")
+def new_village(username, avatar = ""):
 	# Generate USERID
 	USERID: str = str(uuid.uuid4())
-	assert USERID not in all_userid()
 	# Copy init
-	village = None
-
 	village = copy.deepcopy(__initial_village)
-
-	# if skip_tutorial:
-	# 	village = copy.deepcopy(__initial_village1407)
-	# else:
-	# 	village = copy.deepcopy(__initial_village)
 
 	# Custom values
 	village["version"] = "migrateme"
 	village["playerInfo"]["pid"] = USERID
-	village["playerInfo"]["pic"] = avatar
+	village["playerInfo"]["pic"] = local_pic(avatar)
 	village["playerInfo"]["name"] = username
+	village["playerInfo"]["last_logged_in"] = timestamp_now()
 	village["maps"][0]["timestamp"] = timestamp_now()
-	#village["privateState"]["dartsRandomSeed"] = abs(int((2**16 - 1) * random.random()))
-
-	# if skip_tutorial:
-	# 	if draggy in draggies:
-	# 		draggy = draggies[draggy]
-	# 	if draggy:
-	# 		map_add_item(village["maps"][0], draggy, 60, 60)
 
 	# fix stuff
-	migrate_loaded_save(village)
-	# Memory saves
-	__saves[USERID] = village
-	pvp_pool_add(USERID, village, SESSION_SAVE, 0)
-	# Generate save file
-	save_session(USERID)
-	log.info("Done.")
+	_prepare_save(village)
+	store.create(f"save:{USERID}", village, _index_save)
 	return USERID
 
-def check_player_name(playername):
-	if len(playername) < 3 or len(playername) > 16:
-		return redirect("/")
+# Adds or replaces a save that was made elsewhere, such as a file from the saves folder
+@store.transaction("import")
+def import_village(village):
+	_prepare_save(village)
+	store.create("save:" + village["playerInfo"]["pid"], village, _index_save)
 
+def check_player_name(playername):
 	name = playername.strip()
 	valid = re.match(r'^[A-Za-z0-9 ]+', name)
-	if not valid:
-		return { "ok": False, "msg": "Player Name be between 3 - 16 characters and contain only letters and numbers" }
-	if valid.group() != name or len(name) < 3:
+	if not valid or valid.group() != name or len(name) < 3 or len(playername) > 16:
 		return { "ok": False, "msg": "Player Name must be between 3 - 16 characters and contain only letters and numbers" }
 
 	return { "ok": True }
 
+@store.transaction("avatar")
+def set_player_pic(userid, pic):
+	session(userid)["playerInfo"]["pic"] = pic
+	save_session(userid, False)
+
 # Access functions
 def set_unit_pack_state(userid, randoms):
-	__unit_pack_state[userid] = {
+	store.set_value(f"unitpack:{userid}", {
 		"n": len(randoms),
 		"r": randoms
-	}
+	}, _UNIT_PACK_TTL)
 
 def get_unit_pack_state(userid):
-	if userid in __unit_pack_state:
-		return __unit_pack_state[userid]
-	return None
+	return store.get_value(f"unitpack:{userid}")
 
 def pop_unit_pack_state(userid):
-	if userid in __unit_pack_state:
-		state = __unit_pack_state.pop(userid)
-		return state
-	return None
+	return store.take_value(f"unitpack:{userid}")
 
-def pvp_pool_add(userid, village, session_type, town_id = 0):
-	if not pvp_pool_allowed(userid, village, town_id):
-		return
-
-	try:
-		__pvp_data[userid] = pvp_data(village, session_type, town_id)
-	except KeyError:
-		# migration usually fails if a save is outdated, migration is forced by making sure the version key is in the save
-		village["version"] = "fixme"
-		migrate_loaded_save(village)
-		save_target_session(userid, village, session_type)
-
-		__pvp_data[userid] = pvp_data(village, session_type, town_id)
-
-	if "userid" not in __pvp_pool:
-		__pvp_pool.append(userid)
-
-# modifies stored PVP data for player
+# PVP pool entries are written together with the save, so there is nothing left to do here
 def pvp_pool_modify(player, town_id = 0):
-	userid = player["playerInfo"]["pid"]
-	if not pvp_pool_allowed(userid, player, town_id):
-		return
+	return
 
-	pvp_data_update(userid, player, town_id)
-
-def pvp_pool_allowed(userid, village, town_id = 0):
+def pvp_pool_allowed(userid):
 	# pvp not allowed for these saves
 	if userid in _pvp_pool_blacklist:
 		return False
@@ -389,35 +270,24 @@ def pvp_pool_allowed(userid, village, town_id = 0):
 # set pvp attack begin/end state
 def pvp_begin_attack(request, is_revenge = False):
 	userid = request["user_id"]
-	__pvp_active_data[userid] ={
+	store.set_value(f"attack:{userid}", {
 		"revenge": is_revenge,
 		"target": request["attacked_id"]
-	}
+	}, _ATTACK_TTL)
 
 def pvp_end_attack(userid):
-	if userid not in __pvp_active_data:
-		return None
-
-	data = __pvp_active_data[userid]
-	del __pvp_active_data[userid]
+	data = store.get_value(f"attack:{userid}")
+	if data:
+		store.delete_value(f"attack:{userid}")
 	return data
 
 # set pvp enemy search result for this user
 def set_pvp_enemy_for(userid, enemyid):
-	if not enemyid:
-		del __pvp_search_result[userid]
-		return
-
-	__pvp_search_result[userid] = enemyid
+	store.set_value(f"search:{userid}", enemyid, _SEARCH_TTL)
 
 # get search result
 def get_pvp_enemy_for(userid):
-	if userid not in __pvp_search_result:
-		return None
-
-	enemyid = __pvp_search_result[userid]
-	del __pvp_search_result[userid]
-	return enemyid
+	return store.take_value(f"search:{userid}")
 
 # get random pvp enemy
 def pvp_enemy(my_userid, town_id):
@@ -431,45 +301,62 @@ def pvp_enemy(my_userid, town_id):
 	range_min = max(_PVP_MIN_LEVEL, level - _PVP_SEARCH_LEVEL_RANGE)
 	range_max = level + _PVP_SEARCH_LEVEL_RANGE
 	retries = 0
-	retries_level = 0
 	while retries < _PVP_SEARCH_MAX_RETRIES:
-		if retries_level >= _PVP_SEARCH_RETRIES_BEFORE_EXPAND:
-			retries_level = 0
-			range_min = max(8, range_min - _PVP_SEARCH_LEVEL_RANGE)
-			range_max += _PVP_SEARCH_LEVEL_RANGE
+		user = _pvp_enemy_in_range(my_userid, range_min, range_max, ts_now)
+		if user:
+			log.info(f"PVP enemy found in levels {range_min} - {range_max}: {user}")
+			return user
 
-		retries += 1
-		retries_level += 1
-
-		user = random.choice(__pvp_pool)
-		if user == my_userid:
-			continue
-
-		data = __pvp_data[user]
-
-		# check if shield is on and level is in range
-		if ts_now < data["shield"]:
-			continue
-		if data["level"] < range_min or data["level"] > range_max:
-			continue
-
-		# log.info(json.dumps(data, indent="\t"))
-
-		log.info(f"PVP enemy found after {retries} retries: {user}")
-		return user
+		retries += _PVP_SEARCH_RETRIES_BEFORE_EXPAND
+		range_min = max(_PVP_MIN_LEVEL, range_min - _PVP_SEARCH_LEVEL_RANGE)
+		range_max += _PVP_SEARCH_LEVEL_RANGE
 
 	log.info("No enemy found! :(")
 	return None
 
-def pvp_simulate_resources(save, userid, town_id = 0):
-	pool_data = get_pvp_data(userid)
-	if not pool_data:
-		return
+# Looks at random members of the level range and returns the first one that can be attacked
+def _pvp_enemy_in_range(my_userid, range_min, range_max, ts_now):
+	npcs = [npc for npc in __npc_pool if range_min <= npc[1] <= range_max]
+	npc_shields = { npc[0]: npc[2] for npc in npcs }
 
-	session_type = pool_data["type"]
-	
+	# players in the range are the ranks from first to first + num_players - 1
+	first, num_players = store.read_many(lambda pipe:
+		pipe.zcount("pvp:level", "-inf", f"({range_min}").zcount("pvp:level", range_min, range_max))
+
+	total = len(npcs) + num_players
+	picks = random.sample(range(total), min(total, _PVP_SEARCH_RETRIES_BEFORE_EXPAND))
+	batch_size = _PVP_SEARCH_FIRST_BATCH
+
+	while picks:
+		batch, picks = picks[:batch_size], picks[batch_size:]
+		batch_size *= 2
+
+		candidates = [npcs[pick][0] for pick in batch if pick < len(npcs)]
+		ranks = [first + pick - len(npcs) for pick in batch if pick >= len(npcs)]
+
+		def read_players(pipe):
+			for rank in ranks:
+				pipe.zrange("pvp:level", rank, rank, withscores=True)
+		for found in store.read_many(read_players):
+			for user, level in found:
+				# ranks can shift between the two reads
+				if range_min <= level <= range_max and user != my_userid:
+					candidates.append(user)
+
+		if not candidates:
+			continue
+
+		random.shuffle(candidates)
+		shields = store.read("hmget", "pvp:shield", candidates)
+		for user, shield in zip(candidates, shields):
+			if ts_now >= int(npc_shields.get(user, 0) if shield is None else shield):
+				return user
+
+	return None
+
+def pvp_simulate_resources(save, userid, town_id = 0):
 	# if in friend/ or enemy/, simulate resources being lost and gained over time
-	if session_type == SESSION_FRIEND or session_type == SESSION_ENEMY:
+	if userid in __npcs:
 		hours = int((timestamp_now() - save["privateState"]["shieldEndTime"]) / 3600)
 		#log.info(f"hours since last shield: {hours}")
 		res_multiplier = min(1.0, max(0.125, float(hours) / _PVP_RESOURCE_GENERATION_HOURS))
@@ -482,48 +369,25 @@ def pvp_simulate_resources(save, userid, town_id = 0):
 		_map["wood"] = max(0, int(_map["wood"] * res_multiplier))
 		_map["stone"] = max(0, int(_map["stone"] * res_multiplier))
 
-def pvp_data(player, session_type, town_id = 0):
-	data = {
-		"level": player["maps"][town_id]["level"],
-		"shield": player["privateState"]["shieldEndTime"],
-		"type": session_type,
-	}
-	return data
-
-def get_pvp_data(userid):
-	if userid in __pvp_pool:
-		return __pvp_data[userid]
-	return None
-
-def pvp_data_update(userid, player, town_id = 0):
-	data = __pvp_data[userid]
-	data["level"] = player["maps"][town_id]["level"]
-	data["shield"] = player["privateState"]["shieldEndTime"]
-
+@store.transaction("attack_end")
 def pvp_modify_victim(request, town_id = 0):
-	userid = request["attacked_id"]
+	userid = str(request["attacked_id"])
+	attacker_id = str(request["user_id"])
 	resources = request["resources"]
 
-	if userid not in __pvp_data:
+	session_type = get_session_type(userid)
+	if session_type is None or session_type == SESSION_VILLAGE:		# not allowed for static!
 		return
-	data = __pvp_data[userid]
-	session_type = data["type"]
 
 	save = get_target_session(userid)
-	if not save:
-		return
 
-	stealing_allowed = False
-
-	if session_type == SESSION_VILLAGE:		# not allowed for static!
-		return
-	if session_type == SESSION_SAVE:
-		stealing_allowed = True
+	# stealing is for saves only
+	stealing_allowed = session_type == SESSION_SAVE
 
 	ts_now = timestamp_now()
 
 	# grab some extra data
-	extra = pvp_end_attack(request["user_id"])
+	extra = pvp_end_attack(attacker_id)
 
 	# calculate honor points
 	is_winner = request["winnerId"] == request["user_id"]
@@ -532,7 +396,7 @@ def pvp_modify_victim(request, town_id = 0):
 	if not is_winner:
 		honor = int(round(100 * (1.0 - request["percentage"]) / 10) * cfg_globals["HONOR_POINT_PVP_LOSE_ATTACK"])
 
-	attacker = session(request["user_id"])
+	attacker = session(attacker_id)
 	attacker["playerInfo"]["honor_points"] += honor
 
 	# modify wins / loses
@@ -555,44 +419,33 @@ def pvp_modify_victim(request, town_id = 0):
 	if _PVP_RESOURCE_STEALING and stealing_allowed:
 		pvp_steal_resources(save, town_id, resources, is_winner)
 
-	# update pool data
-	pvp_pool_modify(save, town_id)
-
 	# update attack log
-	pvp_push_attack_log(save, request, extra, get_target_session(request["user_id"]))
+	pvp_push_attack_log(save, request, extra, attacker)
 
-	save_target_session(userid, save, session_type)
+	save_target_session(userid, session_type)
+	save_session(attacker_id, False)
 
+# Runs as part of the assistant's command batch, so both saves are written together
 def assist_neighbor(userid, town_id, assists, assistant_id):
-	if userid not in __pvp_data:
-		return True
-	data = __pvp_data[userid]
-	session_type = data["type"]
-
-	save = get_target_session(userid)
-	if not save:
+	# only other players' saves can be modified
+	if get_session_type(userid) != SESSION_SAVE:
 		return True
 
-	modify_allowed = False
-
-	if session_type == SESSION_VILLAGE:		# not allowed for static!
-		return True
-	if session_type == SESSION_SAVE:
-		modify_allowed = True
+	save = session(userid)
 
 	# update neighbour assist data
-	if modify_allowed:
-		_map = save["maps"][town_id]
-		receivedAssists = _map["receivedAssists"]
-		receivedAssists[assistant_id] = assists
-		event_recruit_friend(save, assistant_id) # also fill slot for any active events
-		buildings_recruit_friend(save, assistant_id)
-		player_receive_potions(save, assistant_id)
+	_map = save["maps"][town_id]
+	receivedAssists = _map["receivedAssists"]
+	receivedAssists[assistant_id] = assists
+	event_recruit_friend(save, assistant_id) # also fill slot for any active events
+	buildings_recruit_friend(save, assistant_id)
+	player_receive_potions(save, assistant_id)
 
-		save_target_session(userid, save, session_type)
+	save_session(userid, False)
 
 	return True
 
+@store.transaction("ask_potions")
 def player_ask_potions(userid):
 	save = session(userid)
 	data = save["privateState"]["_potionReq"]
@@ -636,110 +489,84 @@ def player_receive_potions(save, assistant_id):
 	save["privateState"]["potionsReceived"] += POTIONS_PER_FRIEND
 	save["privateState"]["potion"] += POTIONS_PER_FRIEND
 
-def get_pvp_session(userid):
-	if userid in __pvp_data:
-		data = __pvp_data[userid]
-		session_type = data["type"]
-		if session_type == SESSION_ENEMY:
-			return get_enemy_save(userid)
-		elif session_type == SESSION_FRIEND:
-			return get_friend_save(userid)
-		elif session_type == SESSION_VILLAGE:
-			return __villages[userid]
-		else:
-			return __saves[userid]
-
+# What kind of village this is, None if there is no such village
+def get_session_type(userid):
+	if userid in __villages:
+		return SESSION_VILLAGE
+	if userid in __npcs:
+		return __npcs[userid][0]
+	if session(userid):
+		return SESSION_SAVE
 	return None
 
 def get_target_session(userid):
-	result = get_pvp_session(userid)
-	if not result:
-		if userid in __villages:
-			result = __villages[userid]
-		elif userid in __saves:
-			result = __saves[userid]
-	return result
+	if userid in __villages:
+		return __villages[userid]
+	if userid in __npcs:
+		return store.load(f"npc:{userid}", _prepare_save, __npcs[userid][1])
+	return session(userid)
 
-def get_target_path(session_type):
-	if session_type == SESSION_SAVE:
-		return SAVES_DIR
-	if session_type == SESSION_ENEMY:
-		return ENEMIES_DIR
-	if session_type == SESSION_FRIEND:
-		return FRIENDS_DIR
+# Profile picture of any village, without loading the village
+def get_target_pic(userid):
+	if userid in __villages:
+		return local_pic(__villages[userid]["playerInfo"]["pic"])
+	if userid in __npcs:
+		return local_pic(json.loads(__npcs[userid][1])["playerInfo"]["pic"])
+	summary = store.read("hget", "players", userid)
+	return local_pic(json.loads(summary)["pic"]) if summary else ""
 
-	# not allowed for static!
-	return None	
+# The player's info for the game page. Opening it also migrates the save and clears the alert about new attacks.
+@store.transaction("login")
+def login_info(USERID):
+	save = session(USERID)
+	_prepare_save(save)
+	save_session(USERID, False)
 
-def save_target_session(userid, save, session_type):
-	path = get_target_path(session_type)
-	if not path:
-		return
-
-	save_session_path(userid, save, path)
-
-def all_saves_userid():
-	"Returns a list of the USERID of every saved village."
-	return list(__saves.keys())
-
-def all_userid():
-	"Returns a list of the USERID of every village."
-	return list(__villages.keys()) + list(__saves.keys())
-
-def save_info(USERID, is_login = False):
-	save = __saves[USERID]
-	migrate_loaded_save(save)
 	default_map = int(save["playerInfo"]["default_map"])
 	last_ts = save["playerInfo"]["last_logged_in"]
 
 	# don't know why but alerts aren't sending otherwise
-	if is_login:
-		if "_pvp_alert" in save["playerInfo"]:
-			del save["playerInfo"]["_pvp_alert"]
-			last_ts = 0
+	if "_pvp_alert" in save["playerInfo"]:
+		del save["playerInfo"]["_pvp_alert"]
+		last_ts = 0
 
 	return {
-		"userid": str(save["playerInfo"]["pid"]), 
-		"name": str(save["playerInfo"]["name"]), 
-		"xp": save["maps"][default_map]["xp"], 
+		"userid": str(save["playerInfo"]["pid"]),
+		"name": str(save["playerInfo"]["name"]),
+		"xp": save["maps"][default_map]["xp"],
 		"level": save["maps"][default_map]["level"],
 		"last_logged_in": last_ts
 	}
 
 def all_saves_info():
 	saves_info = []
-	for userid in __saves:
-		saves_info.append(save_info(userid))
-	return list(saves_info)
+	for player in _all_summaries():
+		saves_info.append({
+			"userid": player["pid"],
+			"name": player["name"],
+			"xp": player["default_xp"],
+			"level": player["default_level"],
+			"last_logged_in": player["last_logged_in"]
+		})
+	return saves_info
 
 def pvp_get_ranks():
+	players = { player["pid"]: player for player in _all_summaries() }
 	ranks = []
-	for userid in all_saves_userid():
-		info = session(userid)["playerInfo"]
+	for userid in store.read("zrevrange", "rank:honor", 0, -1):
+		# a player who registered in between the two reads is left out
+		if userid not in players:
+			continue
+		info = players[userid]
 		ranks.append({
-			"img": info["pic"] if info["pic"] != "" else "/img/profile/default.jpg",
+			"img": local_pic(info["pic"]) or "/img/profile/default.jpg",
 			"name": info["name"],
-			"honor": info["honor_points"],
-			"w": info["attacks_won"],
-			"l": info["attacks_lost"]
+			"honor": info["honor"],
+			"w": info["w"],
+			"l": info["l"]
 		})
 
-	ranks.sort(key=lambda x: x["honor"], reverse=True)
-
 	return ranks
-
-def session(USERID: str):
-	assert(isinstance(USERID, str))
-	return __saves[USERID] if USERID in __saves else None
-
-def neighbor_session(USERID: str):
-	assert(isinstance(USERID, str))
-	if USERID in __pvp_data:
-		return __pvp_data[USERID]
-	if USERID in __saves:
-		return __saves[USERID]
-	if USERID in __villages:
-		return __villages[USERID]
 
 def player_is_arthur(playerInfo):
 	pid = playerInfo["pid"]
@@ -763,27 +590,26 @@ def fb_friends_str(USERID: str):
 		friends.append(__friend_info[key])
 
 	# other players
-	for key in __saves:
-		playerInfo = __saves[key]["playerInfo"]
-		if playerInfo["pid"] == USERID:
+	for player in _all_summaries():
+		if player["pid"] == USERID:
 			continue
 
-		friends.append(fb_friend_info(playerInfo))
+		friends.append(fb_friend_info(player))
 
 	return friends
 
 def fb_friend_info(playerInfo):
-	pic = "/img/profile/default.jpg"
-	if playerInfo["pic"]:
-		pic = playerInfo["pic"]
-
 	return {
 		"uid": playerInfo["pid"],
 		"first_name": playerInfo["name"],
-		"pic_square": pic
+		"pic_square": local_pic(playerInfo["pic"]) or "/img/profile/default.jpg"
 	}
 
+# Loading a village asks for this once per social building, so one transaction computes it only once
 def neighbors(USERID):
+	return store.cached(("neighbors", USERID), lambda: _load_neighbors(USERID))
+
+def _load_neighbors(USERID):
 	neighbors = []
 
 	# static villages
@@ -791,7 +617,7 @@ def neighbors(USERID):
 		vill = __villages[key]
 		if player_is_arthur(vill["playerInfo"]):
 			continue
-		
+
 		neighbors.append(neighbor_data(vill, 0))
 
 	# friends
@@ -799,12 +625,11 @@ def neighbors(USERID):
 		neighbors.append(__friend_info_neighbor[key])
 
 	# other players
-	for key in __saves:
-		vill = __saves[key]
-		if vill["playerInfo"]["pid"] == USERID:
+	for player in _all_summaries():
+		if player["pid"] == USERID:
 			continue
 
-		neighbors.append(neighbor_data(vill, 0))
+		neighbors.append({ key: player[key] for key in ("pid", "name", "level", "xp", "world_id") })
 
 	return neighbors
 
@@ -838,27 +663,3 @@ def is_valid_village(save: dict):
 			return False
 
 	return True
-
-# Persistency
-
-def backup_session(USERID: str):
-	# TODO 
-	return
-
-def save_session(USERID, write_ts = True):
-	# TODO 
-	file = f"{USERID}.save.json"
-	save = session(USERID)
-
-	# update timestamp
-	if write_ts:
-		save["playerInfo"]["last_logged_in"] = timestamp_now()
-
-	with open(os.path.join(SAVES_DIR, file), 'w') as f:
-		json.dump(save, f, indent='\t')
-
-def save_session_path(USERID: str, save: dict, path: str):
-	# TODO
-	file = f"{USERID}.save.json"
-	with open(os.path.join(path, file), 'w') as f:
-		json.dump(save, f, indent='\t')

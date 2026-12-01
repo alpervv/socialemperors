@@ -18,8 +18,5 @@ CONFIG_PATCH_DIR = os.path.join(CONFIG_DIR, "patch")
 BASE_DIR = "."
 
 MODS_DIR = os.path.join(BASE_DIR, "mods")
-SAVES_DIR = os.path.join(BASE_DIR, "saves")
 ENEMIES_DIR = os.path.join(BASE_DIR, "enemy")
-FRIENDS_DIR = os.path.join(BASE_DIR, "friend")
-CACHE_DIR = os.path.join(BASE_DIR, "cache")
 LOGS_DIR = os.path.join(BASE_DIR, "logs")
