@@ -42,6 +42,9 @@ spec:
                 secretKeyRef:
                   name: game
                   key: SECRET_KEY
+            # the secret path, which the load balancer puts into every request
+            - name: TRUST_FORWARDED_PREFIX
+              value: "1"
             - name: WEB_CONCURRENCY
               value: "1"
             - name: WEB_THREADS

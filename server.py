@@ -5,9 +5,11 @@ import time
 import logging
 from urllib.parse import quote
 
-from flask import Flask, g, render_template, send_from_directory, request, redirect
+import flask
+from flask import Flask, g, render_template, send_from_directory, request
 from flask import session as flasksession
 from redis.exceptions import RedisError
+from werkzeug.middleware.proxy_fix import ProxyFix
 from bundle import ASSETS_DIR, STUB_DIR, TEMPLATES_DIR, LOGS_DIR
 
 app = Flask(__name__, template_folder=TEMPLATES_DIR)
@@ -22,6 +24,11 @@ if not app.secret_key:
 
 # The address players use, such as http://203.0.113.10. By default it is the one in their request.
 PUBLIC_ORIGIN = os.environ.get("PUBLIC_ORIGIN", "").rstrip("/")
+
+# The load balancer serves the game under a secret path, takes it out of the request, and says what it was in the header
+# X-Forwarded-Prefix. Only behind the load balancer, as anyone could send that header otherwise.
+if os.environ.get("TRUST_FORWARDED_PREFIX") == "1":
+	app.wsgi_app = ProxyFix(app.wsgi_app, x_for=0, x_proto=0, x_host=0, x_port=0, x_prefix=1)
 
 # /metrics is only answered on this port, which is not reachable from outside the cluster
 METRICS_PORT = os.environ.get("METRICS_PORT", "9090")
@@ -113,6 +120,15 @@ def measure_request(response):
 			metrics.redis_request_seconds.labels(route).observe(store.request_time())
 	return response
 
+# Addresses are written without the path that the game is served under, so that has to be added to every redirect, and
+# ROOT to every link in a template.
+def redirect(path):
+	return flask.redirect(request.script_root + path)
+
+@app.context_processor
+def template_root():
+	return { "ROOT": request.script_root }
+
 @app.teardown_request
 def end_request(error):
 	if "start" in g:
@@ -138,13 +154,20 @@ def metrics_page():
 	return (metrics.render(), 200, { "Content-Type": "text/plain; version=0.0.4; charset=utf-8" })
 
 def public_origin():
-	return PUBLIC_ORIGIN or request.host_url.rstrip("/")
+	return PUBLIC_ORIGIN or request.url_root.rstrip("/")
 
 ##########
 # ROUTES #
 ##########
 
 ## PAGES AND RESOURCES
+
+# A village for the game client. Its picture is a path on this server, and saves have it without the secret one.
+def village_answer(info):
+	pic = info.get("playerInfo", {}).get("pic") or ""
+	if pic.startswith("/"):
+		info = { **info, "playerInfo": { **info["playerInfo"], "pic": request.script_root + pic } }
+	return construct_hash_and_payload(info)
 
 def do_logout():
 	# Log out previous session
@@ -271,7 +294,8 @@ def ruffle():
 
 def game_page(template, USERID, GAMEVERSION):
 	origin = public_origin()
-	return render_template(template, save_info=login_info(USERID), serverTime=timestamp_now(), friendsInfo=fb_friends_str(USERID), version=version_name, GAMEVERSION=GAMEVERSION, ORIGIN=origin, ORIGIN_QUOTED=quote(origin, safe=""), offers=get_version_settings(GAMEVERSION)["show_offers"])
+	friends = [{ **friend, "pic_square": request.script_root + friend["pic_square"] } for friend in fb_friends_str(USERID)]
+	return render_template(template, save_info=login_info(USERID), serverTime=timestamp_now(), friendsInfo=friends, version=version_name, GAMEVERSION=GAMEVERSION, ORIGIN=origin, ORIGIN_QUOTED=quote(origin, safe=""), offers=get_version_settings(GAMEVERSION)["show_offers"])
 
 
 @app.route("/new")
@@ -568,18 +592,18 @@ def get_player_info_response():
 	if user is None:
 		flasksession["TOWNID"] = map
 		#log.info(f"SET LAST TOWN ID TO {map}")
-		return (construct_hash_and_payload(get_player_info(USERID, flasksession['USERID'], flasksession["TOWNID"])), 200)
+		return (village_answer(get_player_info(USERID, flasksession['USERID'], flasksession["TOWNID"])), 200)
 	elif user == USERID:
 		flasksession["TOWNID"] = map
 		#log.info(f"SET LAST TOWN ID TO {map}")
-		return (construct_hash_and_payload(get_player_info(USERID, flasksession['USERID'], flasksession["TOWNID"])), 200)
+		return (village_answer(get_player_info(USERID, flasksession['USERID'], flasksession["TOWNID"])), 200)
 	# PVP RANDOM
 	if user == "undefined":
 		enemy = get_pvp_search_result(USERID, 0)
 		if not enemy:
 			# TODO: handle no players found
 			return ("", 404)
-		return (construct_hash_and_payload(enemy), 200)
+		return (village_answer(enemy), 200)
 	# Arthur
 	elif user == Constant.NEIGHBOUR_ARTHUR_GUINEVERE_1 \
 	or user == Constant.NEIGHBOUR_ARTHUR_GUINEVERE_2 \
@@ -587,7 +611,7 @@ def get_player_info_response():
 		return neighbor_info_response(user, map)
 	# Quest
 	elif user in quest_ids or user in survival_arenas: # Dirty but quick
-		return construct_hash_and_payload(get_quest_info(user))
+		return village_answer(get_quest_info(user))
 	# Neighbor
 	else:
 		return neighbor_info_response(user, map)
@@ -596,7 +620,7 @@ def neighbor_info_response(user, map):
 	info = get_target_info(user, map)
 	if not info:
 		return ("", 404)
-	return (construct_hash_and_payload(info), 200)
+	return (village_answer(info), 200)
 
 @app.route("/dynamic.flash1.dev.socialpoint.es/appsfb/socialempiresdev/srvempires/get_public_player_info.php", methods=['GET'])
 def get_public_player_info_response():

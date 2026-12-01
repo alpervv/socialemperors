@@ -14,6 +14,10 @@ output "static_bucket" {
   value = google_storage_bucket.bucket["static"].name
 }
 
+output "source_bucket" {
+  value = google_storage_bucket.bucket["source"].name
+}
+
 output "uploads_bucket" {
   value = google_storage_bucket.bucket["uploads"].name
 }
@@ -34,8 +38,10 @@ output "build_service_account" {
   value = google_service_account.fn["build"].id
 }
 
+# Where the game is. Whoever knows it can play, so it must not get into the repository or the report.
 output "url" {
-  value = var.lb_enabled ? "http://${google_compute_global_address.lb[0].address}" : null
+  value     = var.lb_enabled ? "http://${google_compute_global_address.lb[0].address}${local.secret}" : null
+  sensitive = true
 }
 
 output "locust_vm" {

@@ -1,6 +1,8 @@
 # The load test. Simulated players log in once and play until the run ends, as in the Phase 1 report.
 #
-#   locust -f loadtest/locustfile.py --headless --processes -1 --host http://ADDRESS
+#   locust -f loadtest/locustfile.py --headless --processes -1 --host http://ADDRESS/SECRET
+#
+# The game is under a secret path, so ask the team for the address. It does not end up in the results.
 #
 # The number of players grows in steps, and in each step they log in faster than in the one before. A step has two
 # parts: "ramp" while players are logging in, and "hold" afterwards, when everyone is playing. A login and everything
@@ -366,6 +368,11 @@ class Steps(LoadTestShape):
 		self.phases.append({"name": name, "part": part, "players": players, "new": players - before, "start": now, "all_started": None, "end": None})
 		self.runner.send_message("phase", name)
 
+# Without the path, which is secret
+def server(host):
+	url = urllib.parse.urlsplit(host)
+	return f"{url.scheme}://{url.netloc}"
+
 def players_exist(host, number):
 	for n in (0, number - 1):
 		browser = urllib.request.build_opener(urllib.request.HTTPCookieProcessor())
@@ -375,7 +382,7 @@ def players_exist(host, number):
 				if not r.geturl().endswith("/play/ruffle"):
 					return False
 		except urllib.error.URLError as e:
-			log.error(f"{host}: {e}")
+			log.error(f"{server(host)}: {e}")
 			return False
 	return True
 
@@ -450,7 +457,7 @@ def write_summary(environment, **kwargs):
 		for e in sorted(environment.stats.errors.values(), key=lambda e: -e.occurrences)
 	]
 	summary = {
-		"host": environment.host, "peak": options.peak, "step_seconds": options.step_seconds,
+		"host": server(environment.host), "peak": options.peak, "step_seconds": options.step_seconds,
 		"login_rates": options.login_rates, "received_mib": round(received, 1),
 		"logins_per_second_within_targets": logins_ok, "logins_per_second_served": served, "players_within_targets": players_ok,
 		"phases": phases, "requests": rows, "failures": failures,

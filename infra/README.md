@@ -59,19 +59,42 @@ infra/deploy.sh
 ```
 cd infra/terraform
 terraform apply
-terraform output url
+terraform output -raw url
 ```
 
 It takes a few minutes until the address answers. The first apply can fail once on the account
 `service-...@https-lb.iam.gserviceaccount.com`, which Google makes together with the first backend bucket. Run it again.
 
-**5. The game files.** `infra/upload_assets.sh`. The bucket is private and only the load balancer can read it, but
-anyone who has the load balancer's address can get the files through it.
+Check that the game is not public before the next step. All of these must answer 404:
+
+```
+curl -s -o /dev/null -w "%{http_code}\n" http://ADDRESS/
+curl -s -o /dev/null -w "%{http_code}\n" http://ADDRESS/play
+curl -s -o /dev/null -w "%{http_code}\n" http://ADDRESS/default01.static.socialpointgames.com/static/socialempires/flash/SELoader.swf
+```
+
+**5. The game files.** `infra/upload_assets.sh`. The bucket is private and only the load balancer can read it.
+
+## The secret address
+
+The game must not be on the public internet, so it is served under a path that nobody can guess, 32 random characters:
+`http://ADDRESS/SECRET/`. Everything else on that address is a 404. `terraform -chdir=infra/terraform output -raw url`
+shows it.
+
+- Give it only to those who need it, in private. It must not be in the repository, the report, the slides or the video.
+  The browser shows it in the address bar, and Cloud Logging and the load balancer's page in the console show it too.
+- It is not encrypted on its way (HTTP), so avoid open Wi-Fi.
+- To change it, for example after the demo: `terraform apply -replace=random_password.path`. The old one stops working
+  after about three minutes. The new one is reliable after about ten, as Google's servers do not all learn it at once.
+  Nothing has to be deployed again, but do not do it right before a load test or a demo.
 
 ## After a change
 
 `infra/deploy.sh` again. Pods are replaced one by one and no request is lost. `infra/deploy.sh sha256:...` goes back to
 an earlier image, its digest is in Artifact Registry.
+
+A deploy needs room for the old and the new pods, so there are four nodes for a while. About ten minutes later the
+cluster removes the extra ones, and the pods on them move. A group with only one copy can be away for some seconds then.
 
 ## Load tests
 
@@ -96,7 +119,7 @@ The load test also runs from any other machine, as long as its players are in th
 
 ```
 pip install locust==2.47.0
-locust -f loadtest/locustfile.py --headless --only-summary --processes -1 --host http://ADDRESS
+locust -f loadtest/locustfile.py --headless --only-summary --processes -1 --host http://ADDRESS/SECRET
 ```
 
 `--processes` does not work on Windows, leave it out there. A slower machine or connection then limits the load, which

@@ -1,9 +1,12 @@
+// The path that the game is served under, taken from the address of this file
+const ROOT = new URL("..", document.currentScript.src).pathname.replace(/\/$/, "");
+
 // PVP Ranking
 function showLeaderboard(...param)
 {
 	if (param[0][0] === "list-pt")
 	{
-		window.open("/pvp/ranking", '_blank').focus();
+		window.open(ROOT + "/pvp/ranking", '_blank').focus();
 	}
 }
 // Graveyard Ask for Potions
@@ -11,7 +14,7 @@ function showPopupSEHelpPotion(...param)
 {
 	if (param[0].length == 0)
 	{
-		window.open("/graveyard/potions", '_blank').focus();
+		window.open(ROOT + "/graveyard/potions", '_blank').focus();
 	}
 }
 // ??
@@ -40,7 +43,7 @@ function showPopupSEHelpSocialItem(...param)
 
 	if (param.length == 6) 
 	{
-		_open_window_post_request("/friends/hire", param);
+		_open_window_post_request(ROOT + "/friends/hire", param);
 	}
 }
 // ??

@@ -101,10 +101,15 @@ vm_copy "$vm:loadtest/$run" loadtest/results
 cat > "$folder/run.txt" <<TXT
 setup   $setup
 image   $image
-url     $url
 players $players
 options $*
 TXT
+
+# The address is secret and the results are not, so it must not be in them.
+if grep -rqF -- "${url##*/}" "$folder"; then
+  echo "the results in $folder contain the secret path, do not publish them" >&2
+  exit 1
+fi
 
 test -f "$folder/summary.md" || { echo "the run wrote no summary, see $folder/locust.log" >&2; exit 1; }
 sed -n 3p "$folder/summary.md"

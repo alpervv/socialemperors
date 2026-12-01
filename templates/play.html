@@ -5,16 +5,16 @@
 		<meta charset="utf-8"/>
 		<!-- Title and Icon -->
 		<title id="pageTitle">Social Empires</title>
-		<link rel="shortcut icon" href="/img/icon.gif"/>
-		<link rel="icon" type="image/png" href="/img/icon.gif"/>
-		<script src="/js/external_interface.js"></script>
+		<link rel="shortcut icon" href="{{ROOT}}/img/icon.gif"/>
+		<link rel="icon" type="image/png" href="{{ROOT}}/img/icon.gif"/>
+		<script src="{{ROOT}}/js/external_interface.js"></script>
 	</head>
 	<body style="font-family: 'lucida grande',tahoma,verdana,arial,sans-serif">
 	<center>
 		<!-- SESSION HEADER -->
 		<div id="header" style="width: 760px; margin-top: 50px;">
 			<div id="session" style="float: right;">
-				<p style="display:inline">Logged in as <b>{{save_info.name}}</b> lvl {{save_info.level}} (<a href="/avatar" target="_blank">picture</a>, <a href="/">logout</a>)</p>
+				<p style="display:inline">Logged in as <b>{{save_info.name}}</b> lvl {{save_info.level}} (<a href="{{ROOT}}/avatar" target="_blank">picture</a>, <a href="{{ROOT}}/">logout</a>)</p>
 			</div>
 		</div>
 		<br>
@@ -31,11 +31,11 @@
 			<!-- GAME BAR BUTTONS -->
 			<div id="gamebar_buttons" style="width: 760px;">
 				&nbsp;
-				<a class="gameBarButton" href="#"><div><img src="/img/gift.png">Free Gifts</div></a>
+				<a class="gameBarButton" href="#"><div><img src="{{ROOT}}/img/gift.png">Free Gifts</div></a>
 				<a class="gameBarButton gameBarButtonSelected" href="#"><div><img>Play</div></a>
-				<a class="gameBarButton" href="#"><div><img src="/img/cash.png">Get Cash</div></a>
-				<a class="gameBarButton" href="https://discord.gg/zW5gSbQJBw" target="_blank"><div><img src="/img/discord.png">Discord</div></a>
-				<a class="gameBarButton" href="https://github.com/AcidCaos/socialemperors#readme" target="_blank"><div><img src="/img/github.png">GitHub</div></a>
+				<a class="gameBarButton" href="#"><div><img src="{{ROOT}}/img/cash.png">Get Cash</div></a>
+				<a class="gameBarButton" href="https://discord.gg/zW5gSbQJBw" target="_blank"><div><img src="{{ROOT}}/img/discord.png">Discord</div></a>
+				<a class="gameBarButton" href="https://github.com/AcidCaos/socialemperors#readme" target="_blank"><div><img src="{{ROOT}}/img/github.png">GitHub</div></a>
 			</div>
 			<style>
 				#gameBar {

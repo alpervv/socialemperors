@@ -5,10 +5,10 @@
 	<meta charset="utf-8" />
 	<!-- Title and Icon -->
 	<title id="pageTitle">Social Empires</title>
-	<link rel="shortcut icon" href="/img/icon.gif" />
-	<link rel="icon" type="image/png" href="/img/icon.gif" />
+	<link rel="shortcut icon" href="{{ROOT}}/img/icon.gif" />
+	<link rel="icon" type="image/png" href="{{ROOT}}/img/icon.gif" />
 	<!-- CSS -->
-	<link rel="stylesheet" href="/css/facebook.css" />
+	<link rel="stylesheet" href="{{ROOT}}/css/facebook.css" />
 </head>
 <body class="ego_wide canvas center_fixed_width_app fbx UIPage_LoggedOut liquid hideBanner Locale_en_US" style="position: absolute; left: 50%; transform: translate(-50%, 0); overflow: auto;">
 	<div class="mvl ptm uiInterstitial canvas_error_page uiInterstitialLarge uiBoxWhite">
@@ -21,13 +21,13 @@
 		<!-- CONTENT -->
 		<div class="phl ptm uiInterstitialContent" style="overflow: auto; display: inblock;">
 			<div style="margin-left:20px; font-size:13px;">
-				<p><img src="{{pic}}" style="width: 100px; height: 100px;" alt="Your picture" /></p>
+				<p><img src="{{ROOT}}{{pic}}" style="width: 100px; height: 100px;" alt="Your picture" /></p>
 				{% if message %}
 				<p><b>{{message}}</b></p>
 				{% elif done %}
 				<p><b>Picture saved.</b> The small version takes a few seconds. Reload this page to see it.</p>
 				{% endif %}
-				<form method="post" action="/avatar" enctype="multipart/form-data">
+				<form method="post" action="{{ROOT}}/avatar" enctype="multipart/form-data">
 					<input type="file" name="picture" accept="image/png,image/jpeg,image/gif" required />
 					<button type="submit" style="font-size:14px; height: 25px">Upload</button>
 				</form>
