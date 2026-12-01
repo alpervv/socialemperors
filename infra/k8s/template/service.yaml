@@ -1,0 +1,12 @@
+# GKE keeps a network endpoint group (NEG) with the addresses of this group's pods. Each group sets the NEG's name,
+# and the load balancer in ../../terraform/lb.tf finds it by that name.
+apiVersion: v1
+kind: Service
+metadata:
+  name: game
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

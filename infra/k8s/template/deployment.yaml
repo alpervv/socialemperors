@@ -1,0 +1,101 @@
+# One server group. The four groups in ../base are copies of this, so they only differ where base says so.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: game
+spec:
+  # no replicas: the HPA decides, and applying this file must not undo its decision
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    spec:
+      serviceAccountName: game
+      automountServiceAccountToken: false
+      # otherwise a Service named redis would set REDIS_PORT
+      enableServiceLinks: false
+      # preStop plus gunicorn's graceful_timeout
+      terminationGracePeriodSeconds: 65
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: game
+      containers:
+        - name: game
+          image: game
+          envFrom:
+            - configMapRef:
+                name: game-env
+          env:
+            - name: SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: game
+                  key: SECRET_KEY
+            - name: WEB_CONCURRENCY
+              value: "1"
+            - name: WEB_THREADS
+              value: "4"
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: metrics
+              containerPort: 9090
+          resources:
+            requests:
+              cpu: 500m
+              memory: 256Mi
+            # A fixed CPU, so that a copy is worth the same in every test run
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 2
+            timeoutSeconds: 2
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 3
+          # Only that gunicorn accepts connections. When Redis hangs, /healthz waits behind the requests that wait
+          # for Redis, and restarting every pod would make that worse. Gunicorn restarts stuck workers on its own.
+          livenessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          lifecycle:
+            # The load balancer needs some time to stop sending requests to a pod that is going away.
+            preStop:
+              exec:
+                command: ["sleep", "40"]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            medium: Memory
+            sizeLimit: 64Mi

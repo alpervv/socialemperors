@@ -15,8 +15,9 @@ variable "zone" {
 }
 
 variable "name" {
-  type    = string
-  default = "cmpe48a"
+  description = "Also the start of the NEG names in ../k8s/base/*/kustomization.yaml."
+  type        = string
+  default     = "cmpe48a"
 }
 
 variable "node_machine_type" {
@@ -66,4 +67,16 @@ variable "error_reports_public" {
   description = "Let the load balancer call the error-report function without authentication (grants allUsers, which an org policy may block)."
   type        = bool
   default     = false
+}
+
+variable "lb_enabled" {
+  description = "Create the load balancer. Only after deploy.sh has run once. Turning it off gives its address back."
+  type        = bool
+  default     = false
+}
+
+variable "lb_log_sample_rate" {
+  description = "Share of the game requests that the load balancer logs, 0 to 1."
+  type        = number
+  default     = 1
 }

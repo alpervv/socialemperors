@@ -1,0 +1,25 @@
+# Managed Prometheus. It bills per sample, so the histogram buckets stay behind: count and sum are enough for averages,
+# and the load balancer already measures the percentiles.
+apiVersion: monitoring.googleapis.com/v1
+kind: PodMonitoring
+metadata:
+  name: game
+spec:
+  selector:
+    matchLabels:
+      app: game
+  endpoints:
+    - port: metrics
+      path: /metrics
+      interval: 30s
+      metricRelabeling:
+        - action: drop
+          sourceLabels: [__name__]
+          regex: .+_bucket
+        - action: keep
+          sourceLabels: [__name__]
+          regex: game_.+
+  targetLabels:
+    metadata: [pod, container, node]
+    fromPod:
+      - from: group

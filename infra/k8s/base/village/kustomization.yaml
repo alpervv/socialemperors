@@ -1,0 +1,37 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../template
+nameSuffix: -village
+labels:
+  - pairs:
+      group: village
+    includeSelectors: true
+patches:
+  - target:
+      kind: Service
+    patch: |
+      apiVersion: v1
+      kind: Service
+      metadata:
+        name: game
+        annotations:
+          cloud.google.com/neg: '{"exposed_ports": {"80": {"name": "cmpe48a-village"}}}'
+  # This group stores the uploaded pictures, so it runs as the account that may write to the uploads bucket. It also
+  # has more threads: get_up_data.php holds one for up to 10 seconds while it waits for a unit pack.
+  - target:
+      kind: Deployment
+    patch: |
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: game
+      spec:
+        template:
+          spec:
+            serviceAccountName: village
+            containers:
+              - name: game
+                env:
+                  - name: WEB_THREADS
+                    value: "8"

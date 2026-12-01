@@ -1,0 +1,16 @@
+# Copy to terraform.tfvars and change project_id. Keep every value in there, so that a later apply does not undo one.
+
+project_id = "your-project-id"
+
+# The load balancer calls the error-reports function without a login.
+error_reports_public = true
+
+# Set to true after deploy.sh has run once.
+lb_enabled = false
+
+# The VM that sends the load. Only needed during tests.
+locust_enabled = false
+
+# Between sessions: node_max = 0 and redis_running = false. The game is down, the saves and the address stay.
+# node_max      = 0
+# redis_running = false

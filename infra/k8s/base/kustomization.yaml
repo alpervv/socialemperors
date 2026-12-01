@@ -1,0 +1,11 @@
+# The whole game: four server groups made of one image. deploy.sh adds the image and the addresses.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: default
+resources:
+  - serviceaccounts.yaml
+  - monitoring.yaml
+  - village
+  - command
+  - config
+  - pvp

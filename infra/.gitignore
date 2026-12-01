@@ -4,3 +4,4 @@
 *.tfvars
 *.tfplan
 __pycache__/
+k8s/.generated/
