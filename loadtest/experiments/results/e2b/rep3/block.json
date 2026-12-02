@@ -1,0 +1,92 @@
+{
+ "id": "e2b-rep3",
+ "order_seed": 9103,
+ "suts": [
+  {
+   "name": "sut-village",
+   "group": "village",
+   "node": "gke-cmpe48a-exp-f3dd3cba-pm5l",
+   "cpu": "500m",
+   "request": "360m",
+   "workers": "1",
+   "threads": "8"
+  },
+  {
+   "name": "sut-command",
+   "group": "command",
+   "node": "gke-cmpe48a-exp-f3dd3cba-pm5l",
+   "cpu": "500m",
+   "request": "360m",
+   "workers": "1",
+   "threads": "4"
+  },
+  {
+   "name": "sut-config",
+   "group": "config",
+   "node": "gke-cmpe48a-exp-f3dd3cba-pm5l",
+   "cpu": "500m",
+   "request": "360m",
+   "workers": "1",
+   "threads": "4"
+  },
+  {
+   "name": "sut-pvp",
+   "group": "pvp",
+   "node": "gke-cmpe48a-exp-f3dd3cba-pm5l",
+   "cpu": "500m",
+   "request": "360m",
+   "workers": "1",
+   "threads": "4"
+  }
+ ],
+ "runs": [
+  {
+   "name": "config-11.8",
+   "sut": "sut-config",
+   "op": "config",
+   "rate": 11.8,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 2032,
+   "label": "overload",
+   "concurrency": 5000
+  },
+  {
+   "name": "pvp-96",
+   "sut": "sut-pvp",
+   "op": "pvp",
+   "rate": 96,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 2033,
+   "label": "overload",
+   "concurrency": 5000
+  },
+  {
+   "name": "command-105",
+   "sut": "sut-command",
+   "op": "command",
+   "rate": 105,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 2031,
+   "label": "overload",
+   "concurrency": 5000
+  },
+  {
+   "name": "village_login-2.28",
+   "sut": "sut-village",
+   "op": "village_login",
+   "rate": 2.28,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 2030,
+   "label": "overload",
+   "concurrency": 5000
+  }
+ ]
+}

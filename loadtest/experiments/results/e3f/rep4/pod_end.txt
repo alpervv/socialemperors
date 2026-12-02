@@ -1,0 +1,8 @@
+sut-pair-7db9f7b8ff-5nwhp restarts [0]
+sut-pair-7db9f7b8ff-rh2s6 restarts [0]
+sut-v1000w1-7f8c575575-k8g7j restarts [0]
+sut-v1000w2-676cbc9fcc-fv27h restarts [0]
+sut-v250w1-7446f48fdb-bcf8d restarts [0]
+sut-v250w2-7fc78cdb7b-xs9pf restarts [0]
+sut-v500w1-554d96ddc8-h58s6 restarts [0]
+sut-v500w2-87fc4c9b8-zjg7d restarts [0]

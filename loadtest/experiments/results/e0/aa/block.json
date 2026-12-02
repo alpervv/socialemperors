@@ -1,0 +1,202 @@
+{
+ "id": "e0-aa",
+ "order_seed": 7001,
+ "suts": [
+  {
+   "name": "sut-village",
+   "group": "village",
+   "node": "gke-cmpe48a-exp-f3dd3cba-pm5l",
+   "cpu": "500m",
+   "request": "360m",
+   "workers": "1",
+   "threads": "8"
+  },
+  {
+   "name": "sut-command",
+   "group": "command",
+   "node": "gke-cmpe48a-exp-f3dd3cba-pm5l",
+   "cpu": "500m",
+   "request": "360m",
+   "workers": "1",
+   "threads": "4"
+  }
+ ],
+ "runs": [
+  {
+   "name": "village_login-B4",
+   "label": "B",
+   "sut": "sut-village",
+   "op": "village_login",
+   "rate": 1.08,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 5004
+  },
+  {
+   "name": "village_login-A0",
+   "label": "A",
+   "sut": "sut-village",
+   "op": "village_login",
+   "rate": 1.08,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 5000
+  },
+  {
+   "name": "village_login-B6",
+   "label": "B",
+   "sut": "sut-village",
+   "op": "village_login",
+   "rate": 1.08,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 5006
+  },
+  {
+   "name": "command-A8",
+   "label": "A",
+   "sut": "sut-command",
+   "op": "command",
+   "rate": 50,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 5008
+  },
+  {
+   "name": "command-B15",
+   "label": "B",
+   "sut": "sut-command",
+   "op": "command",
+   "rate": 50,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 5015
+  },
+  {
+   "name": "village_login-B7",
+   "label": "B",
+   "sut": "sut-village",
+   "op": "village_login",
+   "rate": 1.08,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 5007
+  },
+  {
+   "name": "command-A9",
+   "label": "A",
+   "sut": "sut-command",
+   "op": "command",
+   "rate": 50,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 5009
+  },
+  {
+   "name": "village_login-A1",
+   "label": "A",
+   "sut": "sut-village",
+   "op": "village_login",
+   "rate": 1.08,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 5001
+  },
+  {
+   "name": "command-B14",
+   "label": "B",
+   "sut": "sut-command",
+   "op": "command",
+   "rate": 50,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 5014
+  },
+  {
+   "name": "village_login-A2",
+   "label": "A",
+   "sut": "sut-village",
+   "op": "village_login",
+   "rate": 1.08,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 5002
+  },
+  {
+   "name": "command-B12",
+   "label": "B",
+   "sut": "sut-command",
+   "op": "command",
+   "rate": 50,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 5012
+  },
+  {
+   "name": "command-B13",
+   "label": "B",
+   "sut": "sut-command",
+   "op": "command",
+   "rate": 50,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 5013
+  },
+  {
+   "name": "command-A10",
+   "label": "A",
+   "sut": "sut-command",
+   "op": "command",
+   "rate": 50,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 5010
+  },
+  {
+   "name": "village_login-B5",
+   "label": "B",
+   "sut": "sut-village",
+   "op": "village_login",
+   "rate": 1.08,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 5005
+  },
+  {
+   "name": "command-A11",
+   "label": "A",
+   "sut": "sut-command",
+   "op": "command",
+   "rate": 50,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 5011
+  },
+  {
+   "name": "village_login-A3",
+   "label": "A",
+   "sut": "sut-village",
+   "op": "village_login",
+   "rate": 1.08,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 5003
+  }
+ ]
+}

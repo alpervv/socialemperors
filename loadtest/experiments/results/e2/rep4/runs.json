@@ -1,0 +1,1015 @@
+[
+ {
+  "run": "00-pvp-46",
+  "op": "pvp",
+  "rate": 46,
+  "label": "rep4/pvp/46",
+  "t0": 1796147453.7551131,
+  "planned": 5499,
+  "offered_per_s": 45.825,
+  "finished_per_s": 45.825,
+  "failed_share": 0.0,
+  "finished_share": 1.0,
+  "problems": {},
+  "latency_ms": {
+   "pvp search": {
+    "n": 5499,
+    "mean": 13.73654158467877,
+    "p50": 10.043144226074219,
+    "p95": 34.21084880828856,
+    "p99": 82.1066188812255
+   }
+  },
+  "operation_ms": {
+   "mean": 13.73654158467877,
+   "p50": 10.043144226074219,
+   "p95": 34.21084880828856,
+   "p99": 82.1066188812255
+  },
+  "second_half_to_first": 0.9552073671755301,
+  "send_lag_p99_ms": 1.7290115356445312,
+  "loop_lag_p99_ms": 1.2648799995076816,
+  "generator_cpu": 0.06169605625260019,
+  "unfinished": 0,
+  "saturated": [],
+  "target_missed": {},
+  "void": false,
+  "cpu_cores": 0.277918565740312,
+  "throttled_share": 0.061700440938676514,
+  "node_busy": 0.20621338062684413,
+  "node_steal": 0.0010117247001823796,
+  "cpu_ms_per_op": 6.064780485331412,
+  "redis_cores": 0.025121563253294236,
+  "server_counted": 6837.0,
+  "client_counted": 6837
+ },
+ {
+  "run": "01-command-17",
+  "op": "command",
+  "rate": 17,
+  "label": "rep4/command/17",
+  "t0": 1796147616.433787,
+  "planned": 2048,
+  "offered_per_s": 17.066666666666666,
+  "finished_per_s": 17.066666666666666,
+  "failed_share": 0.0,
+  "finished_share": 1.0,
+  "problems": {},
+  "latency_ms": {
+   "command": {
+    "n": 2048,
+    "mean": 9.414773434400558,
+    "p50": 8.643507957458496,
+    "p95": 12.293636798858643,
+    "p99": 23.12877893447862
+   }
+  },
+  "operation_ms": {
+   "mean": 9.414773434400558,
+   "p50": 8.643507957458496,
+   "p95": 12.293636798858643,
+   "p99": 23.12877893447862
+  },
+  "second_half_to_first": 0.9821880391735245,
+  "send_lag_p99_ms": 1.7631649971008299,
+  "loop_lag_p99_ms": 1.2388850002025693,
+  "generator_cpu": 0.02799281068146966,
+  "unfinished": 0,
+  "saturated": [],
+  "target_missed": {},
+  "void": false,
+  "cpu_cores": 0.09752209888643772,
+  "throttled_share": 0.0008539712546146474,
+  "node_busy": 0.10411910666886659,
+  "node_steal": 0.0007945141596517655,
+  "cpu_ms_per_op": 5.71418548162721,
+  "redis_cores": 0.012226611892241123,
+  "server_counted": 2569.0,
+  "client_counted": 2569
+ },
+ {
+  "run": "02-pvp-61",
+  "op": "pvp",
+  "rate": 61,
+  "label": "rep4/pvp/61",
+  "t0": 1796147779.1374528,
+  "planned": 7288,
+  "offered_per_s": 60.733333333333334,
+  "finished_per_s": 60.733333333333334,
+  "failed_share": 0.0,
+  "finished_share": 1.0,
+  "problems": {},
+  "latency_ms": {
+   "pvp search": {
+    "n": 7288,
+    "mean": 23.985502356101076,
+    "p50": 11.434555053710938,
+    "p95": 92.06821918487549,
+    "p99": 134.04550790786746
+   }
+  },
+  "operation_ms": {
+   "mean": 23.985502356101076,
+   "p50": 11.434555053710938,
+   "p95": 92.06821918487549,
+   "p99": 134.04550790786746
+  },
+  "second_half_to_first": 0.7471550857142493,
+  "send_lag_p99_ms": 1.6353225708007815,
+  "loop_lag_p99_ms": 1.2352559999271735,
+  "generator_cpu": 0.07359165242670818,
+  "unfinished": 0,
+  "saturated": [],
+  "target_missed": {},
+  "void": false,
+  "cpu_cores": 0.37434074000643025,
+  "throttled_share": 0.259231917606221,
+  "node_busy": 0.2587332455020175,
+  "node_steal": 0.0011366969534855166,
+  "cpu_ms_per_op": 6.163678485286996,
+  "redis_cores": 0.03082274668777624,
+  "server_counted": 9126.0,
+  "client_counted": 9126
+ },
+ {
+  "run": "03-village_login-1.44",
+  "op": "village_login",
+  "rate": 1.44,
+  "label": "rep4/village_login/1.44",
+  "t0": 1796147941.7560809,
+  "planned": 182,
+  "offered_per_s": 1.5166666666666666,
+  "finished_per_s": 1.5333333333333334,
+  "failed_share": 0.0,
+  "finished_share": 1.010989010989011,
+  "problems": {},
+  "latency_ms": {
+   "login page": {
+    "n": 182,
+    "mean": 641.9947880965012,
+    "p50": 532.4180126190186,
+    "p95": 1377.2872924804685,
+    "p99": 1784.9981784820557
+   },
+   "login": {
+    "n": 182,
+    "mean": 100.66320869948838,
+    "p50": 65.5745267868042,
+    "p95": 289.40517902374256,
+    "p99": 576.682434082031
+   },
+   "play page": {
+    "n": 182,
+    "mean": 677.2838555849515,
+    "p50": 538.4259223937988,
+    "p95": 1597.58323431015,
+    "p99": 1921.8362045288084
+   },
+   "own village": {
+    "n": 182,
+    "mean": 635.9808300877665,
+    "p50": 524.4821310043335,
+    "p95": 1437.579023838043,
+    "p99": 1705.4330563545225
+   }
+  },
+  "operation_ms": {
+   "mean": 2056.0300323989363,
+   "p50": 1701.5929222106934,
+   "p95": 4473.320674896239,
+   "p99": 4875.812780857086
+  },
+  "second_half_to_first": 0.5375743369359797,
+  "send_lag_p99_ms": 4.351303577423089,
+  "loop_lag_p99_ms": 2.7591650006797837,
+  "generator_cpu": 0.027257105027758032,
+  "unfinished": 0,
+  "saturated": [],
+  "target_missed": {
+   "login page": 1377,
+   "play page": 1598,
+   "own village": 1438
+  },
+  "void": false,
+  "cpu_cores": 0.3896775607792845,
+  "throttled_share": 0.9057799716163999,
+  "node_busy": 0.25661326825337105,
+  "node_steal": 0.0008891832905005879,
+  "cpu_ms_per_op": 254.1375396386638,
+  "redis_cores": 0.02240671449138271,
+  "server_counted": 916.0,
+  "client_counted": 916
+ },
+ {
+  "run": "04-command-67",
+  "op": "command",
+  "rate": 67,
+  "label": "rep4/command/67",
+  "t0": 1796148104.7036285,
+  "planned": 8059,
+  "offered_per_s": 67.15833333333333,
+  "finished_per_s": 67.18333333333334,
+  "failed_share": 0.0,
+  "finished_share": 1.0003722546221616,
+  "problems": {},
+  "latency_ms": {
+   "command": {
+    "n": 8059,
+    "mean": 27.453787318825025,
+    "p50": 11.700153350830078,
+    "p95": 100.6458759307861,
+    "p99": 162.70236492156988
+   }
+  },
+  "operation_ms": {
+   "mean": 27.453787318825025,
+   "p50": 11.700153350830078,
+   "p95": 100.6458759307861,
+   "p99": 162.70236492156988
+  },
+  "second_half_to_first": 1.1493237004427193,
+  "send_lag_p99_ms": 1.7523860931396487,
+  "loop_lag_p99_ms": 1.2517940005636747,
+  "generator_cpu": 0.09129277625700176,
+  "unfinished": 0,
+  "saturated": [],
+  "target_missed": {},
+  "void": false,
+  "cpu_cores": 0.3932548881020151,
+  "throttled_share": 0.3548088662010126,
+  "node_busy": 0.2696808758011179,
+  "node_steal": 0.0022387997440756987,
+  "cpu_ms_per_op": 5.853459014170406,
+  "redis_cores": 0.03128360541950978,
+  "server_counted": 10120.0,
+  "client_counted": 10120
+ },
+ {
+  "run": "05-command-34",
+  "op": "command",
+  "rate": 34,
+  "label": "rep4/command/34",
+  "t0": 1796148267.5292642,
+  "planned": 3964,
+  "offered_per_s": 33.03333333333333,
+  "finished_per_s": 33.041666666666664,
+  "failed_share": 0.0,
+  "finished_share": 1.0002522704339052,
+  "problems": {},
+  "latency_ms": {
+   "command": {
+    "n": 3964,
+    "mean": 10.72534699252347,
+    "p50": 8.780479431152344,
+    "p95": 15.2215838432312,
+    "p99": 52.74228334426872
+   }
+  },
+  "operation_ms": {
+   "mean": 10.72534699252347,
+   "p50": 8.780479431152344,
+   "p95": 15.2215838432312,
+   "p99": 52.74228334426872
+  },
+  "second_half_to_first": 1.0023378151717206,
+  "send_lag_p99_ms": 1.7739224433898926,
+  "loop_lag_p99_ms": 1.2629039985768005,
+  "generator_cpu": 0.049435078028478525,
+  "unfinished": 0,
+  "saturated": [],
+  "target_missed": {},
+  "void": false,
+  "cpu_cores": 0.1871400241327799,
+  "throttled_share": 0.012520871821220995,
+  "node_busy": 0.1522027593223203,
+  "node_steal": 0.0010136810007622863,
+  "cpu_ms_per_op": 5.66375861183697,
+  "redis_cores": 0.019870304194554458,
+  "server_counted": 4971.0,
+  "client_counted": 4971
+ },
+ {
+  "run": "06-village_login-1.08",
+  "op": "village_login",
+  "rate": 1.08,
+  "label": "rep4/village_login/1.08",
+  "t0": 1796148430.1905448,
+  "planned": 141,
+  "offered_per_s": 1.175,
+  "finished_per_s": 1.1666666666666667,
+  "failed_share": 0.0,
+  "finished_share": 0.9929078014184397,
+  "problems": {},
+  "latency_ms": {
+   "login page": {
+    "n": 141,
+    "mean": 377.0705283956325,
+    "p50": 279.06107902526855,
+    "p95": 978.4610271453857,
+    "p99": 1433.017969131469
+   },
+   "login": {
+    "n": 141,
+    "mean": 42.959179438597765,
+    "p50": 11.187076568603516,
+    "p95": 141.8921947479248,
+    "p99": 217.48700141906735
+   },
+   "play page": {
+    "n": 141,
+    "mean": 353.356364770984,
+    "p50": 276.1409282684326,
+    "p95": 944.0329074859619,
+    "p99": 1142.9546833038326
+   },
+   "own village": {
+    "n": 141,
+    "mean": 340.47214190165204,
+    "p50": 228.72400283813477,
+    "p95": 908.8521003723145,
+    "p99": 1306.986951828003
+   }
+  },
+  "operation_ms": {
+   "mean": 1113.9592836934623,
+   "p50": 839.9698734283447,
+   "p95": 2805.8431148529053,
+   "p99": 3382.0812225341783
+  },
+  "second_half_to_first": 0.9024485823512344,
+  "send_lag_p99_ms": 1.7600059509277324,
+  "loop_lag_p99_ms": 1.272679000248897,
+  "generator_cpu": 0.019262639340026706,
+  "unfinished": 0,
+  "saturated": [],
+  "target_missed": {
+   "login page": 978,
+   "play page": 944,
+   "own village": 909
+  },
+  "void": false,
+  "cpu_cores": 0.2895071850927787,
+  "throttled_share": 0.7073957069109752,
+  "node_busy": 0.20357695104629925,
+  "node_steal": 0.0008426376458179452,
+  "cpu_ms_per_op": 248.1490157938103,
+  "redis_cores": 0.01739251826787959,
+  "server_counted": 656.0,
+  "client_counted": 656
+ },
+ {
+  "run": "07-village_login-1.71",
+  "op": "village_login",
+  "rate": 1.71,
+  "label": "rep4/village_login/1.71",
+  "t0": 1796148593.15874,
+  "planned": 222,
+  "offered_per_s": 1.85,
+  "finished_per_s": 1.7166666666666666,
+  "failed_share": 0.0,
+  "finished_share": 0.9279279279279279,
+  "problems": {},
+  "latency_ms": {
+   "login page": {
+    "n": 222,
+    "mean": 2072.448879748851,
+    "p50": 2279.518961906433,
+    "p95": 3541.7389154434204,
+    "p99": 3884.826054573058
+   },
+   "login": {
+    "n": 222,
+    "mean": 982.3104379413364,
+    "p50": 1077.4916410446167,
+    "p95": 2103.1587839126587,
+    "p99": 2449.256706237793
+   },
+   "play page": {
+    "n": 222,
+    "mean": 2080.960966445304,
+    "p50": 2292.6310300827026,
+    "p95": 3487.074995040893,
+    "p99": 3723.2491374015804
+   },
+   "own village": {
+    "n": 222,
+    "mean": 1956.4604028925166,
+    "p50": 2098.2205867767334,
+    "p95": 3203.5435795783997,
+    "p99": 3596.3990139961234
+   }
+  },
+  "operation_ms": {
+   "mean": 7092.268510981723,
+   "p50": 7890.888094902039,
+   "p95": 11071.688485145569,
+   "p99": 11545.325717926024
+  },
+  "second_half_to_first": 1.9673322953254078,
+  "send_lag_p99_ms": 1.6666746139526354,
+  "loop_lag_p99_ms": 2.017759999216648,
+  "generator_cpu": 0.030777855724373693,
+  "unfinished": 0,
+  "saturated": [
+   "finished<95%",
+   "growing"
+  ],
+  "target_missed": {
+   "login page": 3542,
+   "login": 2103,
+   "play page": 3487,
+   "own village": 3204
+  },
+  "void": false,
+  "cpu_cores": 0.46848055026229335,
+  "throttled_share": 0.9530903527327618,
+  "node_busy": 0.3007505595773837,
+  "node_steal": 0.0009252259629724615,
+  "cpu_ms_per_op": 272.9012914149282,
+  "redis_cores": 0.025078570659439,
+  "server_counted": 1096.0,
+  "client_counted": 1096
+ },
+ {
+  "run": "08-config-6",
+  "op": "config",
+  "rate": 6,
+  "label": "rep4/config/6",
+  "t0": 1796148761.0193157,
+  "planned": 695,
+  "offered_per_s": 5.791666666666667,
+  "finished_per_s": 5.791666666666667,
+  "failed_share": 0.0,
+  "finished_share": 1.0,
+  "problems": {},
+  "latency_ms": {
+   "config": {
+    "n": 695,
+    "mean": 154.02706372652122,
+    "p50": 130.1870346069336,
+    "p95": 379.66976165771473,
+    "p99": 576.2061786651601
+   }
+  },
+  "operation_ms": {
+   "mean": 154.02706372652122,
+   "p50": 130.1870346069336,
+   "p95": 379.66976165771473,
+   "p99": 576.2061786651601
+  },
+  "second_half_to_first": 0.9330117595469262,
+  "send_lag_p99_ms": 3.016023635864256,
+  "loop_lag_p99_ms": 3.137806000449925,
+  "generator_cpu": 0.04286859943138741,
+  "unfinished": 0,
+  "saturated": [],
+  "target_missed": {},
+  "void": false,
+  "cpu_cores": 0.2820602425446369,
+  "throttled_share": 0.38718374507483433,
+  "node_busy": 0.19573639339555948,
+  "node_steal": 0.0005059235947051633,
+  "cpu_ms_per_op": 48.7010490724553,
+  "redis_cores": 0.003105156817179496,
+  "server_counted": 878.0,
+  "client_counted": 878
+ },
+ {
+  "run": "09-config-2",
+  "op": "config",
+  "rate": 2,
+  "label": "rep4/config/2",
+  "t0": 1796148923.5373487,
+  "planned": 223,
+  "offered_per_s": 1.8583333333333334,
+  "finished_per_s": 1.8583333333333334,
+  "failed_share": 0.0,
+  "finished_share": 1.0,
+  "problems": {},
+  "latency_ms": {
+   "config": {
+    "n": 223,
+    "mean": 74.37510019995172,
+    "p50": 57.21306800842285,
+    "p95": 153.94654273986816,
+    "p99": 210.04015922546387
+   }
+  },
+  "operation_ms": {
+   "mean": 74.37510019995172,
+   "p50": 57.21306800842285,
+   "p95": 153.94654273986816,
+   "p99": 210.04015922546387
+  },
+  "second_half_to_first": 1.0442528648139722,
+  "send_lag_p99_ms": 1.5857362747192383,
+  "loop_lag_p99_ms": 2.0759720020578216,
+  "generator_cpu": 0.021223237214329328,
+  "unfinished": 0,
+  "saturated": [],
+  "target_missed": {},
+  "void": false,
+  "cpu_cores": 0.09023796865971237,
+  "throttled_share": 0.08795412474496903,
+  "node_busy": 0.10143356328114983,
+  "node_steal": 0.0005491721116452527,
+  "cpu_ms_per_op": 48.558548157692755,
+  "redis_cores": 0.003154931779411167,
+  "server_counted": 276.0,
+  "client_counted": 276
+ },
+ {
+  "run": "10-config-4",
+  "op": "config",
+  "rate": 4,
+  "label": "rep4/config/4",
+  "t0": 1796149085.7331161,
+  "planned": 498,
+  "offered_per_s": 4.15,
+  "finished_per_s": 4.15,
+  "failed_share": 0.0,
+  "finished_share": 1.0,
+  "problems": {},
+  "latency_ms": {
+   "config": {
+    "n": 498,
+    "mean": 125.29042590574089,
+    "p50": 91.89188480377197,
+    "p95": 300.82027912139887,
+    "p99": 414.8964285850522
+   }
+  },
+  "operation_ms": {
+   "mean": 125.29042590574089,
+   "p50": 91.89188480377197,
+   "p95": 300.82027912139887,
+   "p99": 414.8964285850522
+  },
+  "second_half_to_first": 1.1157189515240893,
+  "send_lag_p99_ms": 3.437631130218499,
+  "loop_lag_p99_ms": 5.663625000306635,
+  "generator_cpu": 0.04176225445475435,
+  "unfinished": 0,
+  "saturated": [],
+  "target_missed": {},
+  "void": false,
+  "cpu_cores": 0.20208645636280087,
+  "throttled_share": 0.2734680621111138,
+  "node_busy": 0.15439815354216901,
+  "node_steal": 0.0005066973767847603,
+  "cpu_ms_per_op": 48.695531653686956,
+  "redis_cores": 0.003223905755295675,
+  "server_counted": 615.0,
+  "client_counted": 615
+ },
+ {
+  "run": "11-pvp-30",
+  "op": "pvp",
+  "rate": 30,
+  "label": "rep4/pvp/30",
+  "t0": 1796149248.012184,
+  "planned": 3611,
+  "offered_per_s": 30.091666666666665,
+  "finished_per_s": 30.091666666666665,
+  "failed_share": 0.0,
+  "finished_share": 1.0,
+  "problems": {},
+  "latency_ms": {
+   "pvp search": {
+    "n": 3611,
+    "mean": 11.388085285272338,
+    "p50": 9.66191291809082,
+    "p95": 17.14301109313965,
+    "p99": 46.475958824157765
+   }
+  },
+  "operation_ms": {
+   "mean": 11.388085285272338,
+   "p50": 9.66191291809082,
+   "p95": 17.14301109313965,
+   "p99": 46.475958824157765
+  },
+  "second_half_to_first": 1.0046387050960819,
+  "send_lag_p99_ms": 1.6588211059570312,
+  "loop_lag_p99_ms": 1.2620959998457666,
+  "generator_cpu": 0.04147651104863408,
+  "unfinished": 0,
+  "saturated": [],
+  "target_missed": {},
+  "void": false,
+  "cpu_cores": 0.1832847747475337,
+  "throttled_share": 0.010880166151568884,
+  "node_busy": 0.15425117121841858,
+  "node_steal": 0.0010130500386304844,
+  "cpu_ms_per_op": 6.090881464886193,
+  "redis_cores": 0.018704043220122438,
+  "server_counted": 4503.0,
+  "client_counted": 4503
+ },
+ {
+  "run": "12-village_login-0.72",
+  "op": "village_login",
+  "rate": 0.72,
+  "label": "rep4/village_login/0.72",
+  "t0": 1796149410.6654704,
+  "planned": 71,
+  "offered_per_s": 0.5107913669064749,
+  "finished_per_s": 0.5107913669064749,
+  "failed_share": 0.0,
+  "finished_share": 1.0,
+  "problems": {},
+  "latency_ms": {
+   "login page": {
+    "n": 71,
+    "mean": 205.5917155574745,
+    "p50": 157.34505653381348,
+    "p95": 389.560341835022,
+    "p99": 439.5778656005858
+   },
+   "login": {
+    "n": 71,
+    "mean": 19.794111520471706,
+    "p50": 2.9549598693847656,
+    "p95": 92.83387660980225,
+    "p99": 115.99481105804435
+   },
+   "play page": {
+    "n": 71,
+    "mean": 174.34886139883122,
+    "p50": 160.59207916259766,
+    "p95": 311.50710582733154,
+    "p99": 332.0039272308349
+   },
+   "own village": {
+    "n": 71,
+    "mean": 165.53120881738798,
+    "p50": 118.5300350189209,
+    "p95": 371.8585968017578,
+    "p99": 458.26566219329817
+   }
+  },
+  "operation_ms": {
+   "mean": 565.3529570136271,
+   "p50": 456.0871124267578,
+   "p95": 987.1044158935547,
+   "p99": 1143.5260772705076
+  },
+  "second_half_to_first": 0.9839076075648531,
+  "send_lag_p99_ms": 1.5598297119140623,
+  "loop_lag_p99_ms": 1.232534999144261,
+  "generator_cpu": 0.011895551660507807,
+  "unfinished": 0,
+  "saturated": [],
+  "target_missed": {
+   "login page": 390,
+   "play page": 312,
+   "own village": 372
+  },
+  "void": false,
+  "cpu_cores": 0.12060521563575571,
+  "throttled_share": 0.5069860279441117,
+  "node_busy": 0.11288107455525775,
+  "node_steal": 0.00043714106806666043,
+  "cpu_ms_per_op": 236.1144362446485,
+  "redis_cores": 0.009566154917691087,
+  "server_counted": 376.0,
+  "client_counted": 376
+ },
+ {
+  "run": "13-config-8",
+  "op": "config",
+  "rate": 8,
+  "label": "rep4/config/8",
+  "t0": 1796149591.6622183,
+  "planned": 952,
+  "offered_per_s": 7.933333333333334,
+  "finished_per_s": 7.983333333333333,
+  "failed_share": 0.0,
+  "finished_share": 1.0063025210084033,
+  "problems": {},
+  "latency_ms": {
+   "config": {
+    "n": 952,
+    "mean": 253.0454399705935,
+    "p50": 211.78293228149414,
+    "p95": 611.1497282981873,
+    "p99": 737.3279929161072
+   }
+  },
+  "operation_ms": {
+   "mean": 253.0454399705935,
+   "p50": 211.78293228149414,
+   "p95": 611.1497282981873,
+   "p99": 737.3279929161072
+  },
+  "second_half_to_first": 0.6033828121169286,
+  "send_lag_p99_ms": 7.704257965087893,
+  "loop_lag_p99_ms": 6.580992997623977,
+  "generator_cpu": 0.07666631392416029,
+  "unfinished": 0,
+  "saturated": [],
+  "target_missed": {},
+  "void": false,
+  "cpu_cores": 0.39425083954774126,
+  "throttled_share": 0.6468824147177434,
+  "node_busy": 0.25760719796446874,
+  "node_steal": 0.0005893752824918053,
+  "cpu_ms_per_op": 49.384238774247336,
+  "redis_cores": 0.003375343179523327,
+  "server_counted": 1174.0,
+  "client_counted": 1174
+ },
+ {
+  "run": "14-command-50",
+  "op": "command",
+  "rate": 50,
+  "label": "rep4/command/50",
+  "t0": 1796149754.3186765,
+  "planned": 5874,
+  "offered_per_s": 48.95,
+  "finished_per_s": 48.9,
+  "failed_share": 0.0,
+  "finished_share": 0.9989785495403473,
+  "problems": {},
+  "latency_ms": {
+   "command": {
+    "n": 5874,
+    "mean": 12.001584328718643,
+    "p50": 9.22703742980957,
+    "p95": 23.892116546630813,
+    "p99": 61.76927089691146
+   }
+  },
+  "operation_ms": {
+   "mean": 12.001584328718643,
+   "p50": 9.22703742980957,
+   "p95": 23.892116546630813,
+   "p99": 61.76927089691146
+  },
+  "second_half_to_first": 1.0034916912041063,
+  "send_lag_p99_ms": 1.8358802795410143,
+  "loop_lag_p99_ms": 1.2859520022175248,
+  "generator_cpu": 0.07177259001677917,
+  "unfinished": 0,
+  "saturated": [],
+  "target_missed": {},
+  "void": false,
+  "cpu_cores": 0.27701577275478145,
+  "throttled_share": 0.0625706135967887,
+  "node_busy": 0.2006435869231532,
+  "node_steal": 0.0011396532105301257,
+  "cpu_ms_per_op": 5.66494422811414,
+  "redis_cores": 0.025215344555739705,
+  "server_counted": 7440.0,
+  "client_counted": 7440
+ },
+ {
+  "run": "15-command-80",
+  "op": "command",
+  "rate": 80,
+  "label": "rep4/command/80",
+  "t0": 1796149917.3214915,
+  "planned": 9663,
+  "offered_per_s": 80.525,
+  "finished_per_s": 80.49166666666666,
+  "failed_share": 0.0,
+  "finished_share": 0.9995860498809893,
+  "problems": {},
+  "latency_ms": {
+   "command": {
+    "n": 9663,
+    "mean": 87.42995253757057,
+    "p50": 61.63287162780762,
+    "p95": 256.8405151367187,
+    "p99": 339.02387142181385
+   }
+  },
+  "operation_ms": {
+   "mean": 87.42995253757057,
+   "p50": 61.63287162780762,
+   "p95": 256.8405151367187,
+   "p99": 339.02387142181385
+  },
+  "second_half_to_first": 1.3817303206511438,
+  "send_lag_p99_ms": 1.7217206954956037,
+  "loop_lag_p99_ms": 1.2407339992932949,
+  "generator_cpu": 0.09781626803365215,
+  "unfinished": 0,
+  "saturated": [],
+  "target_missed": {},
+  "void": false,
+  "cpu_cores": 0.45987393783025343,
+  "throttled_share": 0.6972481222832876,
+  "node_busy": 0.29831565225030576,
+  "node_steal": 0.001096139690921111,
+  "cpu_ms_per_op": 5.713311164678581,
+  "redis_cores": 0.03388382441575146,
+  "server_counted": 12022.0,
+  "client_counted": 12022
+ },
+ {
+  "run": "16-village_login-0.36",
+  "op": "village_login",
+  "rate": 0.36,
+  "label": "rep4/village_login/0.36",
+  "t0": 1796150080.045199,
+  "planned": 105,
+  "offered_per_s": 0.3776978417266187,
+  "finished_per_s": 0.3776978417266187,
+  "failed_share": 0.0,
+  "finished_share": 1.0,
+  "problems": {},
+  "latency_ms": {
+   "login page": {
+    "n": 105,
+    "mean": 192.17277935573034,
+    "p50": 151.71194076538086,
+    "p95": 310.06693840026855,
+    "p99": 444.51838493347145
+   },
+   "login": {
+    "n": 105,
+    "mean": 12.54511106581915,
+    "p50": 3.0210018157958984,
+    "p95": 80.9247016906738,
+    "p99": 162.02932357788052
+   },
+   "play page": {
+    "n": 105,
+    "mean": 168.63776388622466,
+    "p50": 150.6490707397461,
+    "p95": 348.8595962524413,
+    "p99": 401.45142555236816
+   },
+   "own village": {
+    "n": 105,
+    "mean": 153.2341480255127,
+    "p50": 117.4471378326416,
+    "p95": 302.55198478698725,
+    "p99": 399.36850547790505
+   }
+  },
+  "operation_ms": {
+   "mean": 526.792810076759,
+   "p50": 454.83922958374023,
+   "p95": 915.0072574615479,
+   "p99": 1345.9533214569083
+  },
+  "second_half_to_first": 0.8550806475908374,
+  "send_lag_p99_ms": 1.5159797668457031,
+  "loop_lag_p99_ms": 1.1897599972144208,
+  "generator_cpu": 0.009443154808047007,
+  "unfinished": 0,
+  "saturated": [],
+  "target_missed": {
+   "login page": 310,
+   "play page": 349,
+   "own village": 303
+  },
+  "void": false,
+  "cpu_cores": 0.09078087877590171,
+  "throttled_share": 0.44989357169117344,
+  "node_busy": 0.10186827860056813,
+  "node_steal": 0.0007549427433533255,
+  "cpu_ms_per_op": 240.35318380667312,
+  "redis_cores": 0.007916186722562876,
+  "server_counted": 468.0,
+  "client_counted": 468
+ },
+ {
+  "run": "17-pvp-72",
+  "op": "pvp",
+  "rate": 72,
+  "label": "rep4/pvp/72",
+  "t0": 1796150400.8224418,
+  "planned": 8464,
+  "offered_per_s": 70.53333333333333,
+  "finished_per_s": 70.80833333333334,
+  "failed_share": 0.0,
+  "finished_share": 1.0038988657844992,
+  "problems": {},
+  "latency_ms": {
+   "pvp search": {
+    "n": 8464,
+    "mean": 107.52085930120292,
+    "p50": 39.92152214050293,
+    "p95": 513.7666583061211,
+    "p99": 673.1516075134285
+   }
+  },
+  "operation_ms": {
+   "mean": 107.52085930120292,
+   "p50": 39.92152214050293,
+   "p95": 513.7666583061211,
+   "p99": 673.1516075134285
+  },
+  "second_half_to_first": 0.29234325664990835,
+  "send_lag_p99_ms": 1.6023755073547372,
+  "loop_lag_p99_ms": 1.2269460014067564,
+  "generator_cpu": 0.0801244994340691,
+  "unfinished": 0,
+  "saturated": [],
+  "target_missed": {
+   "pvp search": 514
+  },
+  "void": false,
+  "cpu_cores": 0.45028439389551356,
+  "throttled_share": 0.6392644764061158,
+  "node_busy": 0.30193217649204507,
+  "node_steal": 0.0011788874191104267,
+  "cpu_ms_per_op": 6.359200572844725,
+  "redis_cores": 0.03233756518516107,
+  "server_counted": 10703.0,
+  "client_counted": 10703
+ },
+ {
+  "run": "18-pvp-15",
+  "op": "pvp",
+  "rate": 15,
+  "label": "rep4/pvp/15",
+  "t0": 1796150563.5952296,
+  "planned": 1767,
+  "offered_per_s": 14.725,
+  "finished_per_s": 14.725,
+  "failed_share": 0.0,
+  "finished_share": 1.0,
+  "problems": {},
+  "latency_ms": {
+   "pvp search": {
+    "n": 1767,
+    "mean": 10.522401461037257,
+    "p50": 9.596824645996094,
+    "p95": 14.463782310485831,
+    "p99": 24.496479034423764
+   }
+  },
+  "operation_ms": {
+   "mean": 10.522401461037257,
+   "p50": 9.596824645996094,
+   "p95": 14.463782310485831,
+   "p99": 24.496479034423764
+  },
+  "second_half_to_first": 0.9621449817591988,
+  "send_lag_p99_ms": 1.6593217849731445,
+  "loop_lag_p99_ms": 1.246941999124826,
+  "generator_cpu": 0.021770377690456078,
+  "unfinished": 0,
+  "saturated": [],
+  "target_missed": {},
+  "void": false,
+  "cpu_cores": 0.091431421894751,
+  "throttled_share": 0.0026155188378491644,
+  "node_busy": 0.10151538038815111,
+  "node_steal": 0.000844775034866805,
+  "cpu_ms_per_op": 6.209264644804821,
+  "redis_cores": 0.011435949717155816,
+  "server_counted": 2170.0,
+  "client_counted": 2170
+ },
+ {
+  "run": "19-config-9.5",
+  "op": "config",
+  "rate": 9.5,
+  "label": "rep4/config/9.5",
+  "t0": 1796150726.2675943,
+  "planned": 1140,
+  "offered_per_s": 9.5,
+  "finished_per_s": 9.491666666666667,
+  "failed_share": 0.0,
+  "finished_share": 0.9991228070175439,
+  "problems": {},
+  "latency_ms": {
+   "config": {
+    "n": 1140,
+    "mean": 725.0053539610745,
+    "p50": 706.5564393997192,
+    "p95": 1539.3265962600703,
+    "p99": 1850.546839237213
+   }
+  },
+  "operation_ms": {
+   "mean": 725.0053539610745,
+   "p50": 706.5564393997192,
+   "p95": 1539.3265962600703,
+   "p99": 1850.546839237213
+  },
+  "second_half_to_first": 1.167594895450182,
+  "send_lag_p99_ms": 4.078855514526359,
+  "loop_lag_p99_ms": 3.3463920000940535,
+  "generator_cpu": 0.0613306220675598,
+  "unfinished": 0,
+  "saturated": [],
+  "target_missed": {
+   "config": 1539
+  },
+  "void": false,
+  "cpu_cores": 0.4770452567014242,
+  "throttled_share": 0.9119127390953428,
+  "node_busy": 0.301849383446263,
+  "node_steal": 0.0008414676393114904,
+  "cpu_ms_per_op": 50.259377352213264,
+  "redis_cores": 0.0034417227103323476,
+  "server_counted": 1427.0,
+  "client_counted": 1427
+ }
+]

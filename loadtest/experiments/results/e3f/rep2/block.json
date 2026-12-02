@@ -1,0 +1,149 @@
+{
+ "id": "e3f-rep2",
+ "order_seed": 8002,
+ "suts": [
+  {
+   "name": "sut-v250w1",
+   "group": "village",
+   "node": "gke-cmpe48a-exp-f3dd3cba-pm5l",
+   "cpu": "250m",
+   "request": "150m",
+   "workers": "1",
+   "threads": "8"
+  },
+  {
+   "name": "sut-v250w2",
+   "group": "village",
+   "node": "gke-cmpe48a-exp-f3dd3cba-pm5l",
+   "cpu": "250m",
+   "request": "150m",
+   "workers": "2",
+   "threads": "8"
+  },
+  {
+   "name": "sut-v500w1",
+   "group": "village",
+   "node": "gke-cmpe48a-exp-f3dd3cba-pm5l",
+   "cpu": "500m",
+   "request": "150m",
+   "workers": "1",
+   "threads": "8"
+  },
+  {
+   "name": "sut-v500w2",
+   "group": "village",
+   "node": "gke-cmpe48a-exp-f3dd3cba-pm5l",
+   "cpu": "500m",
+   "request": "150m",
+   "workers": "2",
+   "threads": "8"
+  },
+  {
+   "name": "sut-v1000w1",
+   "group": "village",
+   "node": "gke-cmpe48a-exp-f3dd3cba-pm5l",
+   "cpu": "1000m",
+   "request": "150m",
+   "workers": "1",
+   "threads": "8"
+  },
+  {
+   "name": "sut-v1000w2",
+   "group": "village",
+   "node": "gke-cmpe48a-exp-f3dd3cba-pm5l",
+   "cpu": "1000m",
+   "request": "150m",
+   "workers": "2",
+   "threads": "8"
+  },
+  {
+   "name": "sut-pair",
+   "group": "village",
+   "node": "gke-cmpe48a-exp-f3dd3cba-pm5l",
+   "cpu": "500m",
+   "request": "150m",
+   "workers": "1",
+   "threads": "8",
+   "replicas": 2
+  }
+ ],
+ "runs": [
+  {
+   "name": "village-1000m-w2",
+   "label": "cpu=1000m w=2",
+   "sut": "sut-v1000w2",
+   "op": "village_login",
+   "rate": 0.72,
+   "warmup": 30,
+   "measure": 139,
+   "cooldown": 10,
+   "seed": 6205
+  },
+  {
+   "name": "village-250m-w1",
+   "label": "cpu=250m w=1",
+   "sut": "sut-v250w1",
+   "op": "village_login",
+   "rate": 0.72,
+   "warmup": 30,
+   "measure": 139,
+   "cooldown": 10,
+   "seed": 6200
+  },
+  {
+   "name": "village-500m-w1",
+   "label": "cpu=500m w=1",
+   "sut": "sut-v500w1",
+   "op": "village_login",
+   "rate": 0.72,
+   "warmup": 30,
+   "measure": 139,
+   "cooldown": 10,
+   "seed": 6202
+  },
+  {
+   "name": "village-pair",
+   "label": "pair",
+   "sut": "sut-pair",
+   "op": "village_login",
+   "rate": 1.44,
+   "warmup": 30,
+   "measure": 139,
+   "cooldown": 10,
+   "seed": 6250
+  },
+  {
+   "name": "village-500m-w2",
+   "label": "cpu=500m w=2",
+   "sut": "sut-v500w2",
+   "op": "village_login",
+   "rate": 0.72,
+   "warmup": 30,
+   "measure": 139,
+   "cooldown": 10,
+   "seed": 6203
+  },
+  {
+   "name": "village-250m-w2",
+   "label": "cpu=250m w=2",
+   "sut": "sut-v250w2",
+   "op": "village_login",
+   "rate": 0.72,
+   "warmup": 30,
+   "measure": 139,
+   "cooldown": 10,
+   "seed": 6201
+  },
+  {
+   "name": "village-1000m-w1",
+   "label": "cpu=1000m w=1",
+   "sut": "sut-v1000w1",
+   "op": "village_login",
+   "rate": 0.72,
+   "warmup": 30,
+   "measure": 139,
+   "cooldown": 10,
+   "seed": 6204
+  }
+ ]
+}

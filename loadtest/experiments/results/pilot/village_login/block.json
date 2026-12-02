@@ -1,0 +1,76 @@
+{
+ "id": "pilot-village_login",
+ "sut": {
+  "group": "village",
+  "name": "sut-village",
+  "node": "gke-cmpe48a-exp-f3dd3cba-pm5l",
+  "cpu": "500m",
+  "workers": "1",
+  "threads": "8"
+ },
+ "runs": [
+  {
+   "name": "village_login-0.5",
+   "op": "village_login",
+   "rate": 0.5,
+   "warmup": 15,
+   "measure": 45,
+   "seed": 100,
+   "cooldown": 5
+  },
+  {
+   "name": "village_login-1.0",
+   "op": "village_login",
+   "rate": 1.0,
+   "warmup": 15,
+   "measure": 45,
+   "seed": 101,
+   "cooldown": 5
+  },
+  {
+   "name": "village_login-1.5",
+   "op": "village_login",
+   "rate": 1.5,
+   "warmup": 15,
+   "measure": 45,
+   "seed": 102,
+   "cooldown": 5
+  },
+  {
+   "name": "village_login-2.0",
+   "op": "village_login",
+   "rate": 2.0,
+   "warmup": 15,
+   "measure": 45,
+   "seed": 103,
+   "cooldown": 5
+  },
+  {
+   "name": "village_login-2.5",
+   "op": "village_login",
+   "rate": 2.5,
+   "warmup": 15,
+   "measure": 45,
+   "seed": 104,
+   "cooldown": 5
+  },
+  {
+   "name": "village_login-3.0",
+   "op": "village_login",
+   "rate": 3.0,
+   "warmup": 15,
+   "measure": 45,
+   "seed": 105,
+   "cooldown": 5
+  },
+  {
+   "name": "village_login-4.0",
+   "op": "village_login",
+   "rate": 4.0,
+   "warmup": 15,
+   "measure": 45,
+   "seed": 106,
+   "cooldown": 5
+  }
+ ]
+}

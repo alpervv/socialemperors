@@ -1,0 +1,58 @@
+{
+ "id": "pilot-pvp",
+ "sut": {
+  "group": "pvp",
+  "name": "sut-pvp",
+  "node": "gke-cmpe48a-exp-f3dd3cba-pm5l",
+  "cpu": "500m",
+  "workers": "1",
+  "threads": "4"
+ },
+ "runs": [
+  {
+   "name": "pvp-20",
+   "op": "pvp",
+   "rate": 20,
+   "warmup": 15,
+   "measure": 45,
+   "seed": 100,
+   "cooldown": 5
+  },
+  {
+   "name": "pvp-50",
+   "op": "pvp",
+   "rate": 50,
+   "warmup": 15,
+   "measure": 45,
+   "seed": 101,
+   "cooldown": 5
+  },
+  {
+   "name": "pvp-80",
+   "op": "pvp",
+   "rate": 80,
+   "warmup": 15,
+   "measure": 45,
+   "seed": 102,
+   "cooldown": 5
+  },
+  {
+   "name": "pvp-120",
+   "op": "pvp",
+   "rate": 120,
+   "warmup": 15,
+   "measure": 45,
+   "seed": 103,
+   "cooldown": 5
+  },
+  {
+   "name": "pvp-160",
+   "op": "pvp",
+   "rate": 160,
+   "warmup": 15,
+   "measure": 45,
+   "seed": 104,
+   "cooldown": 5
+  }
+ ]
+}

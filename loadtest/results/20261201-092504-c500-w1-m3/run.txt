@@ -1,0 +1,4 @@
+setup   c500-w1-m3
+image   europe-west1-docker.pkg.dev/PROJECT/cmpe48a/game@sha256:1d5c7b787721e449ecb46097b2651a7670f25f0fbe95050b7cb7ac32ab2dbf83
+players 4000
+options 

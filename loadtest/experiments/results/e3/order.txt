@@ -1,0 +1,16 @@
+results/e3/rep1-n100
+results/e3/rep1-n1000
+results/e3/rep1-n4000
+results/e3/rep1-n2000
+results/e3/rep2-n100
+results/e3/rep2-n4000
+results/e3/rep2-n2000
+results/e3/rep2-n1000
+results/e3/rep3-n1000
+results/e3/rep3-n100
+results/e3/rep3-n2000
+results/e3/rep3-n4000
+results/e3/rep4-n2000
+results/e3/rep4-n100
+results/e3/rep4-n1000
+results/e3/rep4-n4000

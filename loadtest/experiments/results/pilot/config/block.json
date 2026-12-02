@@ -1,0 +1,67 @@
+{
+ "id": "pilot-config",
+ "sut": {
+  "group": "config",
+  "name": "sut-config",
+  "node": "gke-cmpe48a-exp-f3dd3cba-pm5l",
+  "cpu": "500m",
+  "workers": "1",
+  "threads": "4"
+ },
+ "runs": [
+  {
+   "name": "config-2",
+   "op": "config",
+   "rate": 2,
+   "warmup": 15,
+   "measure": 45,
+   "seed": 100,
+   "cooldown": 5
+  },
+  {
+   "name": "config-4",
+   "op": "config",
+   "rate": 4,
+   "warmup": 15,
+   "measure": 45,
+   "seed": 101,
+   "cooldown": 5
+  },
+  {
+   "name": "config-6",
+   "op": "config",
+   "rate": 6,
+   "warmup": 15,
+   "measure": 45,
+   "seed": 102,
+   "cooldown": 5
+  },
+  {
+   "name": "config-8",
+   "op": "config",
+   "rate": 8,
+   "warmup": 15,
+   "measure": 45,
+   "seed": 103,
+   "cooldown": 5
+  },
+  {
+   "name": "config-10",
+   "op": "config",
+   "rate": 10,
+   "warmup": 15,
+   "measure": 45,
+   "seed": 104,
+   "cooldown": 5
+  },
+  {
+   "name": "config-14",
+   "op": "config",
+   "rate": 14,
+   "warmup": 15,
+   "measure": 45,
+   "seed": 105,
+   "cooldown": 5
+  }
+ ]
+}

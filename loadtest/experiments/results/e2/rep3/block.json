@@ -1,0 +1,264 @@
+{
+ "id": "e2-rep3",
+ "order_seed": 9003,
+ "suts": [
+  {
+   "name": "sut-village",
+   "group": "village",
+   "node": "gke-cmpe48a-exp-f3dd3cba-pm5l",
+   "cpu": "500m",
+   "request": "360m",
+   "workers": "1",
+   "threads": "8"
+  },
+  {
+   "name": "sut-command",
+   "group": "command",
+   "node": "gke-cmpe48a-exp-f3dd3cba-pm5l",
+   "cpu": "500m",
+   "request": "360m",
+   "workers": "1",
+   "threads": "4"
+  },
+  {
+   "name": "sut-config",
+   "group": "config",
+   "node": "gke-cmpe48a-exp-f3dd3cba-pm5l",
+   "cpu": "500m",
+   "request": "360m",
+   "workers": "1",
+   "threads": "4"
+  },
+  {
+   "name": "sut-pvp",
+   "group": "pvp",
+   "node": "gke-cmpe48a-exp-f3dd3cba-pm5l",
+   "cpu": "500m",
+   "request": "360m",
+   "workers": "1",
+   "threads": "4"
+  }
+ ],
+ "runs": [
+  {
+   "name": "pvp-72",
+   "sut": "sut-pvp",
+   "op": "pvp",
+   "rate": 72,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 3403,
+   "label": "rep3/pvp/72"
+  },
+  {
+   "name": "pvp-46",
+   "sut": "sut-pvp",
+   "op": "pvp",
+   "rate": 46,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 3203,
+   "label": "rep3/pvp/46"
+  },
+  {
+   "name": "command-17",
+   "sut": "sut-command",
+   "op": "command",
+   "rate": 17,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 3007,
+   "label": "rep3/command/17"
+  },
+  {
+   "name": "command-34",
+   "sut": "sut-command",
+   "op": "command",
+   "rate": 34,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 3107,
+   "label": "rep3/command/34"
+  },
+  {
+   "name": "village_login-1.08",
+   "sut": "sut-village",
+   "op": "village_login",
+   "rate": 1.08,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 3213,
+   "label": "rep3/village_login/1.08"
+  },
+  {
+   "name": "command-50",
+   "sut": "sut-command",
+   "op": "command",
+   "rate": 50,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 3207,
+   "label": "rep3/command/50"
+  },
+  {
+   "name": "config-2",
+   "sut": "sut-config",
+   "op": "config",
+   "rate": 2,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 3006,
+   "label": "rep3/config/2"
+  },
+  {
+   "name": "village_login-1.71",
+   "sut": "sut-village",
+   "op": "village_login",
+   "rate": 1.71,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 3413,
+   "label": "rep3/village_login/1.71"
+  },
+  {
+   "name": "config-8",
+   "sut": "sut-config",
+   "op": "config",
+   "rate": 8,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 3306,
+   "label": "rep3/config/8"
+  },
+  {
+   "name": "pvp-15",
+   "sut": "sut-pvp",
+   "op": "pvp",
+   "rate": 15,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 3003,
+   "label": "rep3/pvp/15"
+  },
+  {
+   "name": "config-4",
+   "sut": "sut-config",
+   "op": "config",
+   "rate": 4,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 3106,
+   "label": "rep3/config/4"
+  },
+  {
+   "name": "config-6",
+   "sut": "sut-config",
+   "op": "config",
+   "rate": 6,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 3206,
+   "label": "rep3/config/6"
+  },
+  {
+   "name": "config-9.5",
+   "sut": "sut-config",
+   "op": "config",
+   "rate": 9.5,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 3406,
+   "label": "rep3/config/9.5"
+  },
+  {
+   "name": "village_login-1.44",
+   "sut": "sut-village",
+   "op": "village_login",
+   "rate": 1.44,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 3313,
+   "label": "rep3/village_login/1.44"
+  },
+  {
+   "name": "command-80",
+   "sut": "sut-command",
+   "op": "command",
+   "rate": 80,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 3407,
+   "label": "rep3/command/80"
+  },
+  {
+   "name": "command-67",
+   "sut": "sut-command",
+   "op": "command",
+   "rate": 67,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 3307,
+   "label": "rep3/command/67"
+  },
+  {
+   "name": "pvp-30",
+   "sut": "sut-pvp",
+   "op": "pvp",
+   "rate": 30,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 3103,
+   "label": "rep3/pvp/30"
+  },
+  {
+   "name": "village_login-0.72",
+   "sut": "sut-village",
+   "op": "village_login",
+   "rate": 0.72,
+   "warmup": 30,
+   "measure": 139,
+   "cooldown": 10,
+   "seed": 3113,
+   "label": "rep3/village_login/0.72"
+  },
+  {
+   "name": "village_login-0.36",
+   "sut": "sut-village",
+   "op": "village_login",
+   "rate": 0.36,
+   "warmup": 30,
+   "measure": 278,
+   "cooldown": 10,
+   "seed": 3013,
+   "label": "rep3/village_login/0.36"
+  },
+  {
+   "name": "pvp-61",
+   "sut": "sut-pvp",
+   "op": "pvp",
+   "rate": 61,
+   "warmup": 30,
+   "measure": 120,
+   "cooldown": 10,
+   "seed": 3303,
+   "label": "rep3/pvp/61"
+  }
+ ]
+}

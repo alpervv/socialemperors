@@ -1,0 +1,30 @@
+{
+ "id": "e3-rep3-n1000",
+ "order_seed": 3003,
+ "players": 1000,
+ "suts": [
+  {
+   "name": "sut-village",
+   "group": "village",
+   "node": "gke-cmpe48a-exp-f3dd3cba-pm5l",
+   "cpu": "500m",
+   "request": "360m",
+   "workers": "1",
+   "threads": "8"
+  }
+ ],
+ "runs": [
+  {
+   "name": "village_login-n1000",
+   "label": "n=1000",
+   "sut": "sut-village",
+   "op": "village_login",
+   "rate": 0.72,
+   "players": 1000,
+   "warmup": 30,
+   "measure": 139,
+   "cooldown": 10,
+   "seed": 4030
+  }
+ ]
+}
