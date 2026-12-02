@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Empires on Google Cloud</title>
+<style>
+  :root {
+    --ink: #111827;
+    --muted: #4b5563;
+  }
+  html, body { margin: 0; background: #ffffff; color: var(--ink); }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+  }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 16px; font-size: 15px; }
+  svg { display: block; width: 100%; height: auto; }
+  h2 { font-size: 18px; margin: 20px 0 6px; }
+  .caption { font-size: 15.5px; margin: 0; max-width: 1000px; }
+  .note { color: var(--muted); font-size: 13.5px; margin: 10px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Social Empires on Google Cloud</h1>
+  <p class="sub">Architecture overview: how the game is served to players.</p>
+
+  <svg viewBox="0 0 1200 540" role="img" aria-labelledby="dg-title dg-desc"
+       font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <title id="dg-title">Social Empires cloud architecture</title>
+    <desc id="dg-desc">Players reach one load balancer, which sends game files to Cloud Storage, error reports to a Cloud Function and game requests to four groups of game servers on Kubernetes. The game servers share a Redis player database on a VM.</desc>
+
+    <defs>
+      <marker id="arrMain" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12"
+              markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/>
+      </marker>
+      <marker id="arrTest" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10"
+              markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+      </marker>
+      <marker id="arrMon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9"
+              markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/>
+      </marker>
+    </defs>
+
+    <style>
+      .t  { font-size: 16px; font-weight: 700; fill: #111827; text-anchor: middle; }
+      .tg { font-size: 15px; font-weight: 700; fill: #111827; text-anchor: middle; }
+      .p  { font-size: 13px; fill: #374151; text-anchor: middle; }
+      .n  { font-size: 13px; fill: #6b7280; font-style: italic; text-anchor: middle; }
+      .lbl { font-size: 13px; fill: #1f2937; font-weight: 600; text-anchor: middle; }
+      .lblT { font-size: 13px; fill: #475569; text-anchor: middle; }
+      .zone { font-size: 15px; font-weight: 700; fill: #374151; }
+      .zoneSub { font-size: 13px; fill: #6b7280; }
+      .leg { font-size: 13px; fill: #374151; }
+
+      .lb   { fill: #eaf1ff; stroke: #2563eb; }
+      .k8s  { fill: #f5f0ff; stroke: #7c3aed; }
+      .k8sg { fill: #ffffff; stroke: #7c3aed; }
+      .vm   { fill: #fff4e3; stroke: #d97706; }
+      .fn   { fill: #e9f7ee; stroke: #15803d; }
+      .st   { fill: #e6f6f9; stroke: #0e7490; }
+      .oth  { fill: #f3f4f6; stroke: #6b7280; }
+
+      .main  { stroke-width: 2; }
+      .test  { stroke-width: 1.5; }
+
+      .flowMain { fill: none; stroke: #1f2937; stroke-width: 3; }
+      .flowTest { fill: none; stroke: #64748b; stroke-width: 2; }
+      .flowMon  { fill: none; stroke: #9ca3af; stroke-width: 1.6; stroke-dasharray: 6 5; }
+    </style>
+
+    <!-- ============ LIVE GAME (player path) ============ -->
+
+    <!-- Players -->
+    <rect class="oth main" x="16" y="214" width="130" height="84" rx="12"/>
+    <text class="t" x="81" y="247">Players</text>
+    <text class="p" x="81" y="267">web browser</text>
+    <text class="p" x="81" y="284">running the game</text>
+
+    <!-- Load balancer -->
+    <rect class="lb main" x="236" y="210" width="200" height="92" rx="12"/>
+    <text class="t" x="336" y="241">Load balancer</text>
+    <text class="p" x="336" y="261">Application Load Balancer</text>
+    <text class="n" x="336" y="282">one public address</text>
+
+    <!-- Game files storage -->
+    <rect class="st main" x="566" y="28" width="250" height="80" rx="12"/>
+    <text class="t" x="691" y="57">Game files storage</text>
+    <text class="p" x="691" y="77">Cloud Storage bucket</text>
+    <text class="n" x="691" y="96">pictures, animations, sounds</text>
+
+    <!-- Game servers cluster -->
+    <rect class="k8s main" x="566" y="130" width="360" height="244" rx="14"/>
+    <text class="t" x="746" y="156">Game servers</text>
+    <text class="p" x="746" y="175">Kubernetes cluster (Google Kubernetes Engine)</text>
+
+    <rect class="k8sg" stroke-width="1.5" x="580" y="188" width="158" height="62" rx="9"/>
+    <text class="tg" x="659" y="213">Player actions</text>
+    <text class="p"  x="659" y="234">build, collect, train</text>
+
+    <rect class="k8sg" stroke-width="1.5" x="754" y="188" width="158" height="62" rx="9"/>
+    <text class="tg" x="833" y="213">Login &amp; villages</text>
+    <text class="p"  x="833" y="234">load, visit, rankings</text>
+
+    <rect class="k8sg" stroke-width="1.5" x="580" y="262" width="158" height="62" rx="9"/>
+    <text class="tg" x="659" y="287">Game rules</text>
+    <text class="p"  x="659" y="308">sent once per login</text>
+
+    <rect class="k8sg" stroke-width="1.5" x="754" y="262" width="158" height="62" rx="9"/>
+    <text class="tg" x="833" y="287">Attacks</text>
+    <text class="p"  x="833" y="308">player vs. player</text>
+
+    <text class="n" x="746" y="354">each group grows or shrinks on its own</text>
+
+    <!-- Error reports function -->
+    <rect class="fn main" x="566" y="396" width="250" height="80" rx="12"/>
+    <text class="t" x="691" y="425">Error reports function</text>
+    <text class="p" x="691" y="445">Cloud Function</text>
+    <text class="n" x="691" y="464">writes reports to the logs</text>
+
+    <!-- Player database -->
+    <rect class="vm main" x="1026" y="204" width="158" height="104" rx="12"/>
+    <text class="t" x="1105" y="232">Player database</text>
+    <text class="p" x="1105" y="252">Redis on a VM</text>
+    <text class="p" x="1105" y="269">(Compute Engine)</text>
+    <text class="n" x="1105" y="291">all saved games</text>
+
+    <!-- Monitoring -->
+    <rect class="oth" stroke-width="1.5" stroke-dasharray="5 4" x="896" y="22" width="288" height="86" rx="12"/>
+    <text class="t" x="1040" y="48">Monitoring</text>
+    <text class="p" x="1040" y="67">Cloud Monitoring + Managed Prometheus</text>
+    <text class="n" x="1040" y="88">watches servers, database, load balancer</text>
+
+    <!-- Player-path arrows -->
+    <!-- Players -> Load balancer -->
+    <path class="flowMain" d="M146,256 L235,256" marker-end="url(#arrMain)"/>
+    <text class="lbl" x="191" y="247">requests</text>
+
+    <!-- Load balancer -> Game files storage -->
+    <path class="flowMain" d="M406,210 L406,68 L565,68" marker-end="url(#arrMain)" stroke-linejoin="round"/>
+    <text class="lbl" x="486" y="59">pictures, sounds</text>
+
+    <!-- Load balancer -> Game servers -->
+    <path class="flowMain" d="M436,256 L565,256" marker-end="url(#arrMain)"/>
+    <text class="lbl" x="501" y="247">by request type</text>
+
+    <!-- Load balancer -> Error reports function -->
+    <path class="flowMain" d="M406,302 L406,436 L565,436" marker-end="url(#arrMain)" stroke-linejoin="round"/>
+    <text class="lbl" x="486" y="427">status &amp; errors</text>
+
+    <!-- Game servers <-> Player database -->
+    <path class="flowMain" d="M927,256 L1025,256" marker-start="url(#arrMain)" marker-end="url(#arrMain)"/>
+    <text class="lbl" x="976" y="230">read / write</text>
+    <text class="lbl" x="976" y="246">saves</text>
+
+    <!-- ============ Legend ============ -->
+    <text class="leg" x="16" y="523" font-weight="700">Box colors:</text>
+    <rect class="lb"  stroke-width="1.5" x="100" y="511" width="18" height="14" rx="3"/>
+    <text class="leg" x="125" y="523">Load balancer</text>
+    <rect class="k8s" stroke-width="1.5" x="237" y="511" width="18" height="14" rx="3"/>
+    <text class="leg" x="262" y="523">Kubernetes (containers)</text>
+    <rect class="vm"  stroke-width="1.5" x="429" y="511" width="18" height="14" rx="3"/>
+    <text class="leg" x="454" y="523">Virtual machine</text>
+    <rect class="fn"  stroke-width="1.5" x="575" y="511" width="18" height="14" rx="3"/>
+    <text class="leg" x="600" y="523">Cloud Function (serverless)</text>
+    <rect class="st"  stroke-width="1.5" x="785" y="511" width="18" height="14" rx="3"/>
+    <text class="leg" x="810" y="523">Cloud Storage</text>
+    <rect class="oth" stroke-width="1.5" x="924" y="511" width="18" height="14" rx="3"/>
+    <text class="leg" x="949" y="523">Monitoring / other</text>
+  </svg>
+
+  <h2>How a request flows</h2>
+  <p class="caption">
+    A player opens the game in a web browser, and every request goes to one public address: the load balancer.
+    The load balancer looks at the path of each request: pictures and sounds come straight from the game files storage, status and error reports go to a small serverless function that writes them to the logs, and all game requests go to the game servers.
+    On the Kubernetes cluster each kind of game request has its own group of servers (player actions such as building and collecting, which is the busiest; login and villages; the one-time rules file; and attacks), and each group adds or removes copies on its own as traffic changes.
+    Every game server reads and writes the player's saved game in one shared database on a virtual machine, so any server copy can serve any player, while Monitoring collects CPU, memory, request and latency figures.
+  </p>
+  <p class="note">Optional parts not shown.</p>
+</main>
+</body>
+</html>

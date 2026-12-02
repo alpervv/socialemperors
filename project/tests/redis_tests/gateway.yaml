@@ -1,0 +1,41 @@
+# Stands in for the load balancer: the same routes as infra/terraform/lb.tf
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: gateway}
+data:
+  nginx.conf: |
+    worker_processes 2;
+    events { worker_connections 4096; }
+    http {
+      access_log off; client_max_body_size 32m; proxy_http_version 1.1; proxy_set_header Connection ""; proxy_set_header Host $http_host; proxy_read_timeout 30s; proxy_next_upstream off;
+      server {
+        listen 8080;
+        set $api /dynamic.flash1.dev.socialpoint.es/appsfb/socialempiresdev/srvempires;
+        location / { proxy_pass http://game-village.default.svc.cluster.local; add_header X-Group village always; }
+        location = /dynamic.flash1.dev.socialpoint.es/appsfb/socialempiresdev/srvempires/command.php { proxy_pass http://game-command.default.svc.cluster.local; add_header X-Group command always; }
+        location = /dynamic.flash1.dev.socialpoint.es/appsfb/socialempiresdev/srvempires/get_game_config.php { proxy_pass http://game-config.default.svc.cluster.local; add_header X-Group config always; }
+        location /dynamic.flash1.dev.socialpoint.es/appsfb/socialempiresdev/srvempires/pvp/web/app.php/pvp/ { proxy_pass http://game-pvp.default.svc.cluster.local; add_header X-Group pvp always; }
+      }
+    }
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: gateway, labels: {app: gateway}}
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - {name: nginx, image: "nginx:1.29-alpine", volumeMounts: [{name: c, mountPath: /etc/nginx/nginx.conf, subPath: nginx.conf}]}
+  volumes: [{name: c, configMap: {name: gateway}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: gateway}
+spec: {selector: {app: gateway}, ports: [{port: 8080}]}
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: client}
+spec:
+  terminationGracePeriodSeconds: 1
+  containers:
+    - {name: c, image: "docker.io/library/cmpe48a-game:dev", imagePullPolicy: IfNotPresent, command: ["sleep", "infinity"], securityContext: {runAsUser: 0}}

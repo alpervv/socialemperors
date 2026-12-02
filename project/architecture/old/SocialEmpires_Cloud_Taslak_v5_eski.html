@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Empires — GCP Mimari v5</title>
+<style>
+  :root { --bg:#fafaf7; --fg:#1d1d1b; --mut:#5d5d58; --line:#d9d8d0; --card:#fff;
+          --lb:#e8eefc; --lbS:#3b5bdb; --gke:#e9f7ef; --gkeS:#2b8a3e; --vm:#fff4e5; --vmS:#d9480f;
+          --fn:#f3e8fd; --fnS:#7b2cbf; --st:#eef6fb; --stS:#1971c2; --ext:#f1f1ee; --extS:#495057; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#17181a; --fg:#e9e9e4; --mut:#a3a39c; --line:#34363a; --card:#202225;
+            --lb:#1e2a47; --gke:#16301f; --vm:#3a2614; --fn:#2c1d3d; --st:#152b3b; --ext:#26282b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 28px 22px 60px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h2 { font-size: 19px; margin: 36px 0 10px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+  .sub { color: var(--mut); margin: 0 0 18px; }
+  .verdict { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--gkeS); border-radius: 8px; padding: 14px 18px; }
+  .verdict b { color: var(--gkeS); }
+  svg { width: 100%; height: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+  svg text { fill: var(--fg); font-family: system-ui, sans-serif; }
+  svg .t { font-size: 14px; font-weight: 650; }
+  svg .s { font-size: 11.5px; fill: var(--mut); }
+  svg .lab { font-size: 11px; fill: var(--mut); }
+  .lb  { fill: var(--lb);  stroke: var(--lbS); }
+  .gke { fill: var(--gke); stroke: var(--gkeS); }
+  .vm  { fill: var(--vm);  stroke: var(--vmS); }
+  .fn  { fill: var(--fn);  stroke: var(--fnS); }
+  .st  { fill: var(--st);  stroke: var(--stS); }
+  .ext { fill: var(--ext); stroke: var(--extS); }
+  .grp { fill: none; stroke-dasharray: 6 4; stroke-width: 1.5; }
+  rect { stroke-width: 1.6; }
+  .ar { stroke: var(--mut); stroke-width: 1.6; fill: none; marker-end: url(#a); }
+  .ar.d { stroke-dasharray: 5 4; }
+  .legend { display:flex; flex-wrap:wrap; gap:14px; margin:10px 0 0; color:var(--mut); font-size:13px; }
+  .legend span::before { content:""; display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px; border:1.5px solid; }
+  .k-lb::before{background:var(--lb);border-color:var(--lbS)!important} .k-gke::before{background:var(--gke);border-color:var(--gkeS)!important}
+  .k-vm::before{background:var(--vm);border-color:var(--vmS)!important} .k-fn::before{background:var(--fn);border-color:var(--fnS)!important}
+  .k-st::before{background:var(--st);border-color:var(--stS)!important}
+  table { width:100%; border-collapse: collapse; background: var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; font-size:14px; }
+  th, td { text-align:left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--ext); font-weight: 650; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; background: var(--ext); padding: 1px 5px; border-radius: 4px; }
+  .ok { color: var(--gkeS); font-weight: 650; } .warn { color: var(--vmS); font-weight: 650; }
+  .two { display:grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+  figure { margin:0; } figure img { width:100%; border:1px solid var(--line); border-radius:8px; }
+  figcaption { color: var(--mut); font-size: 13px; margin-top: 6px; }
+  ul { padding-left: 20px; } li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Social Empires (nerroth-rewrite) — GCP Mimari v5</h1>
+<p class="sub">CMPE 48A term project · v5 · 15 Kasım 2026 · Phase 1 tentative architecture · Codex tarafından denetlendi (bölüm 11) · önceki sürümler: <code>_v2_eski</code> … <code>_v4_eski</code></p>
+
+<div class="verdict">
+  <b>v4 ilkesi: her bileşen ya kodda ölçülmüş bir farka ya da projenin bir şartına dayanıyor.</b>
+  L7 load balancer 4 pod havuzunu (command-svc, village-svc, config-svc, pvp-svc), bir bucket'ı ve bir fonksiyonu path'e göre ayırıyor. v5'te en büyük yükü taşıyan eski game-api, iki farklı yük profiline göre ikiye bölündü.
+  Gözlem için Prometheus, Grafana ve redis-exporter ayrı bir node pool'da. Oyuncu state'i Redis primary + replica VM'lerinde; yük Locust MIG'inden geliyor.
+  3 Cloud Function'ın üçü de on-demand, hiçbiri oyuncu verisine dokunmuyor.
+  En zayıf halkalar dürüstçe işaretli: PvP doğrulama fonksiyonu opsiyonel; Redis'in darboğaz olacağı bir hipotez.
+</div>
+
+<h2>1. Mimari şeması</h2>
+<svg viewBox="0 0 1180 760" role="img" aria-label="GCP mimari şeması v4">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a8a84"/>
+    </marker>
+  </defs>
+
+  <!-- Kullanıcılar -->
+  <rect class="ext" x="15" y="110" width="200" height="72" rx="8"/>
+  <text class="t" x="30" y="138">Oyuncular</text>
+  <text class="s" x="30" y="158">Tarayıcı + Ruffle (Flash)</text>
+  <text class="s" x="30" y="173">client 1.4.07</text>
+
+  <rect class="vm" x="15" y="215" width="200" height="120" rx="8"/>
+  <text class="t" x="30" y="241">Locust MIG (başka bölge)</text>
+  <text class="s" x="30" y="260">instance template, sabit N VM</text>
+  <text class="s" x="30" y="275">1 master + N−1 worker</text>
+  <text class="s" x="30" y="290">yük karışımı: login / oyun /</text>
+  <text class="s" x="30" y="305">saldırı ağırlıklı</text>
+  <text class="s" x="30" y="325">sonuç CSV → bucket</text>
+
+  <!-- LB -->
+  <rect class="lb" x="245" y="95" width="235" height="300" rx="8"/>
+  <text class="t" x="260" y="121">External Application LB</text>
+  <text class="s" x="260" y="139">global · L7 · URL map (elle kurulur)</text>
+  <text class="s" x="260" y="165">/default01.static…/*</text>
+  <text class="s" x="273" y="179">→ backend bucket (+CDN)</text>
+  <text class="s" x="260" y="201">…/get_game_config.php</text>
+  <text class="s" x="273" y="215">→ config-svc (RATE modu)</text>
+  <text class="s" x="260" y="237">…/pvp/web/app.php/pvp/*</text>
+  <text class="s" x="273" y="251">→ pvp-svc</text>
+  <text class="s" x="260" y="273">…/track_game_status.php,</text>
+  <text class="s" x="260" y="287">sync_error_track, report_error</text>
+  <text class="s" x="273" y="301">→ serverless NEG → F1</text>
+  <text class="s" x="260" y="323">…/command.php → command-svc</text>
+  <text class="s" x="260" y="337">/* geri kalan → village-svc</text>
+  <text class="s" x="260" y="363">body'ye bakamaz → köy/ziyaret/</text>
+  <text class="s" x="260" y="377">rakip ayrımı village-svc'de</text>
+
+  <!-- Assets -->
+  <rect class="st" x="520" y="15" width="300" height="62" rx="8"/>
+  <text class="t" x="535" y="39">Cloud Storage — assets</text>
+  <text class="s" x="535" y="58">1.3 GB, 4.825 dosya + Ruffle JS · aynı alan adı</text>
+
+  <!-- GKE -->
+  <rect class="gke grp" x="510" y="92" width="400" height="430" rx="12"/>
+  <text class="t" x="525" y="114" style="fill:var(--gkeS)">GKE Standard (zonal)</text>
+  <text class="s" x="525" y="129">node pool "app" — 4 Deployment, her biri ayrı HPA</text>
+
+  <rect class="gke" x="525" y="145" width="180" height="78" rx="8"/>
+  <text class="t" x="538" y="167">command-svc</text>
+  <text class="s" x="538" y="185">command.php (~100 komut)</text>
+  <text class="s" x="538" y="200">eşzamanlı oyuncuyla büyür</text>
+  <text class="s" x="538" y="215">yazma ağırlıklı · en büyük</text>
+  <rect class="gke" x="715" y="145" width="180" height="78" rx="8"/>
+  <text class="t" x="728" y="167">village-svc</text>
+  <text class="s" x="728" y="185">köy/ziyaret/quest, login,</text>
+  <text class="s" x="728" y="200">sayfalar, ranking, stub'lar</text>
+  <text class="s" x="728" y="215">kayıtlı oyuncuyla büyür (O(N))</text>
+
+  <rect class="gke" x="525" y="232" width="180" height="92" rx="8"/>
+  <text class="t" x="538" y="254">config-svc</text>
+  <text class="s" x="538" y="272">aynı image · 2.3 MB cevap</text>
+  <text class="s" x="538" y="287">~8.6 ms CPU/istek</text>
+  <text class="s" x="538" y="302">Redis'e gitmez</text>
+  <text class="s" x="538" y="317">HPA: CPU</text>
+
+  <rect class="gke" x="715" y="232" width="180" height="92" rx="8"/>
+  <text class="t" x="728" y="254">pvp-svc</text>
+  <text class="s" x="728" y="272">aynı image · rakip arama,</text>
+  <text class="s" x="728" y="287">saldırı başla/bitir (kurban)</text>
+  <text class="s" x="728" y="302">2 oyuncuya yazma + kilit</text>
+  <text class="s" x="728" y="317">→ F2'yi çağırır (ops.)</text>
+
+  <rect class="gke" x="525" y="333" width="370" height="40" rx="8"/>
+  <text class="t" x="538" y="358">backup CronJob <tspan class="s">(ops.) · gece redis-cli --rdb → GCS</tspan></text>
+
+  <text class="s" x="525" y="398">node pool "monitoring" — ölçülen pod'lardan ayrı</text>
+  <rect class="gke" x="525" y="408" width="118" height="100" rx="8"/>
+  <text class="t" x="536" y="430">Prometheus</text>
+  <text class="s" x="536" y="449">10–15 sn</text>
+  <text class="s" x="536" y="464">çözünürlük,</text>
+  <text class="s" x="536" y="479">CSV dışa</text>
+  <text class="s" x="536" y="494">aktarım</text>
+  <rect class="gke" x="651" y="408" width="118" height="100" rx="8"/>
+  <text class="t" x="662" y="430">Grafana</text>
+  <text class="s" x="662" y="449">canlı</text>
+  <text class="s" x="662" y="464">dashboard</text>
+  <text class="s" x="662" y="479">(demo video)</text>
+  <rect class="gke" x="777" y="408" width="118" height="100" rx="8"/>
+  <text class="t" x="788" y="430">redis-</text>
+  <text class="t" x="788" y="447">exporter</text>
+  <text class="s" x="788" y="466">komut/sn,</text>
+  <text class="s" x="788" y="481">bellek, bağlantı</text>
+
+  <!-- Redis VMs -->
+  <rect class="vm" x="950" y="110" width="215" height="175" rx="8"/>
+  <text class="t" x="963" y="136">VM — Redis primary</text>
+  <text class="s" x="963" y="156">AOF everysec</text>
+  <text class="s" x="963" y="174">save:&lt;uid&gt; (kayıt JSON)</text>
+  <text class="s" x="963" y="189">player:&lt;uid&gt; (özet hash)</text>
+  <text class="s" x="963" y="204">pvp seviye ZSET, honor ZSET</text>
+  <text class="s" x="963" y="219">TTL'li geçici PvP/paket verisi</text>
+  <text class="s" x="963" y="237">tüm yazmalar + kendi kaydını</text>
+  <text class="s" x="963" y="252">okuma + WATCH/MULTI burada</text>
+  <text class="s" x="963" y="272">VM tipi = deney (hipotez)</text>
+
+  <rect class="vm" x="950" y="320" width="215" height="105" rx="8"/>
+  <text class="t" x="963" y="346">VM — Redis replica</text>
+  <text class="s" x="963" y="366">salt-okunur: komşu listesi,</text>
+  <text class="s" x="963" y="381">başka köy ziyareti, ranking</text>
+  <text class="s" x="963" y="396">gecikmeli okuma kabul</text>
+  <text class="s" x="963" y="414">deney: replica açık/kapalı</text>
+
+  <!-- Functions -->
+  <rect class="fn grp" x="245" y="560" width="665" height="140" rx="12"/>
+  <text class="t" x="260" y="582" style="fill:var(--fnS)">Cloud Functions (2nd gen) — üçü de on-demand, oyuncu verisine dokunmaz</text>
+  <rect class="fn" x="260" y="595" width="205" height="92" rx="8"/>
+  <text class="t" x="273" y="617">F1 telemetry-ingest</text>
+  <text class="s" x="273" y="636">LB'den HTTP · client'ın</text>
+  <text class="s" x="273" y="651">durum/hata raporları → log</text>
+  <text class="s" x="273" y="666">trafik: sadece hata olunca</text>
+  <text class="s" x="273" y="681">(Locust bunu taklit eder)</text>
+  <rect class="fn" x="480" y="595" width="205" height="92" rx="8"/>
+  <text class="t" x="493" y="617">F2 pvp-validate (ops.)</text>
+  <text class="s" x="493" y="636">pod'dan HTTP · saf hesap:</text>
+  <text class="s" x="493" y="651">savaş sonucu → izinli ganimet</text>
+  <text class="s" x="493" y="666">en zayıf gerekçe; pod→</text>
+  <text class="s" x="493" y="681">function bağlantısı için</text>
+  <rect class="fn" x="700" y="595" width="195" height="92" rx="8"/>
+  <text class="t" x="713" y="617">F3 results-processor</text>
+  <text class="s" x="713" y="636">GCS tetikli · yeni CSV →</text>
+  <text class="s" x="713" y="651">p50/p95, RPS, hata özeti</text>
+  <text class="s" x="713" y="666">+ grafik PNG → bucket</text>
+  <text class="s" x="713" y="681">(deney altyapısı)</text>
+
+  <!-- Results bucket -->
+  <rect class="st" x="950" y="595" width="215" height="92" rx="8"/>
+  <text class="t" x="963" y="619">Cloud Storage — sonuçlar</text>
+  <text class="s" x="963" y="638">Redis yedekleri</text>
+  <text class="s" x="963" y="653">Locust CSV + özetler</text>
+  <text class="s" x="963" y="668">Prometheus dışa aktarımları</text>
+  <text class="s" x="963" y="683">(→ GitHub)</text>
+
+  <!-- Cloud Monitoring -->
+  <rect class="ext" x="15" y="595" width="205" height="92" rx="8"/>
+  <text class="t" x="28" y="619">Cloud Monitoring/Logging</text>
+  <text class="s" x="28" y="638">LB latency, node/VM metrikleri,</text>
+  <text class="s" x="28" y="653">F1 olay logları, function</text>
+  <text class="s" x="28" y="668">instance + cold start</text>
+  <text class="s" x="28" y="683">(gecikmeli; ekran görüntüsü)</text>
+
+  <!-- Oklar -->
+  <path class="ar" d="M215,146 L245,160"/>
+  <path class="ar" d="M215,270 L245,265"/>
+  <path class="ar" d="M480,125 L520,62"/>
+  <path class="ar" d="M480,185 L525,185"/>
+  <path class="ar" d="M480,160 L513,160 L513,138 L800,138 L800,145"/>
+  <path class="ar" d="M480,265 L525,265"/>
+  <path class="ar" d="M480,244 L514,244 L514,228 L800,228 L800,232"/>
+  <path class="ar" d="M330,395 L330,595"/>
+  <text class="lab" x="336" y="470">serverless NEG</text>
+  <path class="ar" d="M895,170 L950,170"/>
+  <path class="ar" d="M895,270 L950,270"/>
+  <path class="ar" d="M910,372 L950,372"/>
+  <text class="lab" x="914" y="365">okuma</text>
+  <path class="ar d" d="M1057,285 L1057,320"/>
+  <text class="lab" x="1063" y="306">replikasyon</text>
+  <path class="ar d" d="M895,450 L950,415"/>
+  <path class="ar d" d="M582,522 L582,595"/>
+  <text class="lab" x="590" y="547">pvp-svc → F2 (pod → function)</text>
+  <path class="ar d" d="M260,640 L220,640"/>
+  <path class="ar d" d="M895,640 L950,640"/>
+  <path class="ar d" d="M950,665 L895,665"/>
+  <path class="ar d" d="M115,335 L115,560 L230,560 L230,730 L1057,730 L1057,687"/>
+  <text class="lab" x="600" y="724">Locust CSV yüklenir → F3'ü tetikler</text>
+</svg>
+<div class="legend">
+  <span class="k-lb">Load balancer</span><span class="k-gke">Kubernetes (GKE)</span><span class="k-vm">VM (Compute Engine)</span>
+  <span class="k-fn">Serverless (Cloud Functions)</span><span class="k-st">Cloud Storage</span>
+</div>
+
+<h2>2. Bileşenler: neden var, kaldırılırsa ne kaybedilir</h2>
+<p>Oyun kodunun route'larını ayrı havuzlara bölerken üç kriter kullandık: <b>(1)</b> farklı bir yük profili var mı, <b>(2)</b> L7 path'ten ayırabiliyor mu, <b>(3)</b> ayrı havuzu besleyecek kadar trafik var mı.</p>
+<table>
+  <tr><th>Bileşen</th><th>Neden var</th><th>Kaldırılırsa</th></tr>
+  <tr><td><b>L7 LB</b> (elle kurulan global ALB)</td><td>Bucket, fonksiyon ve 4 pod havuzunu tek URL map'te path'e göre ayırıyor; her pod havuzuna ayrı <code>RATE</code> limiti (pod başına saniyede en fazla X istek; zonal NEG backend'leri <code>UTILIZATION</code> modunu desteklemiyor, <a href="https://docs.cloud.google.com/load-balancing/docs/backend-service">doküman</a>). GKE Ingress bucket ile serverless NEG'i birlikte bağlayamadığı için pod'lar standalone NEG ile ekleniyor.</td><td>Ayrı ölçekleme ve aynı alan adından asset sunma (CORS) kaybolur.</td></tr>
+  <tr><td><b>command-svc</b> (aynı image)</td><td>Oyuncunun her aksiyonu tek bir endpoint'e gidiyor: <code>command.php</code>. Kaydı oku → değiştir → yaz. (1) <b>Eşzamanlı oyuncu × aksiyon</b> sayısıyla büyüyor, darboğazı DB yazması. (2) Ayrı path. (3) En yüksek trafik. İçindeki ~100 komut tipi POST body'de olduğu için L7 daha fazla bölemiyor; bu havuz bölünmez, HPA ile yatay ölçeklenir.</td><td>Oyun oynanamaz.</td></tr>
+  <tr><td><b>village-svc</b> (aynı image)</td><td>Köy yükleme, komşu ziyareti, quest haritası, PvP rakibinin köyü (<code>get_player_info.php</code>) ve login, sayfalar, ranking, graveyard, friends, stub'lar. (1) <b>Login/ziyaret sayısı + kayıtlı oyuncu sayısıyla</b> büyüyor: her köy cevabı bütün oyuncuların komşu listesini içeriyor (O(N)). (2) Ayrı path. (3) Her login ve her ziyarette.</td><td>Login dalgası ve büyüyen oyuncu sayısı oyun içi komutların latency'sini etkiler. Bu bir hipotez; Deney A ölçüyor.</td></tr>
+  <tr><td><b>config-svc</b> (aynı image)</td><td>(1) Profil farklı: 2.3 MB cevap, ~8.6 ms CPU, Redis'e gitmiyor. Diğer istekler küçük ve Redis'e bağlı. (2) Ayrı path. (3) Her oyun yüklemesinde 1 istek.</td><td>Login dalgası village/command havuzlarının CPU'sunu yer ve oyun içi isteklerin latency'si artar. Bu bir hipotez; Deney A bunu ölçüyor.</td></tr>
+  <tr><td><b>pvp-svc</b> (aynı image)</td><td>(1) Seyrek ama pahalı: rakip arama, iki oyuncuya yazma, kilit beklemesi. (2) <b>Client'ın kendisi ayrı bir PvP servis path'i kullanıyor:</b> 1.4.07 SWF'inde <code>pvp/web/app.php/pvp/enemy</code>, <code>…/attack/begin</code>, <code>…/attack/end</code>, <code>…/pool/*</code> string'leri var (biz çıkardık). Orijinal oyunda da PvP ayrı bir uygulama olarak görünüyor. (3) Saldırgan oranına bağlı.</td><td>Kilit beklemeleri oyun döngüsüyle aynı havuza karışır. Not: saldıranın kendi kaynakları <code>command.php</code> içindeki <code>*_attack_new</code> komutlarıyla güncelleniyor, rakibin köyü de body parametresiyle village-svc'ye gidiyor. PvP iki havuza dağılıyor; state Redis'te olduğu için sorun değil.</td></tr>
+  <tr><td><b>Prometheus</b></td><td>Hoca dersteki konuşmada Cloud Monitoring için "veriler gecikmeli geliyor" ve "CSV dışa aktarmak zor olabilir" dedi, ayrıca "verileriniz de repoda olmalı" dedi. Prometheus 10–15 sn çözünürlük ve dışa aktarılabilir veri sağlıyor.</td><td>Deney verisi gecikmeli ve ekran görüntüsüyle sınırlı kalır.</td></tr>
+  <tr><td><b>Grafana</b></td><td>Demo videosunda "dashboard'u gezip performansı açıklama" beklentisi; deney sırasında canlı izleme.</td><td>Video ve canlı izleme zayıflar.</td></tr>
+  <tr><td><b>redis-exporter</b></td><td>Veri katmanının darboğaz olup olmadığını Redis'in kendi metrikleriyle göstermek (komut/sn, bellek, bağlantı).</td><td>Redis hakkında sadece VM CPU'sundan çıkarım yapılabilir.</td></tr>
+  <tr><td>backup CronJob (ops.)</td><td>Gece <code>redis-cli --rdb</code> ile yedeği bucket'a koyuyor; Kubernetes'in Deployment dışı bir iş tipi.</td><td>Yedek VM'deki cron'a taşınır; mimari bozulmaz.</td></tr>
+  <tr><td><b>Redis primary VM</b></td><td>Bütün oyuncu state'i. Pod'ların stateless olmasını ve replica sayısının artabilmesini sağlıyor; VM şartına gerçek bir görev veriyor.</td><td>Birden fazla pod doğru çalışamaz (bölüm 4).</td></tr>
+  <tr><td><b>Redis replica VM</b></td><td>Okuma ağırlıklı ve gecikmeye toleranslı işler (komşu listesi, başka köy ziyareti, ranking) replica'dan okunuyor. Sınırı: replica sadece okumaları rahatlatır. Playfish de yazmalar baskın olduğu için 1 master + 12 read replica'dan shard'lamaya geçmişti.</td><td>Okumalar primary'ye döner. Fark çıkmayabilir; Deney C bunu ölçüyor.</td></tr>
+  <tr><td><b>Locust MIG</b></td><td>Hoca laptop'ın yetmeyebileceğini söyleyip dağıtık Locust önerdi, VM template ve MIG'den de bahsetti. <b>Sabit boyutlu</b>; worker sayısı = üretilebilen yük. Ayrı bölgede, raporda ağ gecikmesi etkisi belirtilecek.</td><td>Yük üretimi laptop'a kalır, ağ gecikmesi ölçüme karışır.</td></tr>
+  <tr><td><b>F1 telemetry-ingest</b></td><td>Client'ın durum ve hata raporlarını (bugün server bunları çöpe atıyor) log'a yazıyor. On-demand, DB'siz. <b>Dürüst not:</b> 1.4.07 ve 0.9.26b ile tutorial ekranında bekleyen 3'er dakikalık oturumlarda, tarayıcının ağ kaydına göre client bu endpoint'leri hiç çağırmadı. Muhtemelen sadece hata ve senkron sorunlarında çağrılıyor; aktif oyunda doğrulanmadı. Locust senaryosu, client'ın davranışını taklit edip hata aldığında bu raporu gönderecek.</td><td>Hata raporları kaybolur; mimaride LB → function bağlantısı kalmaz.</td></tr>
+  <tr><td>F2 pvp-validate (ops.)</td><td>Saldırı başına on-demand, saf hesap (savaş sonucu → izin verilen ganimet). <b>En zayıf gerekçe:</b> iş çok küçük, ağ çağrısının maliyeti işin kendisinden büyük olabilir. Mimaride pod → function bağlantı tipini göstermek için var; maliyeti latency deneyinde ölçülür.</td><td>Bu bağlantı tipi gösterilmez; oyun etkilenmez.</td></tr>
+  <tr><td><b>F3 results-processor</b></td><td>Bucket'a düşen her Locust CSV'si için otomatik özet ve grafik üretiyor. On-demand, saf (girdi CSV, çıktı özet). Oyunun değil deney altyapısının parçası, ama raporun verisini ve tekrarlanabilirliği doğrudan üretiyor.</td><td>Özetler elle çıkarılır.</td></tr>
+</table>
+
+<h3>Ayrılmayanlar</h3>
+<ul>
+  <li><b>command.php'yi komut tiplerine göre bölmek:</b> Komut tipi POST body'de, GCP L7'si göremiyor. Bölmek için body'yi okuyan ayrı bir router servisi gerekir (fazladan ağ adımı ve yeni bir darboğaz). Bütün komutlar aynı oyuncu kaydına yazdığı için yük azalmaz, kilit yarışı servisler arasına taşınır. Doğru araç HPA ile yatay ölçekleme.</li>
+  <li><b>web, social-svc, avatar:</b> Login/sayfa, graveyard/friends ve avatar istekleri seyrek; ayrı bir havuz çoğu zaman boş durur. Avatar ayrıca oyuncu kaydından okuyor ve aynı server'a geri istek atıyor (<code>avatars.py:25–29</code>). Hepsi village-svc'de.</li>
+  <li><b>Config ya da quest için fonksiyon:</b> Config dict'i komut doğrulamada da kullanılıyor (<code>op.py</code>), süreç içinde kalmalı. Quest haritaları image'daki dosyalar.</li>
+  <li><b>Pub/Sub, ayrıca PostgreSQL, periyodik işler için fonksiyon:</b> Kodda bunları gerektiren bir iş yok.</li>
+</ul>
+
+<h2>3. Kanıtlar (kendi çalıştırdıklarımız)</h2>
+<div class="two">
+  <figure>
+    <img src="ruffle_test.png" alt="Ruffle içinde açılan Social Empires köyü">
+    <figcaption>Yeni imparatorluk → Ruffle içinde oyun açıldı. Konsol hatası yok.</figcaption>
+  </figure>
+  <div>
+    <table>
+      <tr><th>Ne</th><th>Sonuç</th></tr>
+      <tr><td>HTTP-only akış (<code>pvp_smoke.py</code>)</td><td class="ok">Kayıt, köy, ziyaret, HMAC imzalı komut, bozuk HMAC'e 403, PvP saldırısı (kurbanın kaynakları düştü, shield ve attack log yazıldı).</td></tr>
+      <tr><td>Config cevabı</td><td>2.32 MB; gzip ile ~170–180 KB; imzalama dahil ~8.6 ms CPU (yerel makinede, ajan ölçtü).</td></tr>
+      <tr><td>Client SWF string'leri (1.4.07)</td><td>Ayrı PvP servis path'leri ve <code>get_enemy_new</code>/<code>begin_attack_new</code>/<code>end_attack_new</code> komutları ikisi birden var. 0.9.26b'de PvP servis path'i yok.</td></tr>
+      <tr><td>Telemetry (tutorial'da bekleyen 3 dk × 2 sürüm, tarayıcı ağ kaydı)</td><td class="warn">Client <code>track_game_status</code> / <code>sync_error_track</code> çağrısı yapmadı. F1'in trafiği hata olduğunda ve Locust'un taklidiyle oluşur. Aktif oyunda tekrar bakılacak.</td></tr>
+      <tr><td>Komut sıklığı</td><td><code>push_time=30</code> (<code>ruffle.html</code>). Boşta bekleyen 3 dk'lık oturumda sadece 1 <code>command.php</code> geldi; yani 30 sn sabit bir oran değil, kuyrukta komut varken boşaltma aralığı. Aktif oyunda ölçülecek.</td></tr>
+      <tr><td>Saldıranın honor'ı</td><td class="warn">Sadece bellekte güncelleniyor, diske yazılmıyor. Redis refactor'ıyla birlikte düzelir.</td></tr>
+    </table>
+  </div>
+</div>
+
+<h2>4. State ve ölçekleme</h2>
+<ul>
+  <li>Bugün kayıtlar, PvP havuzu, rakip arama sonucu, devam eden saldırı ve paket durumu process belleğinde (<code>sessions.py</code>). Birden fazla pod çalışırsa her pod'un kopyası ayrışır. PvP ve komşu yardımı başka oyuncunun kaydına yazdığı için <b>session affinity de çözmez</b>; state'in Redis'e taşınması şart.</li>
+  <li>Flask session imzalı bir cookie içinde taşınıyor, sticky session gerekmiyor. Ancak <code>secret_key</code> sadece <code>__main__</code> altında ayarlanıyor; pod başına birden fazla süreç için gunicorn'a geçerken bu bir env variable'a taşınmalı.</li>
+  <li>Shop, darts ve event rotasyonu zamandan türetilen bir seed kullanıyor; bütün pod'larda aynı çıkıyor (TZ=UTC ile).</li>
+  <li>Boot'ta bütün kayıtların yüklenip yeniden yazılması kalkıyor; yoksa HPA ile açılan her pod yavaş açılır.</li>
+</ul>
+
+<h2>5. Deney tasarımı</h2>
+<table>
+  <tr><th>Deney</th><th>Bağımsız değişken</th><th>Ne öğreniriz</th></tr>
+  <tr><td><b>A — Havuz düzeni</b> (L7'nin değeri)</td><td>Tek havuz / command+village ayrı / + config-svc ayrı / + pvp-svc ayrı (4 havuz) × login / oyun / saldırı ağırlıklı yük karışımı</td><td>Derste konuşulan "monolith mi, ayrık mı" sorusunun ölçülmüş cevabı. Bölme fayda sağlamazsa o da bir bulgu.</td></tr>
+  <tr><td><b>B — Ölçek</b></td><td>Eşzamanlı oyuncu × kayıtlı oyuncu sayısı</td><td>Yük mü, veri büyüklüğü mü belirleyici? Komşu listesi gibi O(N) işler ne zaman öne geçiyor?</td></tr>
+  <tr><td><b>C — Veri katmanı</b> (hipotez)</td><td>Redis VM tipi; replica açık/kapalı</td><td>Hocanın "VM kapasitesi" örneği. Oyuncu başına komut ~30 sn'de 1 olduğu ve ajanın bulduğu darboğazların pod tarafında olduğu için <b>sonuç düz çıkabilir</b>; bu da "darboğaz burada değil" bulgusudur.</td></tr>
+  <tr><td><b>D — Pod içi</b></td><td>Pod başına süreç sayısı (1/2/4, gunicorn), CPU request, HPA hedefi ve min/max</td><td>GIL ve HPA sinyali, ölçekleme gecikmesi.</td></tr>
+  <tr><td><b>E — Ağ</b></td><td>Config gzip açık/kapalı, CDN açık/kapalı</td><td>Login latency'si, egress maliyeti.</td></tr>
+  <tr><td><b>F — Serverless</b></td><td>F1/F2 min instances 0/1, concurrency</td><td>Cold start'ın etkisi; F2'nin saldırı latency'sine maliyeti.</td></tr>
+</table>
+<p>Bağımlı değişkenler: p50/p95/p99 latency, RPS, hata oranı (Locust); pod/node/VM CPU-RAM, replica sayısı (Prometheus + Cloud Monitoring); Redis komut/sn ve bellek (redis-exporter); fonksiyon instance sayısı ve cold start. Her deney en az 3 kez tekrar edilecek; ham veri ve özetler GitHub'a konacak.</p>
+
+<h2>6. Beklenen darboğazlar</h2>
+<ol>
+  <li><b>Config cevabı:</b> pod başına tek süreçle saniyede ~100 istekte tavan. Login ağırlıklı yükte bant genişliği ve egress'i domine eder.</li>
+  <li><b><code>command.php</code>:</b> her pakette 10–40 KB'lık kaydın tamamı okunup değiştirilip yeniden yazılıyor.</li>
+  <li><b>Oyuncu sayısıyla büyüyen işler:</b> komşu listesi, login ve oyun sayfası bütün oyuncuları tarıyor. Kayıtlı oyuncu sayısı arttıkça öne geçer.</li>
+  <li><b>Diğerleri:</b> <code>get_up_data.php</code> bir worker'ı 10 sn'ye kadar tutabiliyor; komut başına log satırı log hacmini şişirebilir.</li>
+</ol>
+
+<h2>7. Araştırma özeti (pazarlama dışı kaynaklar)</h2>
+<table>
+  <tr><th>Bulgu</th><th>Kaynak</th></tr>
+  <tr><td>Playfish: HAProxy → stateless Jetty; MySQL'de oyuncu başına tek BLOB, yazmalar %60; 1 master + 12 read replica yetmeyince (yazma baskın) shard'lara geçtiler; async yazma; CDN.</td><td><a href="https://highscalability.com/playfishs-social-gaming-architecture-50-million-monthly-user/">High Scalability</a></td></tr>
+  <tr><td>Wooga: client ~2 sn'de 1 çağrı, yazma &gt;%90; "data layer asıl teknik sorun"; yazma ağırlıklı veri Redis'e.</td><td><a href="https://www.slideshare.net/wooga/erlang-the-big-switch-in-social-games">Erlang Factory 2011</a>, <a href="https://www.slideshare.net/wooga/redis-to-the-rescue">Redis to the Rescue</a></td></tr>
+  <tr><td>Zynga: memcached + MySQL ikilisini kalıcı key-value (Membase) ile birleştirdi.</td><td><a href="https://news.ycombinator.com/item?id=1615505">HN</a>, <a href="https://www.infoq.com/news/2012/05/couchdb-vs-couchbase-membase/">InfoQ</a></td></tr>
+  <tr><td>Socialpoint (bu oyunun yapımcısı): Dragon City'de Redis'i kuyruk, geçici veri, sıralama kilidi ve session için kullandı.</td><td><a href="https://www.slideshare.net/slideshow/redis-everywhere-sunshine-php/30986387">Redis Everywhere</a></td></tr>
+  <tr><td>Serverless oyun backend'lerinde kritik yolda değil; telemetry/analytics ve async işlerde kullanılıyor.</td><td><a href="https://docs.aws.amazon.com/wellarchitected/latest/games-industry-lens/serverless-backend.html">AWS Games Industry Lens</a></td></tr>
+  <tr><td>Global ALB tek URL map'te bucket, serverless NEG ve zonal NEG'e yönlendirebiliyor; ama bir backend service içinde serverless NEG başka tiple karışamaz. Dış LB'ye GKE pod'ları standalone NEG ile ekleniyor.</td><td><a href="https://docs.cloud.google.com/load-balancing/docs/https">ALB</a>, <a href="https://docs.cloud.google.com/load-balancing/docs/negs/serverless-neg-concepts">Serverless NEG</a>, <a href="https://docs.cloud.google.com/kubernetes-engine/docs/how-to/standalone-neg">Standalone NEG</a></td></tr>
+  <tr><td>Ruffle, Flash'ın crossdomain.xml modelini değil, tarayıcının CORS'unu uyguluyor.</td><td><a href="https://github.com/ruffle-rs/ruffle/discussions/8972">Ruffle</a></td></tr>
+  <tr><td>Pod başına 1 süreç mi çok süreç mi tartışmalı: tek süreçte HPA sinyali temiz, çok süreçte kuyruk daha az.</td><td><a href="https://duqueom.github.io/ML-MLOps-Portfolio/decisions/014-single-worker-pod-ml-inference">ADR-014</a>, <a href="https://puma.io/puma/file.deployment.html">Puma</a></td></tr>
+</table>
+
+<h2>8. Kodda değişecekler</h2>
+<ul>
+  <li>State → Redis (<code>save:</code>, <code>player:</code>, ZSET'ler, TTL key'ler, <code>WATCH/MULTI</code>); okuma ağırlıklı işler replica'dan.</li>
+  <li>Boot'ta bütün kayıtları yükleme ve yeniden yazma kalkar.</li>
+  <li>Dinlenen adres ile client'a verilen genel adres ayrılır; <code>staticUrl</code> bucket path'ine; <code>secret_key</code> env'den; gunicorn.</li>
+  <li>Dört havuzda da <code>/metrics</code> endpoint'i (Prometheus).</li>
+  <li>F1 (log yazma), F2 (ganimet hesabı, ops.), F3 (CSV özeti) fonksiyonları.</li>
+  <li>Locust: önce <code>POST /</code> ile cookie, sonra HMAC imzalı akış; PvP için seviye 8+ oyuncular; hata alınınca client gibi <code>sync_error_track</code> gönderme.</li>
+</ul>
+
+<h2>10. Açık noktalar</h2>
+<ul>
+  <li><b>Fiyat doğrulama:</b> e2-medium ve GKE ücretsiz kredisi resmi sayfadan teyit edilecek (bölüm 9).</li>
+  <li><b>Prometheus:</b> Self-hosted planlandı. GKE'nin yönetilen Prometheus'unun (Managed Service for Prometheus) cluster'da varsayılan olarak açık olup olmadığı kontrol edilecek; açıksa ikisinden biri seçilecek.</li>
+  <li><b>Komut sıklığı:</b> 30 sn tarayıcı devtools'ta doğrulanacak; Locust senaryosu buna göre kurulacak.</li>
+  <li><b>Telemetry:</b> Client'ın bu endpoint'leri hangi durumlarda çağırdığı daha uzun bir oyun oturumunda doğrulanacak.</li>
+  <li>Asset telifi için hocaya tek satırlık onay sorusu; partnerle geçiş kararı.</li>
+</ul>
+</main>
+</body>
+</html>
