@@ -1,5 +1,7 @@
 import os
+import select
 import shutil
+import socket
 
 from prometheus_client import multiprocess
 
@@ -25,7 +27,15 @@ _metrics_dir = os.environ["PROMETHEUS_MULTIPROC_DIR"]
 shutil.rmtree(_metrics_dir, ignore_errors=True)
 os.makedirs(_metrics_dir)
 
+# When the load balancer gives up on a request, it no longer takes the answer. Without a limit, a thread that sends one
+# waits for a quarter of an hour, and a few of them are all the threads that there are. The limit is only for data that
+# the other side does not acknowledge, so a slow player is not cut off. The connections inherit it.
+_SEND_TIMEOUT_MS = 10_000
+
 def when_ready(server):
+	for listener in server.LISTENERS:
+		listener.sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_USER_TIMEOUT, _SEND_TIMEOUT_MS)
+
 	# this process serves no requests, so its gauges must not be counted
 	multiprocess.mark_process_dead(os.getpid())
 
@@ -40,7 +50,15 @@ def child_exit(server, worker):
 
 # After a request with a big body that was not read to the end, gunicorn closes the connection without saying so.
 # The load balancer sends the requests of many players over one connection, so it has to be told.
+#
+# When there are too many requests, they wait in the worker for so long that the load balancer gives up on them and
+# closes the connection. Nobody is waiting for those answers, so they are not worth the time.
 def pre_request(worker, req):
+	gone = select.poll()
+	gone.register(req.unreader.sock, select.POLLRDHUP)
+	if gone.poll(0):
+		raise StopIteration # gunicorn closes the connection
+
 	for name, value in req.headers:
 		if name == "TRANSFER-ENCODING" or (name == "CONTENT-LENGTH" and int(value) > 65536):
 			req.force_close()
