@@ -35,8 +35,9 @@ mkdir -p "$generated"
 export KUBECONFIG="$PWD/$generated/kubeconfig"
 "$gcloud" container clusters get-credentials "$cluster" --zone "$zone" --project "$project"
 
-vm_run() { "$gcloud" compute ssh "$vm" --zone "$zone" --project "$project" --tunnel-through-iap --command "$1"; }
-vm_copy() { "$gcloud" compute scp "$1" "$2" --recurse --zone "$zone" --project "$project" --tunnel-through-iap; }
+# Git Bash on Windows would turn the VM's paths into paths on this computer.
+vm_run() { MSYS_NO_PATHCONV=1 "$gcloud" compute ssh "$vm" --zone "$zone" --project "$project" --tunnel-through-iap --command "$1"; }
+vm_copy() { MSYS_NO_PATHCONV=1 "$gcloud" compute scp "$1" "$2" --recurse --zone "$zone" --project "$project" --tunnel-through-iap; }
 
 # Fails early when the VM is not ready.
 vm_run "/opt/locust/bin/locust --version"
