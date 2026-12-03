@@ -3,6 +3,10 @@
 #
 #   python tools/seed_players.py 4000
 #   python tools/seed_players.py 0          removes them
+#   python tools/seed_players.py 4000 --villages varied
+#
+# "same" gives every player a copy of one village, as in the first measurements. "varied" gives players of different
+# levels with villages to match (tools/village_gen.py).
 #
 # REDIS_HOST and REDIS_PORT say where Redis is. On the cluster, infra/seed_players.sh runs this as a Job.
 
@@ -55,6 +59,28 @@ def remove_players():
 
 	return len(ids)
 
+def add_varied_players(number):
+	import village_gen
+
+	with open(VILLAGE, encoding="utf-8") as f:
+		template = json.load(f)
+
+	levels = village_gen.levels(number, random.Random(48))
+	for n, level in enumerate(levels):
+		save = village_gen.village(template, level, random.Random(f"48-{n}"))
+		info = save["playerInfo"]
+		info["pid"] = player_id(n)
+		info["name"] = f"Player {n:05d}"
+		info["pic"] = ""
+		save["privateState"]["shieldEndTime"] = 0
+		import_village(save)
+
+	# one player at each of these places in the order of levels, to look at
+	order = sorted(range(number), key=lambda n: (levels[n], n))
+	for name, share in (("lowest", 0), ("10 %", .1), ("25 %", .25), ("median", .5), ("75 %", .75), ("90 %", .9), ("99 %", .99), ("highest", 1)):
+		n = order[min(number - 1, int(share * number))]
+		print(f"{name:8} level {levels[n]:2}  Player {n:05d}  {player_id(n)}")
+
 def add_players(number):
 	with open(VILLAGE, encoding="utf-8") as f:
 		village = json.load(f)
@@ -76,10 +102,14 @@ def add_players(number):
 
 parser = argparse.ArgumentParser()
 parser.add_argument("number", type=int)
+parser.add_argument("--villages", choices=("same", "varied"), default="same")
 args = parser.parse_args()
 
 removed = remove_players()
-add_players(args.number)
+if args.villages == "varied" and args.number:
+	add_varied_players(args.number)
+else:
+	add_players(args.number)
 
 client = store.client()
 others = client.hlen("players") - args.number

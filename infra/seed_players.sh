@@ -3,6 +3,7 @@
 #
 #   infra/seed_players.sh           4,000 players
 #   infra/seed_players.sh 0         removes them
+#   infra/seed_players.sh 4000 varied   players of different levels, see tools/village_gen.py
 #
 # Other players stay as they are.
 set -euo pipefail
@@ -11,6 +12,11 @@ gcloud=${GCLOUD:-gcloud}
 terraform=${TERRAFORM:-terraform}
 number=${1:-4000}
 [[ "$number" =~ ^[0-9]+$ ]] || { echo "not a number: '$number'" >&2; exit 1; }
+villages=${2:-same}
+[[ "$villages" =~ ^(same|varied)$ ]] || { echo "same or varied, not '$villages'" >&2; exit 1; }
+# only said when it is needed, so that an image from before there were varied villages still seeds the same ones
+mode=""
+[ "$villages" = same ] || mode=", \"--villages\", \"$villages\""
 
 cd "$(dirname "$0")/.."
 output() { "$terraform" -chdir=infra/terraform output -raw "$1"; }
@@ -50,7 +56,7 @@ spec:
       containers:
         - name: seed
           image: $image
-          command: ["python", "tools/seed_players.py", "$number"]
+          command: ["python", "tools/seed_players.py", "$number"$mode]
           envFrom:
             - configMapRef:
                 name: $env
@@ -66,11 +72,11 @@ spec:
 YAML
 
 # the Job ends as either complete or failed
-for i in $(seq 1 150); do
+for i in $(seq 1 300); do
   state=$(kubectl get job seed-players -o "jsonpath={.status.succeeded}/{.status.failed}")
   [ "$state" = / ] || break
   sleep 2
 done
-kubectl logs job/seed-players | tail -3
+kubectl logs job/seed-players | tail -12
 [ "$state" = 1/ ] || { echo "the players are not in the database" >&2; exit 1; }
 kubectl delete job seed-players

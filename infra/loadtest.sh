@@ -3,6 +3,7 @@
 #
 #   infra/loadtest.sh c500-w1-m1                    one run of that setup (see infra/k8s/setups)
 #   infra/loadtest.sh c500-w1-m1 --peak 400         the rest goes to loadtest/locustfile.py
+#   VILLAGES=varied infra/loadtest.sh c500-w1-m1    players of different levels (infra/seed_players.sh)
 #
 # It takes the game down for a few minutes, so that every run starts with new pods, the same players and few nodes.
 # It leaves the setup that was tested in place: run infra/deploy.sh afterwards to have the normal one back.
@@ -59,7 +60,7 @@ done
 SETUP="setups/$setup" infra/deploy.sh "${image##*@}"
 
 # The same players at the start of every run.
-infra/seed_players.sh "$players"
+infra/seed_players.sh "$players" "${VILLAGES:-same}"
 
 # The load balancer needs a moment to see the new pods.
 api="$url/dynamic.flash1.dev.socialpoint.es/appsfb/socialempiresdev/srvempires"

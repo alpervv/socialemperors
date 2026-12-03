@@ -54,6 +54,10 @@ COLLECTABLE = (5, 13, 77)
 UNITS = (500, 512, 516)
 WALL = 34
 
+# The game client lets a player attack others, and build a wall, from these levels on. The server does not check it.
+PVP_LEVEL = 8
+WALL_LEVEL = 3
+
 # 95th percentile in ms, per request. Draft targets from the design.
 TARGETS = {
 	"command": 300,
@@ -202,7 +206,9 @@ class Player(FastHttpUser):
 		if r is None:
 			return False
 
-		items = unsigned(r.text)["map"]["items"]
+		village = unsigned(r.text)["map"]
+		items = village["items"]
+		self.level = int(village["level"])
 		self.buildings = [item[:3] for item in items if item[0] in COLLECTABLE]
 		self.units = [item[:4] for item in items if item[0] in UNITS]
 		return True
@@ -212,7 +218,7 @@ class Player(FastHttpUser):
 		# a fight takes one interval
 		if self.opponent:
 			self.end_fight()
-		elif self.rng.random() < FIGHT:
+		elif self.rng.random() < FIGHT and self.level >= PVP_LEVEL:
 			self.begin_fight()
 
 		sizes, weights = COMMANDS_PER_PUSH
@@ -246,6 +252,8 @@ class Player(FastHttpUser):
 		if self.walls and (kind < .82 or len(self.walls) > 4):
 			x, y = self.walls.pop()
 			return "sell", [x, y, WALL, 0, 0, ""]
+		if self.level < WALL_LEVEL:
+			return self.command()
 		x, y = self.rng.randrange(200, 300), self.rng.randrange(200, 300)
 		self.walls.append((x, y))
 		return "buy", [WALL, x, y, 0, 0, 0, 1, ""]
@@ -260,7 +268,7 @@ class Player(FastHttpUser):
 			return
 		opponent = unsigned(r.text)
 		attack = {
-			"user_id": self.uid, "name": "Player", "level": 20, "attacked_id": opponent["playerInfo"]["pid"],
+			"user_id": self.uid, "name": "Player", "level": self.level, "attacked_id": opponent["playerInfo"]["pid"],
 			"rival_name": opponent["playerInfo"]["name"], "attacked_level_id": opponent["map"]["level"],
 		}
 		if self.api("pvp begin", PVP + "attack/begin", status, data=signed(attack)) is not None:
@@ -272,11 +280,11 @@ class Player(FastHttpUser):
 		won = self.rng.random() < .6
 		winner, gain, damage = (self.uid, 50, 90) if won else (opponent, 0, 30)
 		attack = {
-			"user_id": self.uid, "name": "Player", "level": 20, "attacked_id": opponent, "winnerId": winner,
+			"user_id": self.uid, "name": "Player", "level": self.level, "attacked_id": opponent, "winnerId": winner,
 			"percentage": damage / 100, "resources": {"g": gain, "f": gain, "w": gain, "s": gain},
 		}
 		if self.api("pvp end", PVP + "attack/end", status, data=signed(attack)) is not None:
-			self.push([("end_attack_new", [gain, gain, gain, gain, opponent, self.uid, 20, int(time.time()), winner, 0, 0, 1, damage, 5])])
+			self.push([("end_attack_new", [gain, gain, gain, gain, opponent, self.uid, self.level, int(time.time()), winner, 0, 0, 1, damage, 5])])
 
 # ANSWERS -------------------------------------------------------------------------
 # A 200 alone says little, so these look at what is in the answer.
