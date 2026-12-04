@@ -1,0 +1,19 @@
+# Only the village group: always three copies, from the start. With a maximum of three this means no scaling at all
+# during a run, which is how we test whether the latency jumps come from waiting for a new copy.
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+patches:
+  - target:
+      kind: HorizontalPodAutoscaler
+      name: game-village
+    patch: |
+      - op: replace
+        path: /spec/minReplicas
+        value: 3
+  - target:
+      kind: Deployment
+      name: game-village
+    patch: |
+      - op: add
+        path: /spec/replicas
+        value: 3

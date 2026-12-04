@@ -28,5 +28,6 @@ more CPU in two ways:
 | `village-c500-m3` | 500 millicores | 3 | 1.5 (the same as base) |
 | `village-c500-m6` | 500 millicores | 6 | 3 (more copies) |
 | `village-c1000-m3` | 1000 millicores | 3 | 3 (bigger copies) |
+| `village-c1000-n3` | 1000 millicores | 3, always (no scaling during a run) | 3 |
 
 The last two have the same CPU in all, so they compare more copies with bigger copies. They need `node_max = 6`.
