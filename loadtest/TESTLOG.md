@@ -18,6 +18,43 @@ Decisions that hold for all of it:
 - The autoscaling threshold stays at 60 %. (2026-12-04)
 - A group starts with one copy and grows when needed. Copies that are always there are not wanted. (2026-12-04)
 
+## How our thinking went, step by step
+
+A short diary of the ideas, in the order we had them. The tests they led to are in the numbered sections below.
+
+1. **Where is the limit?** We ran the whole system once (test 1). It gave up at about 4 logins per second. Only one of
+   the four groups was busy: the village group, which serves the login page, the play page and the own village.
+2. **Is our target fair?** The own village takes 110 ms with no load at all, so a target of 300 ms left no room. We set
+   it to 1000 ms. We also noted that all targets are our own choice.
+3. **Fix the code or the architecture?** The pages are slow because each of them carries a short line for every
+   registered player (name, level, picture: about 120 bytes each, 490 KB with 4,000 players). Changing that is game
+   code. We decided not to touch the game and to look for the architecture that runs it best.
+4. **Bigger copies or more copies?** Idea: give only the village group more CPU, either as bigger copies or as more
+   copies, with the same total (test 2). Both worked. Bigger copies were better.
+5. **Why the short jumps?** Even the good setups had a bad minute in the middle. Our guess: a new copy takes too long
+   to arrive. We tested it by starting with all three copies (test 3). The jumps were gone, so the guess was right.
+   The slow part is not the copy but the new node (the virtual machine) it needs: about two minutes.
+6. **Sticky sessions or other routing?** Looked at and dropped. The player data is in Redis, not in a copy, so any copy
+   can answer. The problem is CPU, and routing does not add CPU.
+7. **Copies that are always there?** Rejected: the system should start with one copy and grow. The threshold of 60 %
+   also stays as it is.
+8. **Does the shape of the load matter?** A game like this does not get all its players in one second. We tested a slow
+   rise and a sudden one (test 4). Slow rise: no errors. Sudden: the system broke down and did not come back. We keep
+   the sudden case as a known limit and do not work on it first.
+9. **How to get rid of the two minutes?** Ideas we talked about:
+   - A placeholder pod that keeps room free on a node. It works on paper but costs one more node all the time, the
+     same as a second copy. Not wanted for now.
+   - Checking the health of a copy more patiently, and sending a request that waits too long to another copy. Both
+     help only when the load is sudden, so they wait.
+   - Taking CPU from the groups that do not need it. The PvP group uses about 0.03 CPU at the peak and has 0.5. This
+     is the idea we follow (test 5).
+10. **Spend the same CPU better.** PvP and command go from 0.5 to 0.25 CPU per copy. That frees 0.5 CPU when the game
+    is idle and 1.5 CPU when every group is at its most copies. We give exactly that to the village group in three
+    ways and compare: copies of 1.5 CPU, nine copies of 0.5 CPU, four copies of 1 CPU (test 5). We expect that 1.5 CPU
+    does not help, because one copy runs one Python process and that uses one core at most. We test it anyway.
+11. **Still to do.** Change how often players fight and visit, and see whether the bottleneck moves to another group.
+    As a last resort: copies of different sizes, with the load balancer sending each one a share that fits its size.
+
 ## 1. Pilot: where does the system give up? (2026-12-03)
 
 - Setup: `c500-w1-m3`, every group 0.5 CPU per copy and at most 3 copies. Steps of 1, 2, 4, 5, 8 logins per second,

@@ -30,4 +30,14 @@ more CPU in two ways:
 | `village-c1000-m3` | 1000 millicores | 3 | 3 (bigger copies) |
 | `village-c1000-n3` | 1000 millicores | 3, always (no scaling during a run) | 3 |
 
+The `pc250-` setups also make the pvp and the command copies smaller (250 millicores, still at most 3 copies each).
+That frees 1.5 CPU at the most copies, and the village group gets it:
+
+| | village copy | village copies at most | village CPU at most |
+|---|---|---|---|
+| `pc250-village-c1000-m3` | 1000 millicores | 3 | 3 (nothing given back, to see what the smaller copies cost) |
+| `pc250-village-c1500-m3` | 1500 millicores | 3 | 4.5 |
+| `pc250-village-c500-m9` | 500 millicores | 9 | 4.5 |
+| `pc250-village-c1000-m4` | 1000 millicores | 4 | 4 |
+
 The last two have the same CPU in all, so they compare more copies with bigger copies. They need `node_max = 6`.

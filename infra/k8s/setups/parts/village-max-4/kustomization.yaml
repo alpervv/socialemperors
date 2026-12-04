@@ -1,0 +1,11 @@
+# Only the village group: up to 4 copies. The other groups stay as in base.
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+patches:
+  - target:
+      kind: HorizontalPodAutoscaler
+      name: game-village
+    patch: |
+      - op: replace
+        path: /spec/maxReplicas
+        value: 4
