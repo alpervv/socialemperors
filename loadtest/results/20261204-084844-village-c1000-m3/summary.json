@@ -1,0 +1,892 @@
+{
+ "host": "http://35.241.34.221",
+ "peak": 4000,
+ "step_seconds": 360,
+ "login_rates": "8,8",
+ "received_mib": 8671.1,
+ "logins_per_second_within_targets": 0,
+ "logins_per_second_served": 0.7,
+ "players_within_targets": 0,
+ "phases": [
+  {
+   "phase": "02000 ramp",
+   "players": 2000,
+   "start": "2026-12-04 08:49:00",
+   "end": "2026-12-04 08:53:29",
+   "requests": 53691,
+   "errors": 39855,
+   "per_second": 199.2,
+   "problems": [
+    "opponent village 30000 ms",
+    "own village 30000 ms",
+    "visit 30000 ms",
+    "74.2% errors"
+   ],
+   "logins_per_second": 8.0,
+   "logins_per_second_served": 0.7
+  },
+  {
+   "phase": "02000 hold",
+   "players": 2000,
+   "start": "2026-12-04 08:53:29",
+   "end": "2026-12-04 08:55:01",
+   "requests": 817,
+   "errors": 34,
+   "per_second": 8.9,
+   "problems": [
+    "opponent village 30000 ms",
+    "visit 30000 ms",
+    "4.2% errors",
+    "only 171 players were logged in"
+   ],
+   "logged_in": 171
+  },
+  {
+   "phase": "04000 ramp",
+   "players": 4000,
+   "start": "2026-12-04 08:55:01",
+   "end": "2026-12-04 08:59:31",
+   "requests": 26198,
+   "errors": 19465,
+   "per_second": 96.9,
+   "problems": [
+    "opponent village 30000 ms",
+    "own village 30000 ms",
+    "visit 30000 ms",
+    "74.3% errors"
+   ],
+   "logins_per_second": 8.0,
+   "logins_per_second_served": 0.6
+  },
+  {
+   "phase": "04000 hold",
+   "players": 4000,
+   "start": "2026-12-04 08:59:31",
+   "end": "2026-12-04 09:01:02",
+   "requests": 1334,
+   "errors": 69,
+   "per_second": 14.7,
+   "problems": [
+    "opponent village 30000 ms",
+    "visit 30000 ms",
+    "5.2% errors",
+    "only 413 players were logged in"
+   ],
+   "logged_in": 413
+  }
+ ],
+ "requests": [
+  {
+   "phase": "02000 ramp",
+   "players": 2000,
+   "request": "command",
+   "count": 1046,
+   "errors": 0,
+   "per_second": 3.88,
+   "p50_ms": 13,
+   "p95_ms": 32,
+   "p99_ms": 45,
+   "target_p95_ms": 300,
+   "kb": 0.0,
+   "bytes": 21966
+  },
+  {
+   "phase": "02000 ramp",
+   "players": 2000,
+   "request": "config",
+   "count": 897,
+   "errors": 0,
+   "per_second": 3.33,
+   "p50_ms": 95,
+   "p95_ms": 340,
+   "p99_ms": 510,
+   "target_p95_ms": 1000,
+   "kb": 2322.6,
+   "bytes": 2083336320
+  },
+  {
+   "phase": "02000 ramp",
+   "players": 2000,
+   "request": "login",
+   "count": 6940,
+   "errors": 4334,
+   "per_second": 25.75,
+   "p50_ms": 20000,
+   "p95_ms": 30000,
+   "p99_ms": 30000,
+   "target_p95_ms": null,
+   "kb": 0.1,
+   "bytes": 908307
+  },
+  {
+   "phase": "02000 ramp",
+   "players": 2000,
+   "request": "login page",
+   "count": 40366,
+   "errors": 33316,
+   "per_second": 149.76,
+   "p50_ms": 11000,
+   "p95_ms": 30000,
+   "p99_ms": 30000,
+   "target_p95_ms": null,
+   "kb": 111.7,
+   "bytes": 4509564539
+  },
+  {
+   "phase": "02000 ramp",
+   "players": 2000,
+   "request": "opponent village",
+   "count": 8,
+   "errors": 5,
+   "per_second": 0.03,
+   "p50_ms": 30000,
+   "p95_ms": 30000,
+   "p99_ms": 30000,
+   "target_p95_ms": 300,
+   "kb": 7.0,
+   "bytes": 56034
+  },
+  {
+   "phase": "02000 ramp",
+   "players": 2000,
+   "request": "own village",
+   "count": 894,
+   "errors": 488,
+   "per_second": 3.32,
+   "p50_ms": 14000,
+   "p95_ms": 30000,
+   "p99_ms": 30000,
+   "target_p95_ms": 1000,
+   "kb": 221.8,
+   "bytes": 198329961
+  },
+  {
+   "phase": "02000 ramp",
+   "players": 2000,
+   "request": "play page",
+   "count": 2580,
+   "errors": 1683,
+   "per_second": 9.57,
+   "p50_ms": 13000,
+   "p95_ms": 30000,
+   "p99_ms": 30000,
+   "target_p95_ms": null,
+   "kb": 216.0,
+   "bytes": 557374059
+  },
+  {
+   "phase": "02000 ramp",
+   "players": 2000,
+   "request": "pvp begin",
+   "count": 3,
+   "errors": 0,
+   "per_second": 0.01,
+   "p50_ms": 11,
+   "p95_ms": 25,
+   "p99_ms": 25,
+   "target_p95_ms": 500,
+   "kb": 0.0,
+   "bytes": 0
+  },
+  {
+   "phase": "02000 ramp",
+   "players": 2000,
+   "request": "pvp end",
+   "count": 3,
+   "errors": 0,
+   "per_second": 0.01,
+   "p50_ms": 25,
+   "p95_ms": 26,
+   "p99_ms": 26,
+   "target_p95_ms": 500,
+   "kb": 0.0,
+   "bytes": 0
+  },
+  {
+   "phase": "02000 ramp",
+   "players": 2000,
+   "request": "pvp search",
+   "count": 8,
+   "errors": 0,
+   "per_second": 0.03,
+   "p50_ms": 28,
+   "p95_ms": 280,
+   "p99_ms": 280,
+   "target_p95_ms": 500,
+   "kb": 0.1,
+   "bytes": 1152
+  },
+  {
+   "phase": "02000 ramp",
+   "players": 2000,
+   "request": "ranking page",
+   "count": 3,
+   "errors": 2,
+   "per_second": 0.01,
+   "p50_ms": 5,
+   "p95_ms": 27000,
+   "p99_ms": 27000,
+   "target_p95_ms": null,
+   "kb": 367.9,
+   "bytes": 1103605
+  },
+  {
+   "phase": "02000 ramp",
+   "players": 2000,
+   "request": "status report",
+   "count": 897,
+   "errors": 0,
+   "per_second": 3.33,
+   "p50_ms": 14,
+   "p95_ms": 88,
+   "p99_ms": 110,
+   "target_p95_ms": null,
+   "kb": 0.0,
+   "bytes": 0
+  },
+  {
+   "phase": "02000 ramp",
+   "players": 2000,
+   "request": "visit",
+   "count": 46,
+   "errors": 27,
+   "per_second": 0.17,
+   "p50_ms": 7900,
+   "p95_ms": 30000,
+   "p99_ms": 30000,
+   "target_p95_ms": 300,
+   "kb": 8.1,
+   "bytes": 371009
+  },
+  {
+   "phase": "02000 hold",
+   "players": 2000,
+   "request": "command",
+   "count": 750,
+   "errors": 0,
+   "per_second": 8.21,
+   "p50_ms": 12,
+   "p95_ms": 27,
+   "p99_ms": 51,
+   "target_p95_ms": 300,
+   "kb": 0.0,
+   "bytes": 15750
+  },
+  {
+   "phase": "02000 hold",
+   "players": 2000,
+   "request": "opponent village",
+   "count": 7,
+   "errors": 3,
+   "per_second": 0.08,
+   "p50_ms": 30000,
+   "p95_ms": 30000,
+   "p99_ms": 30000,
+   "target_p95_ms": 300,
+   "kb": 11.0,
+   "bytes": 77093
+  },
+  {
+   "phase": "02000 hold",
+   "players": 2000,
+   "request": "pvp begin",
+   "count": 3,
+   "errors": 0,
+   "per_second": 0.03,
+   "p50_ms": 10,
+   "p95_ms": 12,
+   "p99_ms": 12,
+   "target_p95_ms": 500,
+   "kb": 0.0,
+   "bytes": 0
+  },
+  {
+   "phase": "02000 hold",
+   "players": 2000,
+   "request": "pvp end",
+   "count": 2,
+   "errors": 0,
+   "per_second": 0.02,
+   "p50_ms": 17,
+   "p95_ms": 17,
+   "p99_ms": 17,
+   "target_p95_ms": 500,
+   "kb": 0.0,
+   "bytes": 0
+  },
+  {
+   "phase": "02000 hold",
+   "players": 2000,
+   "request": "pvp search",
+   "count": 7,
+   "errors": 0,
+   "per_second": 0.08,
+   "p50_ms": 15,
+   "p95_ms": 20,
+   "p99_ms": 20,
+   "target_p95_ms": 500,
+   "kb": 0.1,
+   "bytes": 1008
+  },
+  {
+   "phase": "02000 hold",
+   "players": 2000,
+   "request": "ranking page",
+   "count": 4,
+   "errors": 2,
+   "per_second": 0.04,
+   "p50_ms": 30000,
+   "p95_ms": 30000,
+   "p99_ms": 30000,
+   "target_p95_ms": null,
+   "kb": 551.8,
+   "bytes": 2207184
+  },
+  {
+   "phase": "02000 hold",
+   "players": 2000,
+   "request": "visit",
+   "count": 44,
+   "errors": 29,
+   "per_second": 0.48,
+   "p50_ms": 30000,
+   "p95_ms": 30000,
+   "p99_ms": 30000,
+   "target_p95_ms": 300,
+   "kb": 7.3,
+   "bytes": 319265
+  },
+  {
+   "phase": "04000 ramp",
+   "players": 4000,
+   "request": "command",
+   "count": 3612,
+   "errors": 0,
+   "per_second": 13.37,
+   "p50_ms": 12,
+   "p95_ms": 24,
+   "p99_ms": 61,
+   "target_p95_ms": 300,
+   "kb": 0.0,
+   "bytes": 75852
+  },
+  {
+   "phase": "04000 ramp",
+   "players": 4000,
+   "request": "config",
+   "count": 42,
+   "errors": 0,
+   "per_second": 0.16,
+   "p50_ms": 110,
+   "p95_ms": 300,
+   "p99_ms": 370,
+   "target_p95_ms": 1000,
+   "kb": 2322.6,
+   "bytes": 97547520
+  },
+  {
+   "phase": "04000 ramp",
+   "players": 4000,
+   "request": "login",
+   "count": 2367,
+   "errors": 1981,
+   "per_second": 8.76,
+   "p50_ms": 4500,
+   "p95_ms": 30000,
+   "p99_ms": 30000,
+   "target_p95_ms": null,
+   "kb": 0.1,
+   "bytes": 227716
+  },
+  {
+   "phase": "04000 ramp",
+   "players": 4000,
+   "request": "login page",
+   "count": 19483,
+   "errors": 16967,
+   "per_second": 72.1,
+   "p50_ms": 9000,
+   "p95_ms": 30000,
+   "p99_ms": 30000,
+   "target_p95_ms": null,
+   "kb": 82.6,
+   "bytes": 1609114228
+  },
+  {
+   "phase": "04000 ramp",
+   "players": 4000,
+   "request": "opponent village",
+   "count": 24,
+   "errors": 20,
+   "per_second": 0.09,
+   "p50_ms": 4500,
+   "p95_ms": 30000,
+   "p99_ms": 30000,
+   "target_p95_ms": 300,
+   "kb": 3.4,
+   "bytes": 80599
+  },
+  {
+   "phase": "04000 ramp",
+   "players": 4000,
+   "request": "own village",
+   "count": 40,
+   "errors": 31,
+   "per_second": 0.15,
+   "p50_ms": 30000,
+   "p95_ms": 30000,
+   "p99_ms": 30000,
+   "target_p95_ms": 1000,
+   "kb": 110.0,
+   "bytes": 4398352
+  },
+  {
+   "phase": "04000 ramp",
+   "players": 4000,
+   "request": "play page",
+   "count": 364,
+   "errors": 322,
+   "per_second": 1.35,
+   "p50_ms": 15000,
+   "p95_ms": 30000,
+   "p99_ms": 30000,
+   "target_p95_ms": null,
+   "kb": 71.7,
+   "bytes": 26111709
+  },
+  {
+   "phase": "04000 ramp",
+   "players": 4000,
+   "request": "pvp begin",
+   "count": 5,
+   "errors": 0,
+   "per_second": 0.02,
+   "p50_ms": 9,
+   "p95_ms": 13,
+   "p99_ms": 13,
+   "target_p95_ms": 500,
+   "kb": 0.0,
+   "bytes": 0
+  },
+  {
+   "phase": "04000 ramp",
+   "players": 4000,
+   "request": "pvp end",
+   "count": 6,
+   "errors": 0,
+   "per_second": 0.02,
+   "p50_ms": 17,
+   "p95_ms": 21,
+   "p99_ms": 21,
+   "target_p95_ms": 500,
+   "kb": 0.0,
+   "bytes": 0
+  },
+  {
+   "phase": "04000 ramp",
+   "players": 4000,
+   "request": "pvp search",
+   "count": 24,
+   "errors": 0,
+   "per_second": 0.09,
+   "p50_ms": 15,
+   "p95_ms": 21,
+   "p99_ms": 38,
+   "target_p95_ms": 500,
+   "kb": 0.1,
+   "bytes": 3456
+  },
+  {
+   "phase": "04000 ramp",
+   "players": 4000,
+   "request": "ranking page",
+   "count": 10,
+   "errors": 10,
+   "per_second": 0.04,
+   "p50_ms": 30000,
+   "p95_ms": 30000,
+   "p99_ms": 30000,
+   "target_p95_ms": null,
+   "kb": 0.0,
+   "bytes": 352
+  },
+  {
+   "phase": "04000 ramp",
+   "players": 4000,
+   "request": "status report",
+   "count": 42,
+   "errors": 0,
+   "per_second": 0.16,
+   "p50_ms": 16,
+   "p95_ms": 45,
+   "p99_ms": 110,
+   "target_p95_ms": null,
+   "kb": 0.0,
+   "bytes": 0
+  },
+  {
+   "phase": "04000 ramp",
+   "players": 4000,
+   "request": "visit",
+   "count": 179,
+   "errors": 134,
+   "per_second": 0.66,
+   "p50_ms": 25000,
+   "p95_ms": 30000,
+   "p99_ms": 30000,
+   "target_p95_ms": 300,
+   "kb": 5.1,
+   "bytes": 916880
+  },
+  {
+   "phase": "04000 hold",
+   "players": 4000,
+   "request": "command",
+   "count": 1238,
+   "errors": 0,
+   "per_second": 13.61,
+   "p50_ms": 12,
+   "p95_ms": 24,
+   "p99_ms": 69,
+   "target_p95_ms": 300,
+   "kb": 0.0,
+   "bytes": 25998
+  },
+  {
+   "phase": "04000 hold",
+   "players": 4000,
+   "request": "opponent village",
+   "count": 13,
+   "errors": 11,
+   "per_second": 0.14,
+   "p50_ms": 4500,
+   "p95_ms": 30000,
+   "p99_ms": 30000,
+   "target_p95_ms": 300,
+   "kb": 2.9,
+   "bytes": 37558
+  },
+  {
+   "phase": "04000 hold",
+   "players": 4000,
+   "request": "pvp begin",
+   "count": 2,
+   "errors": 0,
+   "per_second": 0.02,
+   "p50_ms": 19,
+   "p95_ms": 19,
+   "p99_ms": 19,
+   "target_p95_ms": 500,
+   "kb": 0.0,
+   "bytes": 0
+  },
+  {
+   "phase": "04000 hold",
+   "players": 4000,
+   "request": "pvp end",
+   "count": 2,
+   "errors": 0,
+   "per_second": 0.02,
+   "p50_ms": 23,
+   "p95_ms": 23,
+   "p99_ms": 23,
+   "target_p95_ms": 500,
+   "kb": 0.0,
+   "bytes": 0
+  },
+  {
+   "phase": "04000 hold",
+   "players": 4000,
+   "request": "pvp search",
+   "count": 16,
+   "errors": 0,
+   "per_second": 0.18,
+   "p50_ms": 15,
+   "p95_ms": 21,
+   "p99_ms": 21,
+   "target_p95_ms": 500,
+   "kb": 0.1,
+   "bytes": 2304
+  },
+  {
+   "phase": "04000 hold",
+   "players": 4000,
+   "request": "ranking page",
+   "count": 3,
+   "errors": 3,
+   "per_second": 0.03,
+   "p50_ms": 30000,
+   "p95_ms": 30000,
+   "p99_ms": 30000,
+   "target_p95_ms": null,
+   "kb": 0.0,
+   "bytes": 129
+  },
+  {
+   "phase": "04000 hold",
+   "players": 4000,
+   "request": "visit",
+   "count": 60,
+   "errors": 55,
+   "per_second": 0.66,
+   "p50_ms": 4500,
+   "p95_ms": 30000,
+   "p99_ms": 30000,
+   "target_p95_ms": 300,
+   "kb": 1.9,
+   "bytes": 111180
+  }
+ ],
+ "failures": [
+  {
+   "request": "02000 ramp, login page",
+   "error": "HTTP 503",
+   "times": 17756
+  },
+  {
+   "request": "02000 ramp, login page",
+   "error": "HTTP 504",
+   "times": 15546
+  },
+  {
+   "request": "04000 ramp, login page",
+   "error": "HTTP 503",
+   "times": 9364
+  },
+  {
+   "request": "04000 ramp, login page",
+   "error": "HTTP 504",
+   "times": 7593
+  },
+  {
+   "request": "02000 ramp, login",
+   "error": "HTTP 504",
+   "times": 2297
+  },
+  {
+   "request": "02000 ramp, login",
+   "error": "HTTP 503",
+   "times": 2035
+  },
+  {
+   "request": "04000 ramp, login",
+   "error": "HTTP 503",
+   "times": 1198
+  },
+  {
+   "request": "02000 ramp, play page",
+   "error": "HTTP 503",
+   "times": 851
+  },
+  {
+   "request": "02000 ramp, play page",
+   "error": "HTTP 504",
+   "times": 828
+  },
+  {
+   "request": "04000 ramp, login",
+   "error": "HTTP 504",
+   "times": 780
+  },
+  {
+   "request": "02000 ramp, own village",
+   "error": "HTTP 504",
+   "times": 263
+  },
+  {
+   "request": "02000 ramp, own village",
+   "error": "HTTP 503",
+   "times": 224
+  },
+  {
+   "request": "04000 ramp, play page",
+   "error": "HTTP 504",
+   "times": 161
+  },
+  {
+   "request": "04000 ramp, play page",
+   "error": "HTTP 503",
+   "times": 161
+  },
+  {
+   "request": "04000 ramp, visit",
+   "error": "HTTP 504",
+   "times": 74
+  },
+  {
+   "request": "04000 ramp, visit",
+   "error": "HTTP 503",
+   "times": 60
+  },
+  {
+   "request": "04000 hold, visit",
+   "error": "HTTP 503",
+   "times": 41
+  },
+  {
+   "request": "02000 hold, visit",
+   "error": "HTTP 504",
+   "times": 23
+  },
+  {
+   "request": "04000 ramp, own village",
+   "error": "HTTP 504",
+   "times": 20
+  },
+  {
+   "request": "02000 ramp, visit",
+   "error": "HTTP 503",
+   "times": 19
+  },
+  {
+   "request": "04000 hold, visit",
+   "error": "HTTP 504",
+   "times": 13
+  },
+  {
+   "request": "04000 ramp, opponent village",
+   "error": "HTTP 503",
+   "times": 12
+  },
+  {
+   "request": "02000 ramp, login page",
+   "error": "the page is not complete",
+   "times": 10
+  },
+  {
+   "request": "04000 ramp, own village",
+   "error": "HTTP 503",
+   "times": 10
+  },
+  {
+   "request": "04000 hold, opponent village",
+   "error": "HTTP 503",
+   "times": 10
+  },
+  {
+   "request": "04000 ramp, opponent village",
+   "error": "HTTP 504",
+   "times": 8
+  },
+  {
+   "request": "02000 ramp, visit",
+   "error": "HTTP 504",
+   "times": 7
+  },
+  {
+   "request": "04000 ramp, ranking page",
+   "error": "HTTP 504",
+   "times": 7
+  },
+  {
+   "request": "02000 hold, visit",
+   "error": "HTTP 503",
+   "times": 6
+  },
+  {
+   "request": "04000 ramp, login page",
+   "error": "the page is not complete",
+   "times": 5
+  },
+  {
+   "request": "04000 ramp, login page",
+   "error": "no answer, RetriesExceeded",
+   "times": 5
+  },
+  {
+   "request": "02000 ramp, login page",
+   "error": "no answer, RetriesExceeded",
+   "times": 4
+  },
+  {
+   "request": "02000 ramp, opponent village",
+   "error": "HTTP 504",
+   "times": 3
+  },
+  {
+   "request": "04000 ramp, ranking page",
+   "error": "HTTP 503",
+   "times": 3
+  },
+  {
+   "request": "04000 ramp, login",
+   "error": "HTTP 502",
+   "times": 3
+  },
+  {
+   "request": "02000 ramp, play page",
+   "error": "no answer, RetriesExceeded",
+   "times": 3
+  },
+  {
+   "request": "02000 ramp, ranking page",
+   "error": "HTTP 503",
+   "times": 2
+  },
+  {
+   "request": "02000 ramp, opponent village",
+   "error": "HTTP 503",
+   "times": 2
+  },
+  {
+   "request": "02000 hold, opponent village",
+   "error": "HTTP 504",
+   "times": 2
+  },
+  {
+   "request": "02000 hold, ranking page",
+   "error": "HTTP 504",
+   "times": 2
+  },
+  {
+   "request": "02000 ramp, login",
+   "error": "HTTP 502",
+   "times": 2
+  },
+  {
+   "request": "04000 hold, ranking page",
+   "error": "HTTP 504",
+   "times": 2
+  },
+  {
+   "request": "02000 ramp, visit",
+   "error": "unexpected answer, JSONDecodeError",
+   "times": 1
+  },
+  {
+   "request": "02000 ramp, play page",
+   "error": "the page is not complete",
+   "times": 1
+  },
+  {
+   "request": "02000 hold, opponent village",
+   "error": "HTTP 503",
+   "times": 1
+  },
+  {
+   "request": "02000 ramp, own village",
+   "error": "unexpected answer, JSONDecodeError",
+   "times": 1
+  },
+  {
+   "request": "04000 ramp, own village",
+   "error": "unexpected answer, JSONDecodeError",
+   "times": 1
+  },
+  {
+   "request": "04000 hold, ranking page",
+   "error": "HTTP 503",
+   "times": 1
+  },
+  {
+   "request": "04000 hold, opponent village",
+   "error": "HTTP 504",
+   "times": 1
+  },
+  {
+   "request": "04000 hold, visit",
+   "error": "unexpected answer, JSONDecodeError",
+   "times": 1
+  }
+ ]
+}
