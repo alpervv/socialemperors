@@ -104,6 +104,7 @@ cat > "$folder/run.txt" <<TXT
 setup   $setup
 image   $image
 players $players
+villages ${VILLAGES:-same}
 options $*
 TXT
 
