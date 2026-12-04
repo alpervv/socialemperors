@@ -114,6 +114,42 @@ A short diary of the ideas, in the order we had them. The tests they led to are 
   What is left is the two minutes for a new node. At rest both nodes are full (1,924 of 1,930 and 1,741 of 1,930
   millicores are requested), so every new copy of any group needs a new node.
 
+## 5. The same CPU, spent better: written down before the runs (2026-12-04)
+
+The plan was reviewed by a second reviewer (Codex) before any run. Its points are worked in below.
+
+- Load for every run: logins at 2, 4, 6, 8, 10 and 12 per second (`--login-rates 2,4,6,8,10,12 --step-seconds 150
+  --settle 10`). In each step players log in for 95 seconds, then everybody plays until second 150. 190, 571, 1143,
+  1905, 2857 and 4,000 players are in at the end of the steps. The earlier load stopped at 8 per second, which setup C
+  already takes, so it could not show a difference between setups that are stronger than C.
+- New per run: `usage.csv` (`infra/sample_usage.sh`): every 15 seconds the CPU each pod uses, the number of nodes, pods
+  that wait for a node, and ready/wanted copies per group.
+- Every run starts the same way: pods deleted, two nodes, one copy per group, players seeded again.
+- Two runs per setup, order 1 2 3 4 5 5 4 3 2 1.
+
+| # | Setup | Village | PvP and command | CPU at the most copies | Question | What we expect | We are wrong if |
+|---|---|---|---|--:|---|---|---|
+| 1 | `village-c1000-m3` | 1 CPU x 3 | 0.5 x 3 | 7.5 | Baseline: where is its limit? | It misses targets at 8 to 10 logins/s | It takes 12 without a miss |
+| 2 | `pc250-village-c1000-m3` | 1 CPU x 3 | 0.25 x 3 | 6.0 | What does the cut alone cost? | Command misses its target with 4,000 players (needs about 0.76 CPU, has 0.75) | Command stays within its target |
+| 3 | `pc250-village-c1500-m3` | 1.5 CPU x 3 | 0.25 x 3 | 7.5 | Does 1.5 CPU per copy help? | No copy uses more than about 1 CPU; the HPA asks for copies late (60 % of 1.5 is 0.9); not better than 2; a third node already when idle | A copy uses clearly more than 1.1 CPU |
+| 4 | `pc250-village-c500-m9` | 0.5 CPU x 9 | 0.25 x 3 | 7.5 | Many small copies? | The second copy starts without a new node; latency worse than 5 | As good as 5 or better |
+| 5 | `pc250-village-c1000-m4` | 1 CPU x 4 | 0.25 x 3 | 7.0 | The CPU we took, as a fourth copy? | The highest login rate of all | No better than 2 |
+
+Only 1, 3 and 4 have the same CPU budget. 2 is the control for the cut. 5 uses half a CPU less; if it wins, it wins
+with less.
+
+How a run is scored, fixed before the runs:
+
+- A step passes when the logins that were asked for were served (at least 95 %), every p95 target is met and at most
+  1 % of the requests fail. The login part and the playing part of a step are scored separately. A request type with
+  fewer than 20 requests in a part is not scored there.
+- A miss while a copy of that group was waiting for a node (seen in `usage.csv` and `events.txt`) is marked as a
+  scale-up miss, not as a limit.
+- Result of a run: (a) the highest login rate up to which every step passes, (b) the same when scale-up misses are
+  not counted, (c) node-minutes.
+- Ranking: (b), then fewer missed steps, then fewer node-minutes. A difference of one step of the login rate, or one
+  that is not larger than the difference between the two runs of the same setup, counts as no difference.
+
 ## Open
 
 - Take away the wait for a node without copies that are always there (room on the nodes that are there).
