@@ -58,10 +58,11 @@ WALL = 34
 PVP_LEVEL = 8
 WALL_LEVEL = 3
 
-# 95th percentile in ms, per request. Draft targets from the design.
+# 95th percentile in ms, per request. Our own choice, nothing outside the project gives these numbers: what a player
+# does with a click should feel immediate, and what happens once at login, behind the loading screen, may take a second.
 TARGETS = {
 	"command": 300,
-	"own village": 300,
+	"own village": 1000,
 	"visit": 300,
 	"opponent village": 300,
 	"config": 1000,
