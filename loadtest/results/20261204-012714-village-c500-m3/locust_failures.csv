@@ -1,0 +1,37 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,04000 hold|visit,CatchResponseError('HTTP 503'),17,2026-12-04T01:55:12Z,2026-12-04T01:56:26Z
+POST,02400 ramp|visit,CatchResponseError('HTTP 504'),9,2026-12-04T01:48:50Z,2026-12-04T01:49:13Z
+GET,02400 ramp|ranking page,CatchResponseError('HTTP 504'),3,2026-12-04T01:48:53Z,2026-12-04T01:49:11Z
+POST,04000 hold|opponent village,CatchResponseError('HTTP 503'),2,2026-12-04T01:55:14Z,2026-12-04T01:56:24Z
+POST,02400 ramp|visit,CatchResponseError('HTTP 503'),3,2026-12-04T01:48:12Z,2026-12-04T01:48:13Z
+GET,04000 ramp|play page,CatchResponseError('the page is not complete'),2,2026-12-04T01:52:33Z,2026-12-04T01:57:02Z
+POST,04000 ramp|visit,CatchResponseError('HTTP 503'),69,2026-12-04T01:52:21Z,2026-12-04T01:54:41Z
+POST,04000 hold|opponent village,CatchResponseError('HTTP 504'),65,2026-12-04T01:55:39Z,2026-12-04T01:57:22Z
+GET,04000 ramp|login page,CatchResponseError('the page is not complete'),4,2026-12-04T01:53:13Z,2026-12-04T01:56:25Z
+POST,04000 hold|visit,"CatchResponseError('unexpected answer, JSONDecodeError')",1,2026-12-04T01:56:07Z,2026-12-04T01:56:07Z
+POST,02400 ramp|opponent village,CatchResponseError('HTTP 503'),1,2026-12-04T01:48:14Z,2026-12-04T01:48:14Z
+GET,04000 ramp|ranking page,CatchResponseError('HTTP 504'),34,2026-12-04T01:52:43Z,2026-12-04T01:55:35Z
+POST,04000 ramp|login,CatchResponseError('HTTP 504'),1111,2026-12-04T01:52:38Z,2026-12-04T01:57:24Z
+POST,04000 ramp|visit,CatchResponseError('HTTP 504'),402,2026-12-04T01:52:38Z,2026-12-04T01:55:35Z
+POST,04000 ramp|login,CatchResponseError('HTTP 503'),131,2026-12-04T01:52:20Z,2026-12-04T01:56:26Z
+POST,04000 ramp|own village,CatchResponseError('HTTP 503'),30,2026-12-04T01:52:21Z,2026-12-04T01:56:26Z
+GET,04000 ramp|ranking page,CatchResponseError('HTTP 503'),1,2026-12-04T01:54:04Z,2026-12-04T01:54:04Z
+GET,04000 ramp|login page,CatchResponseError('HTTP 504'),6526,2026-12-04T01:52:35Z,2026-12-04T01:57:24Z
+GET,04000 hold|ranking page,CatchResponseError('HTTP 504'),19,2026-12-04T01:55:51Z,2026-12-04T01:57:05Z
+GET,04000 ramp|play page,CatchResponseError('HTTP 503'),58,2026-12-04T01:52:23Z,2026-12-04T01:56:25Z
+POST,02400 ramp|login,CatchResponseError('HTTP 503'),13,2026-12-04T01:48:11Z,2026-12-04T01:48:17Z
+GET,02400 ramp|play page,CatchResponseError('HTTP 503'),11,2026-12-04T01:48:11Z,2026-12-04T01:48:15Z
+GET,04000 ramp|play page,CatchResponseError('HTTP 504'),428,2026-12-04T01:52:37Z,2026-12-04T01:57:23Z
+POST,02400 ramp|login,CatchResponseError('HTTP 504'),24,2026-12-04T01:48:50Z,2026-12-04T01:49:49Z
+GET,02400 ramp|login page,CatchResponseError('HTTP 503'),8,2026-12-04T01:48:12Z,2026-12-04T01:48:16Z
+POST,04000 ramp|own village,CatchResponseError('HTTP 504'),141,2026-12-04T01:52:36Z,2026-12-04T01:57:23Z
+POST,04000 ramp|opponent village,CatchResponseError('HTTP 504'),91,2026-12-04T01:52:40Z,2026-12-04T01:55:35Z
+POST,02400 ramp|own village,CatchResponseError('HTTP 503'),4,2026-12-04T01:48:12Z,2026-12-04T01:48:14Z
+GET,02400 ramp|login page,CatchResponseError('HTTP 504'),81,2026-12-04T01:48:41Z,2026-12-04T01:49:48Z
+GET,02400 hold|ranking page,CatchResponseError('HTTP 504'),1,2026-12-04T01:49:38Z,2026-12-04T01:49:38Z
+GET,02400 ramp|play page,CatchResponseError('HTTP 504'),58,2026-12-04T01:48:41Z,2026-12-04T01:49:50Z
+GET,04000 ramp|login page,CatchResponseError('HTTP 503'),377,2026-12-04T01:52:20Z,2026-12-04T01:56:27Z
+POST,02400 ramp|own village,CatchResponseError('HTTP 504'),48,2026-12-04T01:48:41Z,2026-12-04T01:49:50Z
+POST,04000 ramp|opponent village,CatchResponseError('HTTP 503'),13,2026-12-04T01:52:23Z,2026-12-04T01:54:08Z
+POST,02400 hold|visit,CatchResponseError('HTTP 504'),22,2026-12-04T01:49:39Z,2026-12-04T01:49:48Z
+POST,04000 hold|visit,CatchResponseError('HTTP 504'),311,2026-12-04T01:55:36Z,2026-12-04T01:57:24Z

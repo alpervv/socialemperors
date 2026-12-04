@@ -1,0 +1,5 @@
+setup   village-c500-m6
+image   europe-west1-docker.pkg.dev/cmpe48a-se-962b12/cmpe48a/game@sha256:b97ac30854ca9327fed2b2b6d6c4801d8637abddc6c8858b280f8e5933ffd6a9
+players 4000
+villages varied
+options 
