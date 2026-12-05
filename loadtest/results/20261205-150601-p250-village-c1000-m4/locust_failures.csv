@@ -1,0 +1,3 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,01143 ramp|command,"CatchResponseError('no answer, HTTPConnectionClosed')",1,2026-12-05T15:16:16Z,2026-12-05T15:16:16Z
+POST,04000 hold|command,"CatchResponseError('no answer, HTTPConnectionClosed')",5,2026-12-05T15:33:14Z,2026-12-05T15:33:19Z

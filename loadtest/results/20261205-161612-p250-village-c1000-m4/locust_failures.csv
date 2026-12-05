@@ -1,0 +1,11 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,01905 hold|command,"CatchResponseError('no answer, HTTPConnectionClosed')",1,2026-12-05T16:34:13Z,2026-12-05T16:34:13Z
+POST,00571 ramp|visit,CatchResponseError('HTTP 503'),8,2026-12-05T16:22:45Z,2026-12-05T16:22:55Z
+GET,00571 ramp|login page,CatchResponseError('HTTP 503'),214,2026-12-05T16:22:44Z,2026-12-05T16:23:36Z
+POST,01905 ramp|command,"CatchResponseError('no answer, HTTPConnectionClosed')",1,2026-12-05T16:32:56Z,2026-12-05T16:32:56Z
+POST,00571 ramp|login,CatchResponseError('HTTP 503'),41,2026-12-05T16:22:45Z,2026-12-05T16:23:35Z
+POST,00571 hold|visit,CatchResponseError('HTTP 503'),6,2026-12-05T16:23:25Z,2026-12-05T16:23:34Z
+POST,00571 ramp|opponent village,CatchResponseError('HTTP 503'),1,2026-12-05T16:22:49Z,2026-12-05T16:22:49Z
+GET,00571 ramp|play page,CatchResponseError('HTTP 503'),54,2026-12-05T16:22:45Z,2026-12-05T16:23:37Z
+POST,00571 hold|opponent village,CatchResponseError('HTTP 503'),3,2026-12-05T16:23:25Z,2026-12-05T16:23:28Z
+POST,00571 ramp|own village,CatchResponseError('HTTP 503'),61,2026-12-05T16:22:45Z,2026-12-05T16:23:35Z

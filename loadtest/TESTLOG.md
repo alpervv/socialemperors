@@ -2,12 +2,13 @@
 
 One entry per test: the question, what was changed, how it was run, where the data is, what it showed, and what we
 decided. Newest at the bottom. Every run: `infra/loadtest.sh SETUP [options]` from a Locust VM in the same zone, through
-the load balancer, 4,000 seeded players with different villages (`VILLAGES=varied`), new pods and two nodes at the
-start. Times are UTC. A run counts only when "the commands were refused" is 0 and Locust did not warn about its own
-CPU; this held for every run below.
+the load balancer, 4,000 seeded players with different villages (`VILLAGES=varied`), new pods and two or three nodes
+at the start (not controlled, see test 6). Times are UTC. A run counts only when "the commands were refused" is 0 and
+Locust did not warn about its own CPU; this held for every run below.
 
-Fixed in all of them: image `sha256:b97ac308…` (commit `ea49fee`), one gunicorn worker per copy, autoscaling at 60 % CPU
-(HPA), nodes e2-standard-2 (1.93 CPU can be given to pods), node pool 2 to 6 nodes, Redis on one VM.
+Fixed in all of them: image `sha256:b97ac308…` (commit `ea49fee`; test 6 ran `sha256:88d7bebe…`, the same game code,
+on a second project), one gunicorn worker per copy, autoscaling at 60 % CPU (HPA), nodes e2-standard-2 (1.93 CPU can be
+given to pods), node pool 2 to 6 nodes, Redis on one VM.
 
 Decisions that hold for all of it:
 
@@ -54,6 +55,11 @@ A short diary of the ideas, in the order we had them. The tests they led to are 
     does not help, because one copy runs one Python process and that uses one core at most. We test it anyway.
 11. **Still to do.** Change how often players fight and visit, and see whether the bottleneck moves to another group.
     As a last resort: copies of different sizes, with the load balancer sending each one a share that fits its size.
+12. **Give the command group its CPU back.** Test 5 showed that PvP can give CPU and command cannot. So: PvP at 0.25,
+    command back at 0.5, village 1 CPU x 4 (test 6). Steps of 5 minutes instead of 2.5, so that the playing part of a
+    step lasts long enough for a new node to arrive.
+    It worked: the command group stays within its target with 4,000 players and almost no request fails. The price
+    is one more node at the peak.
 
 ## 1. Pilot: where does the system give up? (2026-12-03)
 
@@ -199,11 +205,115 @@ What we did not expect:
 Finding: the fourth copy of 1 CPU is the best use of CPU for the village group. Taking the CPU from the command group
 was wrong: the command group becomes the new bottleneck. PvP can give its CPU, command cannot.
 
+## 6. Command back at 0.5 CPU: written down before the runs (2026-12-05)
+
+- Question: with PvP at 0.25 and command back at 0.5 CPU per copy, does the command group stay within its target with
+  4,000 players, and does the village group still serve as many logins as in the best setup of test 5?
+- Setups: A = `pc250-village-c1000-m4` (the best of test 5, the control), B = `p250-village-c1000-m4` (new). They
+  differ only in the command copies: 0.25 CPU in A, 0.5 in B. CPU at the most copies: A 7.0, B 7.75.
+- Where: a second Google Cloud project, not the one of tests 1 to 5, with the same machine types and `node_max = 6`.
+  All four runs are on it, so A and B are compared with each other only, not with the numbers of test 5. Image
+  `sha256:88d7bebe…`, built from `infra-ibrahim` at `b4f362f`, which has the same game code as `ea49fee`.
+- Load: `--login-rates 2,4,6,8,10,12 --step-seconds 300 --settle 10`, 4,000 players, `VILLAGES=varied`. The same
+  logins as in test 5, but every step lasts 5 minutes instead of 2.5: players log in for 95 seconds, then everybody
+  plays for 205 seconds instead of 45. 30 minutes under load per run.
+- Order: A B B A, one after the other. Recorded per run as in test 5 (`usage.csv`, `events.txt`).
+- Not controlled: the number of nodes at the start. Whether a village copy of 1 CPU fits next to GKE's own pods (about
+  1.2 CPU on two nodes) depends on where those pods land, so a run starts with two or three nodes. In test 5 five of
+  the eight runs started with three. It is taken from `before.txt` and reported with each run.
+- Scored by `loadtest/score.py`, which applies the rules of test 5 as they are written above. Two differences from the
+  hand scoring of test 5: a miss counts as a scale-up miss only when a sample of `usage.csv` within that part shows a
+  copy of the group waiting for a node (the hand scoring also counted some misses right after a copy had arrived; on
+  the test 5 runs the script gives a lower (b) in four of eight runs and the same in both runs of A), and node-minutes
+  use the real time between samples (test 5 counted 15 seconds per sample, the real mean is 16.4, so its node-minutes
+  are about 9 % low).
+
+What we expect, and what would prove us wrong:
+
+| | What we expect | We are wrong if |
+|---|---|---|
+| Command in B | Within its target (p95 300 ms) and at most 1 % errors in the playing part with 4,000 players, in both runs. A copy uses up to 0.5 CPU. | B's command misses its target in the playing part with 4,000 players in either run |
+| Command in A | Breaks down again from 2,857 players on (p95 of seconds, errors), as in test 5 | A's command meets its target with 4,000 players: then the breakdown in test 5 came from the short steps |
+| Playing parts | In B no playing part has a miss other than a scale-up miss: all 4,000 players play within the targets | A playing part of B has a miss that is not a scale-up miss |
+| Village | B serves about as many logins per second as A. Both miss village targets in the login parts at 10 and 12 per second, as in test 5, so (b) is about 8 in both | B serves fewer logins than A by more than the difference between A's two runs |
+| Nodes | B uses more node-minutes than A, and 6 nodes at the peak | B uses no more node-minutes than A |
+| Steps of 5 minutes | The login parts still have scale-up misses, as 95 seconds of logins is shorter than the 2 minutes a new node takes | The login parts of a run have no scale-up misses |
+
+## 6. Results (2026-12-05)
+
+- Data: `results/20261205-141525-pc250-village-c1000-m4` (A, run 1), `…-150601-p250-village-c1000-m4` (B, run 1),
+  `…-161612-p250-village-c1000-m4` (B, run 2), `…-170300-pc250-village-c1000-m4` (A, run 2). All four: 4,000 players,
+  about 137,000 to 139,000 requests, "the commands were refused" 0, no CPU warning of Locust.
+- After run 2 was started, the computer that starts the runs ended the series script because it ran low on memory.
+  Run 2 went on on the Locust VM and its results were collected afterwards with the same steps. Its `usage.csv` ends
+  at 15:17:40, in the third step. After that, waiting copies come from `events.txt` alone, the nodes are rebuilt from
+  the node events (no node was removed during the load; `after.txt` agrees: six nodes), and the CPU a copy used is not
+  known. Runs 3 and 4 ran as one series afterwards and were recorded in full.
+- `score.py` now also reads waiting copies from `events.txt` (a pod that could not be scheduled, from its creation to
+  its scheduling), as the rule says. On the test 5 runs this changes nothing.
+
+| Setup | Run | Nodes at start | Most logins per s served (12 asked) | Failed requests | Command p95 with 4,000 playing | (a) | (b) | Most nodes | Node-minutes |
+|---|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| A, command 0.25 | 1 | 3 | 11.2 | 11,376 of 136,640 | 30,000 ms, 40 % errors | 2 | 8 | 5 | 124 |
+| B, command 0.5 | 1 | 3 | 10.9 | 6 of 138,360 | 73 ms, 0.02 % errors | 2 | 8 | 6 | 129 (rebuilt) |
+| B, command 0.5 | 2 | 3 | 11.1 | 390 of 139,059 | 97 ms, 0 errors | 2 | 8 | 6 | 144 |
+| A, command 0.25 | 2 | 2 | 11.1 | 22,351 of 136,523 | 30,000 ms, 84 % errors | 2 | 6 | 5 | 112 |
+
+The errors of the command column are the share of command requests that failed while all 4,000 played.
+
+What the expectations became:
+
+- **Command in B: right, in both runs.** Within its target at every step from 1,905 players on: p95 37 to 240 ms
+  (73 and 97 ms with 4,000 playing), at most 5 failed command requests in a part. A command copy used up to 0.39 of
+  its 0.5 CPU (run 2; run 1's `usage.csv` ends before the peak).
+- **Command in A: right, in both runs.** Run 1 misses from 2,857 players on (p95 450 to 620 ms), run 2 already in the
+  login part with 1,905 (550 ms) and with 1,800 to 2,600 ms at 2,857. With 4,000 it breaks down in both: p95 27 to 30
+  seconds, 40 % and 84 % of the command requests fail while everybody plays. A command copy used 0.25 of 0.25 CPU. The
+  breakdown is the same as in test 5, so it did not come from the short steps.
+- **Playing parts in B: right.** Eleven of B's twelve playing parts pass. The twelfth has a scale-up miss: run 2 with
+  571 players (opponent village 5,300 ms, visit 790 ms) while the second village copy waited for a node. From 1,143 to
+  4,000 players every playing part of both B runs passes. In A the playing parts with 2,857 and 4,000 players miss
+  (command), in both runs.
+- **Village: wrong by the rule we wrote, but the runs cannot tell.** A served 11.2 and 11.1 logins per second (a
+  difference of 0.1), B 10.9 and 11.1. B's mean is 0.15 lower than A's, more than the difference between A's two runs,
+  so by the rule we are wrong. But B's own two runs differ by 0.2, and the two runs of A in test 5 differed by 0.4: a
+  difference of 0.15 is within what two runs of one setup show. The rule measured the spread on A's runs only, which
+  was too tight for two runs per setup. We leave the result as "wrong" with this note. The rest held: all four runs
+  miss village targets in the login parts at 10 and 12 per second, and (b) is 8 in both B runs and in A's run 1. A's
+  run 2 has (b) 6 because its command group missed at 8 per second, not the village.
+- **Nodes: right.** B reached six nodes in both runs, A five in both. B used 129 and 144 node-minutes, A 124 and 112.
+  Against A's run 1, which also started with three nodes, B used 4 % and 16 % more. A's run 2 started with two nodes,
+  which explains part of its lower count.
+- **Steps of 5 minutes: right.** Every run has scale-up misses in the login part at 4 per second, where the second
+  village copy waits for a node: own village and visit p95 of 4.8 to 13 seconds, up to 8 % errors, and in three runs
+  fewer than 95 % of the logins served (2.6 to 3.3 of 4). That is why (a) is 2 in all four runs. Most runs have more
+  scale-up misses at 6 and 8 per second. Two of the 24 playing parts still had one, both at 4 per second: the 205
+  seconds of playing were not always enough for the node to arrive.
+
+What we did not expect:
+
+- A's command group missed earlier in run 2 (from 1,905 players) than in run 1 (from 2,857). Run 2 started with two
+  nodes instead of three; whether that is the reason is not known.
+- Of B's 390 failed requests in run 2, 388 came in the step with 4 logins per second, while the second village copy
+  waited for a node. With 1,143 players or more, B failed 7 requests in run 1 and 2 in run 2.
+
+Finding: with the command group back at 0.5 CPU (B), the system serves 4,000 players with every playing part from
+1,143 players on within the targets, in both runs, and almost no failed requests. With command at 0.25 (A), the
+command group breaks down with 4,000 players in both runs. The two serve about the same number of logins (10.9 to
+11.2 per second). B costs one more node at the peak and 4 to 16 % more node-minutes. The scoring fixed in test 5 still
+cannot tell the setups apart with 5-minute steps ((a) 2 and (b) 8 nearly everywhere); the failed requests, the command
+latency and the node-minutes can.
+
+Decision: B (`p250-village-c1000-m4`: PvP 0.25, command 0.5, village 1 CPU x 4) is the best setup we measured and the
+one we recommend. `base` is not changed until the team decides.
+
 ## Open
 
 - Run the two missing runs (second run of setups 1 and 2).
-- Next setup to try: village 1 CPU x 4, PvP 0.25, command back at 0.5 (7.75 CPU at the most copies).
-- A load with longer steps, so that a node has time to arrive and the scoring can tell the setups apart.
+- Make B (`p250-village-c1000-m4`, test 6) the default setup (`base`)?
+- A load with longer steps, so that a node has time to arrive and the scoring can tell the setups apart. Steps of
+  5 minutes were not enough (test 6): the login part at 4 per second, 95 seconds, is shorter than the two minutes a
+  node takes.
 - Take away the wait for a node without copies that are always there (room on the nodes that are there).
 - What happens when logins come at once: accept it as a limit, or protect the copies.
 - Nothing above 4,000 players or 12 logins per second was tried.

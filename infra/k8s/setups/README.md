@@ -41,3 +41,12 @@ That frees 1.5 CPU at the most copies, and the village group gets it:
 | `pc250-village-c1000-m4` | 1000 millicores | 4 | 4 |
 
 The last two have the same CPU in all, so they compare more copies with bigger copies. They need `node_max = 6`.
+
+Test 5 showed that the command group needs its 500 millicores, while pvp does well with 250. The `p250-` setup makes only the
+pvp copies smaller; command stays as in `../base`:
+
+| | village copy | village copies at most | village CPU at most |
+|---|---|---|---|
+| `p250-village-c1000-m4` | 1000 millicores | 4 | 4 (7.75 CPU in all at the most copies, against 7.0 for `pc250-village-c1000-m4`) |
+
+It differs from `pc250-village-c1000-m4` only in the command copies (500 instead of 250 millicores). It needs `node_max = 6`.

@@ -1,0 +1,18 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,04000 hold|command,CatchResponseError('HTTP 503'),7668,2026-12-05T14:42:27Z,2026-12-05T14:45:39Z
+POST,04000 hold|command,CatchResponseError('HTTP 504'),2188,2026-12-05T14:42:55Z,2026-12-05T14:45:39Z
+POST,01905 hold|command,"CatchResponseError('no answer, HTTPConnectionClosed')",1,2026-12-05T14:35:25Z,2026-12-05T14:35:25Z
+POST,04000 hold|command,CatchResponseError('HTTP 502'),17,2026-12-05T14:42:41Z,2026-12-05T14:42:48Z
+POST,00571 ramp|visit,CatchResponseError('HTTP 503'),2,2026-12-05T14:22:22Z,2026-12-05T14:22:23Z
+GET,00571 ramp|login page,CatchResponseError('HTTP 503'),41,2026-12-05T14:22:25Z,2026-12-05T14:22:33Z
+POST,00571 ramp|login,CatchResponseError('HTTP 503'),17,2026-12-05T14:22:21Z,2026-12-05T14:22:40Z
+POST,04000 ramp|command,CatchResponseError('HTTP 504'),387,2026-12-05T14:42:40Z,2026-12-05T14:42:55Z
+POST,04000 ramp|command,"CatchResponseError('unexpected answer, JSONDecodeError')",1,2026-12-05T14:42:41Z,2026-12-05T14:42:41Z
+POST,00571 hold|visit,CatchResponseError('HTTP 503'),1,2026-12-05T14:22:30Z,2026-12-05T14:22:30Z
+GET,00571 ramp|play page,CatchResponseError('HTTP 503'),23,2026-12-05T14:22:20Z,2026-12-05T14:22:28Z
+POST,00571 ramp|config,CatchResponseError('HTTP 503'),12,2026-12-05T14:22:04Z,2026-12-05T14:22:17Z
+POST,04000 ramp|command,CatchResponseError('HTTP 503'),982,2026-12-05T14:42:18Z,2026-12-05T14:42:29Z
+POST,04000 hold|command,"CatchResponseError('unexpected answer, JSONDecodeError')",2,2026-12-05T14:45:08Z,2026-12-05T14:45:09Z
+POST,00571 hold|opponent village,CatchResponseError('HTTP 503'),3,2026-12-05T14:22:26Z,2026-12-05T14:22:31Z
+POST,04000 ramp|command,CatchResponseError('HTTP 502'),3,2026-12-05T14:42:41Z,2026-12-05T14:42:44Z
+POST,00571 ramp|own village,CatchResponseError('HTTP 503'),28,2026-12-05T14:22:21Z,2026-12-05T14:22:29Z
