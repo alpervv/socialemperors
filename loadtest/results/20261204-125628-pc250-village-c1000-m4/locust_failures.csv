@@ -1,0 +1,8 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,01143 ramp|command,"CatchResponseError('no answer, HTTPConnectionClosed')",4,2026-12-04T13:02:50Z,2026-12-04T13:03:11Z
+POST,04000 hold|command,CatchResponseError('HTTP 503'),1106,2026-12-04T13:11:11Z,2026-12-04T13:11:42Z
+POST,04000 hold|command,CatchResponseError('HTTP 504'),225,2026-12-04T13:11:34Z,2026-12-04T13:11:43Z
+POST,01905 hold|command,"CatchResponseError('no answer, HTTPConnectionClosed')",1,2026-12-04T13:06:03Z,2026-12-04T13:06:03Z
+POST,01905 ramp|command,"CatchResponseError('no answer, HTTPConnectionClosed')",4,2026-12-04T13:04:21Z,2026-12-04T13:05:20Z
+POST,04000 ramp|command,CatchResponseError('HTTP 504'),21,2026-12-04T13:11:21Z,2026-12-04T13:11:25Z
+POST,04000 ramp|command,CatchResponseError('HTTP 503'),157,2026-12-04T13:10:55Z,2026-12-04T13:11:03Z

@@ -1,0 +1,7 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,04000 hold|command,CatchResponseError('HTTP 503'),4486,2026-12-04T12:36:57Z,2026-12-04T12:37:37Z
+POST,04000 hold|command,CatchResponseError('HTTP 504'),189,2026-12-04T12:37:23Z,2026-12-04T12:37:36Z
+POST,04000 ramp|command,CatchResponseError('HTTP 504'),870,2026-12-04T12:36:37Z,2026-12-04T12:37:23Z
+POST,04000 ramp|command,CatchResponseError('HTTP 503'),945,2026-12-04T12:36:18Z,2026-12-04T12:36:57Z
+POST,04000 hold|command,"CatchResponseError('unexpected answer, JSONDecodeError')",1,2026-12-04T12:37:26Z,2026-12-04T12:37:26Z
+POST,04000 ramp|command,CatchResponseError('HTTP 502'),1,2026-12-04T12:37:20Z,2026-12-04T12:37:20Z
