@@ -1,0 +1,9 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,04000 hold|command,CatchResponseError('HTTP 503'),3352,2026-12-05T01:05:52Z,2026-12-05T01:06:29Z
+POST,00571 ramp|command,"CatchResponseError('no answer, HTTPConnectionClosed')",1,2026-12-05T00:55:21Z,2026-12-05T00:55:21Z
+POST,04000 hold|command,CatchResponseError('HTTP 504'),491,2026-12-05T01:06:15Z,2026-12-05T01:06:28Z
+POST,01905 ramp|command,"CatchResponseError('no answer, HTTPConnectionClosed')",1,2026-12-05T01:00:43Z,2026-12-05T01:00:43Z
+POST,04000 ramp|command,CatchResponseError('HTTP 504'),640,2026-12-05T01:05:43Z,2026-12-05T01:06:05Z
+POST,04000 ramp|command,"CatchResponseError('unexpected answer, JSONDecodeError')",2,2026-12-05T01:05:53Z,2026-12-05T01:06:14Z
+POST,04000 ramp|command,CatchResponseError('HTTP 503'),478,2026-12-05T01:05:27Z,2026-12-05T01:05:44Z
+POST,04000 hold|command,"CatchResponseError('unexpected answer, JSONDecodeError')",4,2026-12-05T01:06:15Z,2026-12-05T01:06:16Z

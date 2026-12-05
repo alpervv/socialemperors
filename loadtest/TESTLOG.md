@@ -150,8 +150,60 @@ How a run is scored, fixed before the runs:
 - Ranking: (b), then fewer missed steps, then fewer node-minutes. A difference of one step of the login rate, or one
   that is not larger than the difference between the two runs of the same setup, counts as no difference.
 
+## 5. Results (2026-12-04 and 2026-12-05)
+
+- Data, first runs: `results/20261204-104348-village-c1000-m3`, `…-111859-pc250-village-c1000-m3`,
+  `…-115047-pc250-village-c1500-m3`, `…-122225-pc250-village-c500-m9`, `…-125628-pc250-village-c1000-m4`. Second runs:
+  `results/20261205-001833-pc250-village-c1000-m4`, `…-005117-pc250-village-c500-m9`,
+  `…-012326-pc250-village-c1500-m3`.
+- Eight of ten runs. The second runs of setups 2 and 1 did not happen: the computer that starts the runs lost its
+  network at 01:56 UTC. The pods were already deleted, so the game was down for a few minutes until `infra/deploy.sh`.
+  The runs were stopped once on purpose after run 5 and continued 11 hours later.
+- All eight runs: 4,000 players, 76,000 to 78,000 requests, "the commands were refused" 0, no CPU warning of Locust.
+
+| # | Setup | Run | Most logins per s served (12 asked) | Failed requests | Command p95 with 4,000 playing | (a) | (b) | Most CPU one village copy used | Node-minutes |
+|---|---|---|--:|--:|--:|--:|--:|--:|--:|
+| 1 | village 1 CPU x 3 | 1 | 8.3 | 154 | within target | 2 | 6 | 1.00 | 48 |
+| 2 | + PvP, command 0.25 | 1 | 7.9 | 2,870 | 22,000 ms | 2 | 8 | 1.00 | 58 |
+| 3 | village 1.5 CPU x 3 | 1 | 9.5 | 6,878 | 30,000 ms | 2 | 8 | 1.04 | 56 |
+| 3 | | 2 | 9.3 | 2,246 | 25,000 ms | 2 | 8 | 1.04 | 54 |
+| 4 | village 0.5 CPU x 9 | 1 | 10.6 | 6,492 | 30,000 ms | below 2 | 8 | 0.50 | 50 |
+| 4 | | 2 | 10.1 | 4,969 | 30,000 ms | below 2 | 12 | 0.50 | 56 |
+| 5 | village 1 CPU x 4 | 1 | 11.8 | 1,518 | 30,000 ms | 2 | 8 | 1.00 | 62 |
+| 5 | | 2 | 11.4 | 3,096 | 30,000 ms | 4 | 8 | 1.00 | 47 |
+
+(a) and (b) are the two results fixed before the runs: the highest login rate up to which every step passes, with and
+without the misses that happened while a copy was not ready.
+
+What the expectations became:
+
+- **Setup 2, the cut costs the command group: right.** With 0.25 CPU a command copy sits at its limit (0.25 used of
+  0.25). From 2,857 players on the command misses its target, and with 4,000 players it does not answer in time at all
+  (p95 22 to 30 seconds, 25 to 76 % of the requests fail). This is the same in every setup with the cut. In setup 1 a
+  command copy used up to 0.50 of 0.50, so 0.5 CPU is not generous either.
+- **Setup 3, 1.5 CPU per copy does not help: right.** No village copy used more than 1.04 CPU. It served 9.3 to 9.5
+  logins per second, fewer than four copies of 1 CPU.
+- **Setup 4, the second copy starts without a new node: right** (ready within a minute). But one copy of 0.5 CPU cannot
+  take 2 logins per second, so it already misses the first step (own village 2,300 to 3,500 ms).
+- **Setup 5, the highest login rate: right** (11.4 to 11.8 per second, and with half a CPU less than the others).
+- **Setup 1, misses at 8 to 10: right** (8.3 served when 10 and 12 were asked).
+
+What we did not expect:
+
+- By the scoring we fixed before the runs the setups do not differ: (a) is 2 logins per second nearly everywhere and
+  (b) is 8. The reason is the load, not the setups. A step is 2.5 minutes and a new node takes 2 minutes, so in nearly
+  every login part some copy is waiting for a node. The scoring cannot tell the setups apart with this load; the
+  logins served and the command latency can.
+- PvP is fine with 0.25 CPU: a copy never used more than 0.03.
+
+Finding: the fourth copy of 1 CPU is the best use of CPU for the village group. Taking the CPU from the command group
+was wrong: the command group becomes the new bottleneck. PvP can give its CPU, command cannot.
+
 ## Open
 
+- Run the two missing runs (second run of setups 1 and 2).
+- Next setup to try: village 1 CPU x 4, PvP 0.25, command back at 0.5 (7.75 CPU at the most copies).
+- A load with longer steps, so that a node has time to arrive and the scoring can tell the setups apart.
 - Take away the wait for a node without copies that are always there (room on the nodes that are there).
 - What happens when logins come at once: accept it as a limit, or protect the copies.
-- Redis was not measured in these runs. Nothing above 4,000 players or 8 logins per second was tried.
+- Nothing above 4,000 players or 12 logins per second was tried.

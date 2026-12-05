@@ -1,0 +1,5 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,04000 hold|command,CatchResponseError('HTTP 503'),1215,2026-12-05T01:37:56Z,2026-12-05T01:38:38Z
+POST,04000 hold|command,CatchResponseError('HTTP 504'),160,2026-12-05T01:38:23Z,2026-12-05T01:38:36Z
+POST,04000 ramp|command,CatchResponseError('HTTP 504'),439,2026-12-05T01:38:11Z,2026-12-05T01:38:23Z
+POST,04000 ramp|command,CatchResponseError('HTTP 503'),432,2026-12-05T01:37:50Z,2026-12-05T01:37:57Z
