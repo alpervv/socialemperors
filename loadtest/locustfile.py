@@ -40,10 +40,11 @@ PVP = API + "pvp/web/app.php/pvp/"
 VERSION = "SocialEmpires1.4.07sec_fixed.swf"
 HMAC_KEY = b"3m0d3pwiupoetn7ysa02"  # the same in every copy of the game client
 
-# The client sends its queue of commands this often (push_time in templates/ruffle.html).
+# The client sends its queue of commands this often (push_time in templates/ruffle.html). --push-seconds changes it.
 PUSH_SECONDS = 30
 
 # What a player does in one of those intervals. These are assumptions, as no active session has been recorded yet.
+# --visit and --fight change the two shares, to see which group gives up when players behave differently.
 COMMANDS_PER_PUSH = ((1, 2, 3, 5), (.4, .3, .2, .1))
 VISIT = .05
 FIGHT = .01
@@ -97,6 +98,9 @@ def add_options(parser):
 	parser.add_argument("--step-seconds", type=int, default=360, help="Length of a step", include_in_web_ui=False)
 	parser.add_argument("--login-rates", default="1,2,4,5,8", help="Players that log in per second, one number per step", include_in_web_ui=False)
 	parser.add_argument("--settle", type=float, default=20, help="Seconds between the last login and the hold part", include_in_web_ui=False)
+	parser.add_argument("--push-seconds", type=float, default=PUSH_SECONDS, help="Seconds between two pushes of a player", include_in_web_ui=False)
+	parser.add_argument("--visit", type=float, default=VISIT, help="Share of the pushes with a visit", include_in_web_ui=False)
+	parser.add_argument("--fight", type=float, default=FIGHT, help="Share of the pushes that start an attack", include_in_web_ui=False)
 	parser.add_argument("--players", type=int, default=4000, help="Number of players in the database", include_in_web_ui=False)
 	parser.add_argument("--results", default="", help="Folder for the summary", include_in_web_ui=False)
 
@@ -153,14 +157,19 @@ def share_accounts(environment, **kwargs):
 # THE PLAYER ----------------------------------------------------------------------
 
 class Player(FastHttpUser):
-	wait_time = constant_pacing(PUSH_SECONDS)
+	def wait_time(self):
+		return self.pacing()
+
 	connection_timeout = 10
 	network_timeout = 35
 
 	def on_start(self):
 		number = Shared.first + Shared.taken * Shared.stride
 		Shared.taken += 1
-		self.players = self.environment.parsed_options.players
+		options = self.environment.parsed_options
+		self.players = options.players
+		self.push_seconds, self.visit, self.fight = options.push_seconds, options.visit, options.fight
+		self.pacing = constant_pacing(self.push_seconds).__get__(self)
 		self.uid = player_id(number % self.players)
 		self.rng = random.Random(number)
 		self.opponent = None
@@ -172,7 +181,7 @@ class Player(FastHttpUser):
 		self.login_phase = None
 		logins[int(time.time())] += 1
 		# the first commands come one interval after the game has loaded, at the latest
-		gevent.sleep(self.rng.uniform(0, PUSH_SECONDS))
+		gevent.sleep(self.rng.uniform(0, self.push_seconds))
 
 	# check(response) says what is wrong with the answer, or returns None. A wrong answer is counted and not returned.
 	# Compare the result with None: an answer without a body counts as false.
@@ -219,13 +228,13 @@ class Player(FastHttpUser):
 		# a fight takes one interval
 		if self.opponent:
 			self.end_fight()
-		elif self.rng.random() < FIGHT and self.level >= PVP_LEVEL:
+		elif self.rng.random() < self.fight and self.level >= PVP_LEVEL:
 			self.begin_fight()
 
 		sizes, weights = COMMANDS_PER_PUSH
 		self.push([self.command() for _ in range(self.rng.choices(sizes, weights)[0])])
 
-		if self.rng.random() < VISIT:
+		if self.rng.random() < self.visit:
 			neighbor = player_id(self.rng.randrange(self.players))
 			if neighbor != self.uid:
 				self.api("visit", API + "get_player_info.php", lambda r: check_village(r, neighbor), user=neighbor, map="0")
@@ -467,6 +476,7 @@ def write_summary(environment, **kwargs):
 	]
 	summary = {
 		"host": server(environment.host), "peak": options.peak, "step_seconds": options.step_seconds,
+		"push_seconds": options.push_seconds, "visit": options.visit, "fight": options.fight,
 		"login_rates": options.login_rates, "received_mib": round(received, 1),
 		"logins_per_second_within_targets": logins_ok, "logins_per_second_served": served, "players_within_targets": players_ok,
 		"phases": phases, "requests": rows, "failures": failures,

@@ -1,0 +1,22 @@
+# Only the village group: always 4 copies, from the start, so nothing in this group scales during a run.
+# For tests that ask what the copies can do, without the wait for a new node. Not a setup to keep.
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+patches:
+  - target:
+      kind: HorizontalPodAutoscaler
+      name: game-village
+    patch: |
+      - op: replace
+        path: /spec/minReplicas
+        value: 4
+      - op: replace
+        path: /spec/maxReplicas
+        value: 4
+  - target:
+      kind: Deployment
+      name: game-village
+    patch: |
+      - op: add
+        path: /spec/replicas
+        value: 4

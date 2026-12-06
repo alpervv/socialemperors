@@ -61,6 +61,12 @@ A short diary of the ideas, in the order we had them. The tests they led to are 
     It worked: the command group stays within its target with 4,000 players and almost no request fails. The price
     is one more node at the peak.
 
+13. **Two questions we had not asked.** All our tests kept the total CPU about the same and looked for the best way
+    to spend it. What if we simply add CPU: does twice the village CPU serve twice the logins, and which group gives
+    up next (test 8)? And PvP was never a bottleneck, but we had chosen that players attack in only 1 % of their
+    turns. How far can the shares of attacks and of player actions go before another group becomes the bottleneck
+    (test 9)? For the group that gives up, we also try the obvious fix: let it grow further.
+
 ## 1. Pilot: where does the system give up? (2026-12-03)
 
 - Setup: `c500-w1-m3`, every group 0.5 CPU per copy and at most 3 copies. Steps of 1, 2, 4, 5, 8 logins per second,
@@ -433,6 +439,56 @@ gives test 7 as this trade-off.
   metrics. So they were out of the load balancer, and their threads were waiting, not working. The dashboard showed
   one copy with half of its threads busy in that time only because it repeats the last value it read.
 - Locust does not fetch the game files: the game-files bucket had no requests on the test days, so it was not tested.
+
+## 8. Simply more CPU for the village group: written down before the runs (2026-12-06)
+
+- Question: so far the total CPU stayed about the same. If the village group just gets twice the CPU, does the system
+  serve twice the logins? Which group gives up next?
+- Setups: `p250-village-c1000-n4` (B of test 6 with its 4 village copies there from the start) and
+  `p250-village-c1000-n8` (8 copies from the start). The copies are fixed so that the result shows what the copies
+  can do and not the two-minute wait for a node, which decided tests 5 to 7. As in test 3 this is for measuring only.
+  The other groups scale as in B (from 1 copy, at most 3).
+- Where: the project of tests 1 to 5, nodes e2-standard-2, `node_max = 10` instead of 6 for these two runs. Image
+  `sha256:b97ac308…` as in tests 1 to 5.
+- Load: `--login-rates 8,16,24 --step-seconds 240 --settle 10`, 4,000 players, `VILLAGES=varied`. Players log in for
+  83 seconds per step (667, 2,000 and 4,000 players at the end of the steps). One run each.
+- Recorded as before (`usage.csv`, `events.txt`), scored by `loadtest/score.py`.
+
+| | What we expect | We are wrong if |
+|---|---|---|
+| 4 copies | Keep pace at 8 logins per second, not at 16 or 24 (test 7: B on e2 kept pace at 12 with all four ready, not at 16) | They serve 95 % of 16 per second |
+| 8 copies | Keep pace at 16 per second: twice the copies, about twice the logins | They serve fewer than 95 % of 16 per second |
+| The next limit | At 24 per second the config group gives up before the village group does: one login needs 51 ms of config CPU, so 24 per second need 1.2 CPU, and the config group starts with one copy of 0.5 CPU and its new copies wait for nodes | At 24 per second config stays within its target (1,000 ms) and has no errors |
+| Redis | Stays far from its limit (under 0.5 of a core) | Redis uses more than 0.8 of a core |
+
+## 9. Other players: more attacks, more actions: written down before the runs (2026-12-06)
+
+- Question: the shares of what a player does are our assumption (attack in 1 % of the turns, a push of actions every
+  30 seconds). How far can they go before another group than the village group becomes the bottleneck?
+- What the earlier runs say (run B2 of test 6, all 4,000 playing): the command group used 0.84 CPU for 136 pushes per
+  second (6.1 ms each), the pvp group 0.028 CPU for 1.24 attacks per second (about 19 ms each, three requests). So
+  the command group is at 56 % of its 1.5 CPU, and the pvp group at 4 % of its 0.75.
+- Found while preparing, without load (local run): the game itself limits attacks. A player who was attacked cannot
+  be attacked again for 12 hours (`shield_hours_after_attack_pvp`). With 4,000 players about 4,000 attacks can happen
+  in one run; after that a search finds nobody. A real client can still search, so the pvp group can still get load,
+  but as searches, not as attacks.
+- New options of `locustfile.py`: `--fight`, `--visit`, `--push-seconds`. Both mixes below were run locally with 300
+  players and pushes every 3 seconds: "the commands were refused" 0 in both.
+- Setup: B (`p250-village-c1000-m4`), autoscaling as always. Load for all: `--login-rates 4,8,12 --step-seconds 300
+  --settle 10` (667, 2,000 and 4,000 players). One run each:
+  - control: the usual mix.
+  - attacks: `--fight .4`. An attack takes two turns, so about 28 % of the turns start one, until nobody is left.
+  - actions: `--push-seconds 15 --fight .005 --visit .025`. Twice the pushes; the shares of attacks and visits are
+    halved so that their numbers per second stay the same.
+  - if a group gives up: the same run once more with that group allowed to grow to 6 copies
+    (`p250-village-c1000-m4-cm6` for the command group).
+
+| | What we expect | We are wrong if |
+|---|---|---|
+| Attacks at 40 % | Real attacks stop after about 4,000 (the shields). The pvp group grows to 2 or 3 copies and stays within its target (500 ms): at most about 37 searches per second, each much cheaper than a whole attack | A pvp request misses its target while everyone plays, or more than 1 % of them fail |
+| Attacks at 40 %, other groups | The village group gets one small request per attack (opponent's village) and the command group two more pushes; neither misses a target while everyone plays | Command or village miss a target in a playing part where the control does not |
+| Actions every 15 s | With 4,000 playing the command group needs about 1.7 CPU and has 1.5: its p95 goes over 300 ms and requests fail, as with 0.25 CPU in tests 5 and 6 | Command stays within its target with 4,000 playing |
+| Actions every 15 s, 6 copies | The command group grows past 3 copies and stays within its target with 4,000 playing | It still misses with more than 3 copies ready |
 
 ## Open
 

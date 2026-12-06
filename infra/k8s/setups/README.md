@@ -50,3 +50,13 @@ pvp copies smaller; command stays as in `../base`:
 | `p250-village-c1000-m4` | 1000 millicores | 4 | 4 (7.75 CPU in all at the most copies, against 7.0 for `pc250-village-c1000-m4`) |
 
 It differs from `pc250-village-c1000-m4` only in the command copies (500 instead of 250 millicores). It needs `node_max = 6`.
+
+Tests 8 and 9 use three more setups, all built on `p250-village-c1000-m4`:
+
+| | What it changes |
+|---|---|
+| `p250-village-c1000-n4` | the village group has 4 copies from the start and never more or fewer |
+| `p250-village-c1000-n8` | the same with 8 copies; needs `node_max = 10` |
+| `p250-village-c1000-m4-cm6` | the command group may grow to 6 copies instead of 3 |
+
+The two `-n` setups are for measuring only: copies that are always there are against our rule.
