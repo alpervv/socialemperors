@@ -1,0 +1,1093 @@
+
+== F 20261201-092504-c500-w1-m3
+                                                                    |       1/s |       2/s |       4/s |       5/s |       8/s
+Locust logins asked / served /s                                     |     1 / 1 |     2 / 2 |   4 / 3.9 |   5 / 3.9 |   8 / 1.1
+Locust failed requests                                              |         0 |         0 |         0 |         1 |     56467
+LB command: req/s (step mean)                                       |       4.3 |      12.1 |      30.2 |      59.8 |      86.4
+LB config: req/s (step mean)                                        |       0.7 |       1.5 |       2.8 |       2.9 |       1.5
+LB error-reports: req/s (step mean)                                 |       0.6 |       1.3 |       2.6 |       3.8 |       0.9
+LB pvp: req/s (step mean)                                           |       0.2 |       0.4 |       1.0 |       1.7 |       2.0
+LB village: req/s (step mean)                                       |       2.9 |       5.3 |      10.8 |      13.7 |     106.7
+LB village: 500 responses (count)                                   |         - |         - |         - |         - |     41795
+LB village code 503  (count)                                        |         0 |         0 |         0 |         0 |     39779
+LB village code 504  (count)                                        |         0 |         0 |         0 |         0 |      2016
+LB command: backend p95 ms (worst min)                              |        95 |        33 |        86 |        99 |       110
+LB config: backend p95 ms (worst min)                               |       283 |       107 |       108 |       130 |       182
+LB error-reports: backend p95 ms (worst min)                        |       102 |        98 |        93 |      1476 |       111
+LB pvp: backend p95 ms (worst min)                                  |        39 |        34 |        52 |        27 |        61
+LB village: backend p95 ms (worst min)                              |       233 |      6266 |      2172 |     30678 |     32977
+LB command: total p95 ms (worst min)                                |        95 |        37 |        92 |       100 |       112
+LB config: total p95 ms (worst min)                                 |       283 |       107 |       108 |       130 |       182
+LB error-reports: total p95 ms (worst min)                          |       102 |        98 |        93 |      1476 |       111
+LB pvp: total p95 ms (worst min)                                    |        39 |        34 |        52 |        27 |        61
+LB village: total p95 ms (worst min)                                |       233 |      6266 |      2172 |     30678 |     32975
+LB client RTT p95 ms (worst min)                                    |         8 |         7 |         8 |         8 |         7
+village: copies (max)                                               |         2 |         3 |         3 |         3 |         3
+village: busy share mean %                                          |         0 |        30 |        13 |        24 |        32
+village: busiest copy, mean % in step                               |         0 |        30 |        19 |        28 |        46
+config: copies (max)                                                |         2 |         1 |         1 |         1 |         1
+config: busy share mean %                                           |         2 |         2 |         0 |         4 |         0
+config: busiest copy, mean % in step                                |         2 |         2 |         0 |         4 |         0
+command: copies (max)                                               |         2 |         1 |         2 |         2 |         2
+command: busy share mean %                                          |         0 |         0 |         2 |         5 |         8
+command: busiest copy, mean % in step                               |         0 |         0 |         2 |         8 |        12
+pvp: copies (max)                                                   |         2 |         1 |         1 |         1 |         1
+pvp: busy share mean %                                              |         0 |         0 |         0 |         0 |         0
+pvp: busiest copy, mean % in step                                   |         0 |         0 |         0 |         0 |         0
+village: CPU cores used (step mean)                                 |      0.11 |      0.31 |      0.67 |      0.90 |      0.53
+config: CPU cores used (step mean)                                  |      0.02 |      0.04 |      0.07 |      0.08 |      0.03
+command: CPU cores used (step mean)                                 |      0.03 |      0.10 |      0.26 |      0.45 |      0.56
+pvp: CPU cores used (step mean)                                     |      0.00 |      0.01 |      0.01 |      0.02 |      0.01
+village: CPU of limit, busiest copy-minute %                        |        44 |        96 |       105 |       103 |       108
+config: CPU of limit, busiest copy-minute %                         |         6 |        13 |        23 |        25 |        17
+command: CPU of limit, busiest copy-minute %                        |        10 |        27 |        57 |        63 |        66
+pvp: CPU of limit, busiest copy-minute %                            |         1 |         1 |         3 |         5 |         4
+village: memory of limit, max %                                     |        20 |        27 |        26 |        28 |        29
+config: memory of limit, max %                                      |        17 |        17 |        19 |        20 |        19
+command: memory of limit, max %                                     |        16 |        17 |        17 |        17 |        17
+pvp: memory of limit, max %                                         |        15 |        15 |        16 |        16 |        16
+container restarts (all pods)                                       |         0 |         0 |         0 |         0 |         0
+system pods CPU cores (step mean)                                   |      0.10 |      0.14 |      0.13 |      0.14 |      0.14
+other default-ns containers CPU cores                               |         - |         - |         - |         - |         -
+nodes with data (max)                                               |         2 |         3 |         3 |         3 |         3
+node CPU of allocatable, mean over nodes %                          |        11 |        18 |        23 |        31 |        27
+node CPU of allocatable, busiest node-minute %                      |        18 |        41 |        54 |        69 |        73
+node memory of allocatable, max %                                   |        14 |        15 |        15 |        15 |        15
+nodes received MB/s (sum, mean)                                     |       1.8 |       6.0 |       7.7 |      10.0 |       6.1
+cmpe48a-redis VM CPU % mean                                         |         3 |         3 |         5 |         7 |         7
+cmpe48a-redis VM CPU % worst min                                    |         3 |         4 |         6 |         9 |         8
+cmpe48a-locust VM CPU % mean                                        |         3 |         5 |         9 |        13 |        27
+cmpe48a-locust VM CPU % worst min                                   |         4 |         8 |        14 |        18 |        59
+locust VM received MB/s (mean)                                      |       2.4 |       4.7 |       9.5 |      11.6 |       4.5
+redis VM sent MB/s (mean)                                           |       1.8 |       3.7 |       7.6 |       9.8 |       6.2
+redis VM load 1 min (max)                                           |      0.09 |      0.04 |      0.30 |      0.17 |      0.23
+redis commands/s (mean)                                             |        62 |       157 |       385 |       671 |       821
+redis commands/s (worst min)                                        |        88 |       211 |       488 |       844 |       873
+redis main CPU cores (mean)                                         |      0.01 |      0.02 |      0.04 |      0.05 |      0.05
+redis main CPU cores (worst min)                                    |      0.01 |      0.03 |      0.06 |      0.07 |      0.07
+redis child-process CPU (max)                                       |      0.00 |      0.00 |      0.01 |      0.01 |      0.01
+redis memory used MB (max)                                          |        70 |        71 |        71 |        71 |        75
+redis clients connected (max)                                       |         7 |        24 |        35 |        35 |        35
+redis new connections/s (mean)                                      |       0.0 |       0.0 |       0.0 |       0.0 |       0.0
+redis blocked clients (max)                                         |         0 |         0 |         0 |         0 |         0
+redis rejected connections                                          |         0 |         0 |         0 |         0 |         0
+redis evicted keys                                                  |         0 |         0 |         0 |         0 |         0
+redis expired keys                                                  |         0 |         0 |         0 |         0 |         0
+redis latest fork us (max)                                          |      1797 |      1965 |      1870 |      1927 |      2224
+redis keys (max)                                                    |      4007 |      4011 |      4022 |      4028 |      4222
+redis misses/s (mean)                                               |       0.0 |       0.0 |       0.0 |       0.0 |       0.0
+redis VM disk write KB/s (max)                                      |       539 |       714 |      1533 |      2306 |      2537
+server mean ms command/command_response (worst 30 s)                |         6 |         7 |        13 |        12 |        13
+server mean ms command/unknown (worst 30 s)                         |         - |         - |         - |         - |         -
+server mean ms config/get_game_config_response (worst 30 s)         |        36 |        29 |        32 |        34 |        35
+server mean ms pvp/pvp_begin (worst 30 s)                           |         2 |         7 |         2 |         2 |         2
+server mean ms pvp/pvp_end (worst 30 s)                             |        10 |        14 |        13 |        13 |        12
+server mean ms pvp/pvp_lookup (worst 30 s)                          |        26 |        10 |         9 |         7 |         9
+server mean ms pvp/unknown (worst 30 s)                             |         - |         - |         - |         - |         -
+server mean ms village/avatar (worst 30 s)                          |         - |         - |         - |         - |         -
+server mean ms village/css (worst 30 s)                             |         - |         - |         - |         - |         -
+server mean ms village/get_player_info_response (worst 30 s)        |       142 |       959 |       430 |       542 |       584
+server mean ms village/graveyard_potions (worst 30 s)               |         - |         - |         - |         - |         -
+server mean ms village/graveyard_potions_request (worst 30 s)       |         - |         - |         - |         - |         -
+server mean ms village/images (worst 30 s)                          |         - |         - |         - |         - |         -
+server mean ms village/js (worst 30 s)                              |         - |         - |         - |         - |         -
+server mean ms village/login (worst 30 s)                           |       281 |       597 |       423 |       742 |      1044
+server mean ms village/new_player (worst 30 s)                      |         - |         - |         - |         - |         -
+server mean ms village/play (worst 30 s)                            |         - |         - |         - |         - |         -
+server mean ms village/pvp_ranking (worst 30 s)                     |       336 |      1475 |      1098 |      1495 |      1891
+server mean ms village/ruffle (worst 30 s)                          |       462 |      1215 |       882 |      1199 |      1457
+server mean ms village/unknown (worst 30 s)                         |         - |         - |         - |         - |         -
+redis wait per request ms command/command_response (worst)          |         3 |         4 |         9 |         8 |         8
+redis wait per request ms pvp/pvp_begin (worst)                     |         1 |         6 |         1 |         1 |         1
+redis wait per request ms pvp/pvp_end (worst)                       |         6 |         7 |         6 |         6 |         6
+redis wait per request ms pvp/pvp_lookup (worst)                    |         6 |         6 |         5 |         5 |         4
+redis wait per request ms village/avatar (worst)                    |         - |         - |         - |         - |         -
+redis wait per request ms village/get_player_info_response (worst)  |       105 |       783 |       329 |       423 |       467
+redis wait per request ms village/graveyard_potions (worst)         |         - |         - |         - |         - |         -
+redis wait per request ms village/graveyard_potions_request (worst) |         - |         - |         - |         - |         -
+redis wait per request ms village/login (worst)                     |       265 |       602 |       372 |       668 |       813
+redis wait per request ms village/play (worst)                      |         - |         - |         - |         - |         -
+redis wait per request ms village/pvp_ranking (worst)               |        73 |       813 |       526 |       715 |       939
+redis wait per request ms village/ruffle (worst)                    |       261 |       875 |       611 |       869 |      1079
+game answered 405 command/unknown (count)                           |         0 |         0 |         0 |         0 |         0
+game answered 400 config/get_game_config_response (count)           |         0 |         0 |         0 |         0 |         0
+game answered 404 pvp/unknown (count)                               |         0 |         0 |         0 |         0 |         0
+game answered 405 pvp/unknown (count)                               |         0 |         0 |         0 |         0 |         0
+game answered 302 village/graveyard_potions_request (count)         |         0 |         0 |         0 |         0 |         0
+game answered 302 village/login (count)                             |       195 |       383 |       781 |      1007 |       968
+game answered 405 village/unknown (count)                           |         0 |         0 |         0 |         0 |         0
+transactions ask_potions committed /s (mean)                        |         - |         - |         - |         - |         -
+transactions attack_end committed /s (mean)                         |      0.06 |      0.14 |      0.40 |      0.64 |      0.29
+transactions command committed /s (mean)                            |      4.88 |     16.51 |     39.32 |     70.64 |     87.21
+transactions command unchanged /s (mean)                            |      0.05 |      0.10 |      0.33 |      0.38 |      0.05
+transactions load_village committed /s (mean)                       |      0.54 |      1.05 |      2.19 |      2.77 |      1.38
+transactions load_village unchanged /s (mean)                       |         - |         - |         - |      0.00 |      0.00
+transactions login committed /s (mean)                              |         - |      0.01 |      0.06 |      0.23 |      0.21
+transactions login unchanged /s (mean)                              |      0.54 |      1.04 |      2.13 |      2.55 |      1.61
+transaction conflicts load_village (count)                          |       0.0 |       0.0 |       0.0 |       0.0 |       0.0
+config versions live (max)                                          |         1 |         1 |         1 |         1 |         1
+config epoch changed in step                                        |         0 |         0 |         0 |         0 |         0
+redis ops/s from game (mean)                                        |        20 |        62 |       147 |       252 |       281
+cloud run error-reports 2xx req/s (mean)                            |      0.78 |      1.11 |      2.22 |      2.78 |      0.74
+cloud run error-reports p95 ms (worst)                              |        95 |        97 |        91 |        87 |        97
+cloud run error-reports instances active (max)                      |         1 |         2 |         2 |         3 |         3
+cloud run error-reports instances idle (max)                        |         0 |         1 |         2 |         2 |         3
+
+== 6A1 20261205-141525-pc250-village-c1000-m4
+                                                                   |       2/s |       4/s |       6/s |       8/s |     9.9/s |    11.9/s
+Locust logins asked / served /s                                    |     2 / 2 |     4 / 3 |   6 / 5.9 |   8 / 7.9 | 9.9 / 9.8 | 11.9 / 11.2
+Locust failed requests                                             |         0 |       127 |         0 |         1 |         0 |     11248
+LB command: req/s (step mean)                                      |       3.0 |      11.4 |      27.2 |      48.7 |      79.2 |     115.6
+LB command: 500 responses (count)                                  |         - |         - |         - |         - |         - |      7478
+LB config: req/s (step mean)                                       |       1.4 |       1.8 |       3.6 |       4.4 |       4.5 |       6.0
+LB config: 500 responses (count)                                   |         - |         8 |         - |         - |         - |         -
+LB error-reports: req/s (step mean)                                |       1.1 |       2.3 |       2.1 |       4.0 |       3.5 |       5.0
+LB nothing: req/s (step mean)                                      |         - |         - |         - |         - |       0.1 |       0.1
+LB nothing: 400 responses (count)                                  |         - |         - |         - |         - |         3 |         5
+LB pvp: req/s (step mean)                                          |       0.3 |       0.4 |       0.9 |       1.7 |       2.1 |       3.5
+LB village: req/s (step mean)                                      |       3.3 |       6.4 |       9.8 |      13.0 |      16.6 |      19.7
+LB village: 500 responses (count)                                  |         - |       104 |         - |         - |         - |         -
+LB command code 502  (count)                                       |         0 |         0 |         0 |         0 |         0 |        32
+LB command code 503  (count)                                       |         0 |         0 |         0 |         0 |         0 |      5592
+LB command code 504  (count)                                       |         0 |         0 |         0 |         0 |         0 |      1854
+LB config code 503  (count)                                        |         0 |         8 |         0 |         0 |         0 |         0
+LB nothing code 404  (count)                                       |         0 |         0 |         0 |         0 |         3 |         5
+LB village code 503  (count)                                       |         0 |       104 |         0 |         0 |         0 |         0
+LB command: backend p95 ms (worst min)                             |        78 |       104 |       643 |       172 |       754 |     30437
+LB config: backend p95 ms (worst min)                              |       207 |       521 |      1080 |       558 |       752 |       954
+LB error-reports: backend p95 ms (worst min)                       |       131 |       168 |        89 |        98 |        40 |        66
+LB nothing: backend p95 ms (worst min)                             |         - |         - |         - |         - |         1 |         1
+LB pvp: backend p95 ms (worst min)                                 |        39 |        20 |        27 |        24 |        41 |        50
+LB village: backend p95 ms (worst min)                             |       275 |     11425 |      1234 |       725 |       834 |      6413
+LB command: total p95 ms (worst min)                               |        78 |       108 |       643 |       174 |       754 |     30541
+LB config: total p95 ms (worst min)                                |       207 |       521 |      1080 |       558 |       752 |       954
+LB error-reports: total p95 ms (worst min)                         |       131 |       168 |        89 |        98 |        39 |        66
+LB nothing: total p95 ms (worst min)                               |         - |         - |         - |         - |         2 |         2
+LB pvp: total p95 ms (worst min)                                   |        39 |        28 |        27 |        24 |        41 |        50
+LB village: total p95 ms (worst min)                               |       275 |     11425 |      1234 |       725 |       834 |      6413
+LB client RTT p95 ms (worst min)                                   |         9 |         9 |         7 |         8 |         7 |         7
+village: copies (max)                                              |         2 |         2 |         3 |         4 |         4 |         4
+village: busy share mean %                                         |         2 |        15 |        11 |         7 |         5 |        11
+village: busiest copy, mean % in step                              |         4 |        15 |        12 |        15 |         9 |        16
+config: copies (max)                                               |         2 |         2 |         3 |         2 |         3 |         3
+config: busy share mean %                                          |         2 |         5 |         7 |         6 |         8 |         6
+config: busiest copy, mean % in step                               |         2 |         7 |        15 |        10 |        12 |        10
+command: copies (max)                                              |         2 |         1 |         2 |         3 |         3 |         3
+command: busy share mean %                                         |         0 |         2 |         1 |         3 |         8 |        29
+command: busiest copy, mean % in step                              |         0 |         2 |         2 |         5 |        15 |        40
+pvp: copies (max)                                                  |         2 |         1 |         1 |         1 |         1 |         1
+pvp: busy share mean %                                             |         0 |         0 |         0 |         0 |         0 |         0
+pvp: busiest copy, mean % in step                                  |         0 |         0 |         0 |         0 |         0 |         0
+village: CPU cores used (step mean)                                |      0.16 |      0.44 |      0.55 |      0.74 |      0.97 |      1.04
+config: CPU cores used (step mean)                                 |      0.04 |      0.07 |      0.14 |      0.16 |      0.22 |      0.22
+command: CPU cores used (step mean)                                |      0.03 |      0.09 |      0.20 |      0.34 |      0.52 |      0.58
+pvp: CPU cores used (step mean)                                    |      0.00 |      0.00 |      0.01 |      0.01 |      0.02 |      0.02
+village: CPU of limit, busiest copy-minute %                       |        40 |        85 |        74 |        69 |        83 |        79
+config: CPU of limit, busiest copy-minute %                        |        19 |        28 |        46 |        47 |        52 |        63
+command: CPU of limit, busiest copy-minute %                       |        16 |        46 |        75 |        66 |        91 |       106
+pvp: CPU of limit, busiest copy-minute %                           |         2 |         2 |         4 |         5 |         9 |        12
+village: memory of limit, max %                                    |        22 |        29 |        28 |        28 |        28 |        28
+config: memory of limit, max %                                     |        17 |        17 |        18 |        18 |        18 |        19
+command: memory of limit, max %                                    |        16 |        17 |        17 |        17 |        17 |        17
+pvp: memory of limit, max %                                        |        15 |        15 |        16 |        16 |        17 |        17
+container restarts (all pods)                                      |         0 |         0 |         0 |         0 |         0 |         0
+system pods CPU cores (step mean)                                  |      0.13 |      0.17 |      0.15 |      0.19 |      0.19 |      0.20
+other default-ns containers CPU cores                              |         - |         - |         - |         - |         - |         -
+nodes with data (max)                                              |         3 |         4 |         3 |         4 |         5 |         5
+node CPU of allocatable, mean over nodes %                         |        14 |        17 |        22 |        22 |        24 |        26
+node CPU of allocatable, busiest node-minute %                     |        49 |        57 |        58 |        53 |        55 |        66
+node memory of allocatable, max %                                  |        13 |        13 |        15 |        15 |        15 |        15
+nodes received MB/s (sum, mean)                                    |       2.1 |       8.1 |       9.5 |      12.0 |      12.2 |      12.5
+cmpe48a-redis VM CPU % mean                                        |         4 |         5 |         6 |         7 |         9 |        10
+cmpe48a-redis VM CPU % worst min                                   |         5 |         6 |         9 |         9 |        12 |        14
+cmpe48a-locust VM CPU % mean                                       |         3 |         6 |         9 |        13 |        18 |        24
+cmpe48a-locust VM CPU % worst min                                  |         6 |        11 |        20 |        27 |        37 |        42
+locust VM received MB/s (mean)                                     |       2.7 |       5.9 |       8.2 |      11.0 |      13.9 |      14.0
+redis VM sent MB/s (mean)                                          |       2.1 |       4.7 |       6.7 |       9.2 |      12.1 |      12.5
+redis VM load 1 min (max)                                          |      0.12 |      0.18 |      0.20 |      0.26 |      0.30 |      0.50
+redis commands/s (mean)                                            |       105 |       165 |       341 |       577 |       875 |       914
+redis commands/s (worst min)                                       |       248 |       210 |       423 |       688 |      1015 |      1154
+redis main CPU cores (mean)                                        |      0.02 |      0.03 |      0.04 |      0.05 |      0.07 |      0.08
+redis main CPU cores (worst min)                                   |      0.03 |      0.05 |      0.08 |      0.09 |      0.12 |      0.15
+redis child-process CPU (max)                                      |      0.01 |      0.01 |      0.01 |      0.02 |      0.02 |      0.02
+redis memory used MB (max)                                         |        81 |        81 |        81 |        83 |        83 |        84
+redis clients connected (max)                                      |         9 |        16 |        28 |        40 |        47 |        48
+redis new connections/s (mean)                                     |       0.0 |       0.0 |       0.0 |       0.0 |       0.0 |       0.0
+redis blocked clients (max)                                        |         0 |         0 |         0 |         0 |         0 |         0
+redis rejected connections                                         |         0 |         0 |         0 |         0 |         0 |         0
+redis evicted keys                                                 |         0 |         0 |         0 |         0 |         0 |         0
+redis expired keys                                                 |         0 |         0 |         0 |         3 |         0 |         0
+redis latest fork us (max)                                         |      2957 |      3740 |      3998 |      3721 |      3936 |      4423
+redis keys (max)                                                   |      4007 |      4009 |      4019 |      4027 |      4024 |      4046
+redis misses/s (mean)                                              |       0.0 |       0.0 |       0.0 |       0.0 |       0.0 |       0.0
+redis VM disk write KB/s (max)                                     |       941 |       790 |      1562 |      2408 |      3295 |      3618
+server mean ms command/command_response (worst 30 s)               |        19 |        20 |        37 |        25 |        34 |        55
+server mean ms command/unknown (worst 30 s)                        |         - |         - |         - |         - |         - |         -
+server mean ms config/get_game_config_response (worst 30 s)        |        90 |       208 |       336 |       148 |       189 |       179
+server mean ms pvp/pvp_begin (worst 30 s)                          |         2 |         2 |         2 |         2 |         2 |         2
+server mean ms pvp/pvp_end (worst 30 s)                            |        11 |        14 |        15 |        14 |        14 |        14
+server mean ms pvp/pvp_lookup (worst 30 s)                         |        11 |        14 |        11 |        10 |         8 |         8
+server mean ms pvp/unknown (worst 30 s)                            |         - |         - |         - |         - |         - |         -
+server mean ms village/get_player_info_response (worst 30 s)       |       177 |       493 |       254 |       153 |       170 |       282
+server mean ms village/login (worst 30 s)                          |       293 |       336 |       265 |       189 |       410 |       270
+server mean ms village/pvp_ranking (worst 30 s)                    |       950 |       931 |       198 |       250 |       420 |       456
+server mean ms village/ruffle (worst 30 s)                         |       531 |       616 |       442 |       218 |       258 |       460
+redis wait per request ms command/command_response (worst)         |        13 |        14 |        27 |        18 |        24 |        41
+redis wait per request ms pvp/pvp_begin (worst)                    |         1 |         1 |         1 |         1 |         1 |         1
+redis wait per request ms pvp/pvp_end (worst)                      |         7 |         7 |         6 |         5 |         6 |         7
+redis wait per request ms pvp/pvp_lookup (worst)                   |         9 |         7 |         5 |         6 |         5 |         5
+redis wait per request ms village/get_player_info_response (worst) |       143 |       403 |       198 |       110 |       126 |       222
+redis wait per request ms village/login (worst)                    |       342 |       360 |       279 |       175 |       211 |       309
+redis wait per request ms village/pvp_ranking (worst)              |       504 |       501 |        75 |        81 |       195 |       249
+redis wait per request ms village/ruffle (worst)                   |       398 |       463 |       320 |       143 |       172 |       345
+game answered 405 command/unknown (count)                          |         0 |         0 |         0 |         0 |         0 |         0
+game answered 400 config/get_game_config_response (count)          |         0 |         0 |         0 |         0 |         0 |         0
+game answered 405 pvp/unknown (count)                              |         0 |         0 |         0 |         0 |         0 |         0
+game answered 302 village/login (count)                            |       142 |       443 |       530 |       711 |       951 |      1123
+transactions attack_end committed /s (mean)                        |      0.05 |      0.14 |      0.30 |      0.53 |      0.82 |      1.24
+transactions command committed /s (mean)                           |      5.39 |     17.09 |     33.73 |     58.44 |     91.98 |     89.97
+transactions command unchanged /s (mean)                           |      0.06 |      0.13 |      0.25 |      0.49 |      0.68 |      0.24
+transactions load_village committed /s (mean)                      |      0.48 |      1.27 |      1.76 |      2.40 |      3.17 |      3.73
+transactions login committed /s (mean)                             |         - |      0.00 |      0.02 |      0.13 |      0.30 |      0.57
+transactions login unchanged /s (mean)                             |      0.48 |      1.39 |      1.71 |      2.24 |      2.86 |      3.15
+transaction conflicts command (count)                              |       0.0 |       0.0 |       0.0 |       0.0 |       0.0 |       4.0
+config versions live (max)                                         |         1 |         1 |         1 |         1 |         1 |         1
+config epoch changed in step                                       |         0 |         0 |         0 |         0 |         0 |         0
+redis ops/s from game (mean)                                       |        22 |        67 |       125 |       210 |       324 |       329
+cloud run error-reports 2xx req/s (mean)                           |      0.79 |      1.40 |      1.91 |      2.54 |      3.17 |      3.17
+cloud run error-reports p95 ms (worst)                             |        93 |        85 |        82 |        73 |        55 |        68
+cloud run error-reports instances active (max)                     |         2 |         2 |         3 |         3 |         3 |         3
+cloud run error-reports instances idle (max)                       |         2 |         2 |         3 |         3 |         3 |         3
+
+== 6B1 20261205-150601-p250-village-c1000-m4
+                                                                   |       2/s |       4/s |       6/s |       8/s |     9.9/s |    11.9/s
+Locust logins asked / served /s                                    |     2 / 2 |     4 / 4 |     6 / 6 |     8 / 8 | 9.9 / 9.9 | 11.9 / 10.9
+Locust failed requests                                             |         0 |         0 |         1 |         0 |         0 |         5
+LB command: req/s (step mean)                                      |       4.3 |      13.7 |      29.2 |      53.7 |      81.7 |     119.1
+LB config: req/s (step mean)                                       |       1.3 |       1.9 |       2.7 |       4.0 |       5.2 |       5.3
+LB error-reports: req/s (step mean)                                |       1.0 |       2.4 |       2.4 |       3.4 |       5.1 |       6.7
+LB pvp: req/s (step mean)                                          |       0.1 |       0.4 |       0.9 |       1.5 |       2.3 |       3.8
+LB village: req/s (step mean)                                      |       3.6 |       6.2 |      10.3 |      14.7 |      15.9 |      19.9
+LB command: backend p95 ms (worst min)                             |        25 |        28 |        64 |       149 |        91 |       102
+LB config: backend p95 ms (worst min)                              |       385 |       851 |       394 |       546 |       736 |      1902
+LB error-reports: backend p95 ms (worst min)                       |        90 |       103 |        99 |        96 |        83 |        93
+LB pvp: backend p95 ms (worst min)                                 |        15 |        26 |        25 |       161 |        34 |        45
+LB village: backend p95 ms (worst min)                             |       273 |      5688 |       417 |      1073 |      1053 |      7523
+LB command: total p95 ms (worst min)                               |        25 |        28 |        64 |       153 |        93 |       104
+LB config: total p95 ms (worst min)                                |       385 |       851 |       394 |       546 |       736 |      1902
+LB error-reports: total p95 ms (worst min)                         |        90 |       103 |        99 |        96 |        83 |        93
+LB pvp: total p95 ms (worst min)                                   |        15 |        26 |        26 |       161 |        34 |        45
+LB village: total p95 ms (worst min)                               |       273 |      5688 |       417 |      1073 |      1050 |      7540
+LB client RTT p95 ms (worst min)                                   |         9 |         8 |         8 |         8 |         8 |         7
+village: copies (max)                                              |         1 |         3 |         3 |         4 |         4 |         4
+village: busy share mean %                                         |         0 |        17 |         3 |         7 |         8 |        14
+village: busiest copy, mean % in step                              |         0 |        22 |         4 |         9 |        14 |        15
+config: copies (max)                                               |         1 |         2 |         2 |         2 |         2 |         3
+config: busy share mean %                                          |         0 |         5 |         2 |        14 |         5 |        10
+config: busiest copy, mean % in step                               |         0 |         5 |         5 |        22 |        10 |        12
+command: copies (max)                                              |         1 |         1 |         1 |         2 |         3 |         3
+command: busy share mean %                                         |         0 |         0 |         0 |         6 |         1 |         4
+command: busiest copy, mean % in step                              |         0 |         0 |         0 |         5 |         2 |        10
+pvp: copies (max)                                                  |         1 |         1 |         1 |         1 |         1 |         1
+pvp: busy share mean %                                             |         0 |         0 |         0 |         0 |         0 |         0
+pvp: busiest copy, mean % in step                                  |         0 |         0 |         0 |         0 |         0 |         0
+village: CPU cores used (step mean)                                |      0.18 |      0.41 |      0.53 |      0.77 |      0.98 |      1.05
+config: CPU cores used (step mean)                                 |      0.04 |      0.10 |      0.11 |      0.16 |      0.20 |      0.21
+command: CPU cores used (step mean)                                |      0.03 |      0.08 |      0.19 |      0.34 |      0.51 |      0.72
+pvp: CPU cores used (step mean)                                    |      0.00 |      0.00 |      0.01 |      0.01 |      0.02 |      0.03
+village: CPU of limit, busiest copy-minute %                       |        38 |        67 |        45 |        61 |        74 |        82
+config: CPU of limit, busiest copy-minute %                        |        19 |        44 |        29 |        41 |        54 |        66
+command: CPU of limit, busiest copy-minute %                       |         7 |        25 |        44 |        57 |        71 |        59
+pvp: CPU of limit, busiest copy-minute %                           |         9 |         2 |         3 |         6 |         8 |        12
+village: memory of limit, max %                                    |        23 |        28 |        28 |        28 |        28 |        28
+config: memory of limit, max %                                     |        17 |        18 |        19 |        19 |        19 |        20
+command: memory of limit, max %                                    |        16 |        17 |        17 |        17 |        17 |        17
+pvp: memory of limit, max %                                        |        15 |        15 |        16 |        16 |        17 |        17
+container restarts (all pods)                                      |         0 |         0 |         0 |         0 |         0 |         0
+system pods CPU cores (step mean)                                  |      0.12 |      0.16 |      0.16 |      0.19 |      0.19 |      0.23
+other default-ns containers CPU cores                              |      0.24 |         - |         - |         - |         - |         -
+nodes with data (max)                                              |         3 |         4 |         4 |         5 |         5 |         6
+node CPU of allocatable, mean over nodes %                         |        13 |        17 |        16 |        23 |        24 |        26
+node CPU of allocatable, busiest node-minute %                     |        32 |        52 |        35 |        48 |        54 |        68
+node memory of allocatable, max %                                  |        13 |        15 |        15 |        15 |        15 |        15
+nodes received MB/s (sum, mean)                                    |       2.1 |       7.0 |       6.8 |      12.1 |      12.2 |      15.4
+cmpe48a-redis VM CPU % mean                                        |         4 |         4 |         6 |         7 |         9 |        11
+cmpe48a-redis VM CPU % worst min                                   |         4 |         6 |         7 |         9 |        11 |        14
+cmpe48a-locust VM CPU % mean                                       |         3 |         6 |         9 |        13 |        18 |        22
+cmpe48a-locust VM CPU % worst min                                  |         5 |        12 |        17 |        23 |        31 |        41
+locust VM received MB/s (mean)                                     |       2.7 |       5.5 |       8.2 |      11.0 |      13.9 |      14.0
+redis VM sent MB/s (mean)                                          |       2.1 |       4.3 |       6.7 |       9.3 |      12.1 |      13.1
+redis VM load 1 min (max)                                          |      0.06 |      0.23 |      0.16 |      0.21 |      0.23 |      0.19
+redis commands/s (mean)                                            |       139 |       166 |       340 |       575 |       873 |      1190
+redis commands/s (worst min)                                       |       412 |       216 |       405 |       666 |       986 |      1384
+redis main CPU cores (mean)                                        |      0.02 |      0.02 |      0.04 |      0.05 |      0.07 |      0.08
+redis main CPU cores (worst min)                                   |      0.02 |      0.04 |      0.06 |      0.08 |      0.10 |      0.13
+redis child-process CPU (max)                                      |      0.01 |      0.01 |      0.01 |      0.01 |      0.02 |      0.03
+redis memory used MB (max)                                         |        81 |        81 |        82 |        82 |        83 |        83
+redis clients connected (max)                                      |         9 |        21 |        26 |        36 |        47 |        48
+redis new connections/s (mean)                                     |       0.0 |       0.0 |       0.0 |       0.0 |       0.0 |       0.0
+redis blocked clients (max)                                        |         0 |         0 |         0 |         0 |         0 |         0
+redis rejected connections                                         |         0 |         0 |         0 |         0 |         0 |         0
+redis evicted keys                                                 |         0 |         0 |         0 |         0 |         0 |         0
+redis expired keys                                                 |         0 |         0 |         0 |         0 |         0 |         0
+redis latest fork us (max)                                         |      3457 |      3542 |      3393 |      3757 |      3907 |      3311
+redis keys (max)                                                   |      4006 |      4013 |      4016 |      4028 |      4033 |      4060
+redis misses/s (mean)                                              |       0.0 |       0.0 |       0.0 |       0.0 |       0.0 |       0.0
+redis VM disk write KB/s (max)                                     |      1082 |       782 |      1506 |      2202 |      3192 |      4336
+server mean ms command/command_response (worst 30 s)               |         7 |         8 |        11 |        14 |        14 |        14
+server mean ms command/unknown (worst 30 s)                        |         - |         - |         - |         - |         - |         -
+server mean ms config/get_game_config_response (worst 30 s)        |       187 |       240 |       144 |       218 |       161 |       221
+server mean ms pvp/pvp_begin (worst 30 s)                          |         2 |         2 |         2 |         2 |         2 |         2
+server mean ms pvp/pvp_end (worst 30 s)                            |        10 |        18 |        14 |        14 |        16 |        20
+server mean ms pvp/pvp_lookup (worst 30 s)                         |         8 |         7 |         7 |         9 |        10 |        10
+server mean ms pvp/unknown (worst 30 s)                            |         - |         - |         - |         - |         - |         -
+server mean ms village/get_player_info_response (worst 30 s)       |       320 |       560 |        79 |       196 |       201 |       258
+server mean ms village/login (worst 30 s)                          |       396 |       394 |       207 |       246 |       247 |       267
+server mean ms village/pvp_ranking (worst 30 s)                    |      1044 |      1174 |       330 |       335 |       439 |       500
+server mean ms village/ruffle (worst 30 s)                         |       683 |       702 |       303 |       314 |       368 |       442
+redis wait per request ms command/command_response (worst)         |         5 |         6 |         8 |        10 |        10 |        10
+redis wait per request ms pvp/pvp_begin (worst)                    |         1 |         1 |         1 |         1 |         1 |         1
+redis wait per request ms pvp/pvp_end (worst)                      |         6 |         6 |         5 |         5 |         6 |         8
+redis wait per request ms pvp/pvp_lookup (worst)                   |         6 |         5 |         4 |         6 |         6 |         6
+redis wait per request ms village/get_player_info_response (worst) |       259 |       461 |        57 |       147 |       152 |       204
+redis wait per request ms village/login (worst)                    |       437 |       438 |       200 |       237 |       241 |       340
+redis wait per request ms village/pvp_ranking (worst)              |       625 |       724 |       154 |       149 |       237 |       250
+redis wait per request ms village/ruffle (worst)                   |       515 |       529 |       209 |       218 |       258 |       328
+game answered 405 command/unknown (count)                          |         0 |         0 |         0 |         0 |         0 |         0
+game answered 400 config/get_game_config_response (count)          |         0 |         0 |         0 |         0 |         0 |         0
+game answered 405 pvp/unknown (count)                              |         0 |         0 |         0 |         0 |         0 |         0
+game answered 302 village/login (count)                            |       163 |       377 |       557 |       761 |       957 |      1115
+transactions attack_end committed /s (mean)                        |      0.05 |      0.15 |      0.31 |      0.53 |      0.82 |      1.28
+transactions command committed /s (mean)                           |      5.39 |     17.28 |     35.66 |     60.27 |     88.95 |    128.86
+transactions command unchanged /s (mean)                           |      0.06 |      0.14 |      0.30 |      0.51 |      0.77 |      1.07
+transactions load_village committed /s (mean)                      |      0.53 |      1.27 |      1.87 |      2.54 |      3.17 |      3.72
+transactions login committed /s (mean)                             |         - |      0.00 |      0.04 |      0.10 |      0.33 |      0.58
+transactions login unchanged /s (mean)                             |      0.54 |      1.25 |      1.82 |      2.43 |      2.83 |      3.14
+transaction conflicts attack_end (count)                           |       0.0 |       0.0 |       0.0 |       0.0 |       0.0 |       0.0
+config versions live (max)                                         |         1 |         1 |         1 |         1 |         1 |         1
+config epoch changed in step                                       |         0 |         0 |         0 |         0 |         0 |         0
+redis ops/s from game (mean)                                       |        22 |        67 |       131 |       216 |       315 |       449
+cloud run error-reports 2xx req/s (mean)                           |      0.79 |      1.27 |      1.91 |      2.54 |      3.17 |      3.17
+cloud run error-reports p95 ms (worst)                             |        90 |        94 |        67 |        66 |        71 |        48
+cloud run error-reports instances active (max)                     |         2 |         3 |         3 |         3 |         3 |         3
+cloud run error-reports instances idle (max)                       |         2 |         3 |         3 |         3 |         3 |         3
+
+== 6B2 20261205-161612-p250-village-c1000-m4
+                                                                   |       2/s |       4/s |       6/s |       8/s |     9.9/s |    11.9/s
+Locust logins asked / served /s                                    |     2 / 2 |   4 / 2.6 |   6 / 5.9 |   8 / 7.9 | 9.9 / 9.8 | 11.9 / 11.1
+Locust failed requests                                             |         0 |       388 |         0 |         2 |         0 |         0
+LB command: req/s (step mean)                                      |       3.9 |      12.5 |      28.2 |      53.6 |      82.7 |     121.0
+LB config: req/s (step mean)                                       |       1.2 |       1.8 |       2.6 |       4.4 |       6.2 |       4.9
+LB error-reports: req/s (step mean)                                |       0.9 |       1.8 |       2.1 |       3.5 |       5.4 |       5.2
+LB nothing: req/s (step mean)                                      |         - |       0.1 |         - |       0.1 |         - |         -
+LB nothing: 400 responses (count)                                  |         - |         8 |         - |         8 |         - |         -
+LB pvp: req/s (step mean)                                          |       0.3 |       0.2 |       1.0 |       1.1 |       2.5 |       3.8
+LB village: req/s (step mean)                                      |       3.0 |       8.1 |       9.6 |      12.3 |      17.8 |      19.6
+LB village: 500 responses (count)                                  |         - |       392 |         - |         - |         - |         -
+LB nothing code 404  (count)                                       |         0 |         8 |         0 |         8 |         0 |         0
+LB village code 503  (count)                                       |         0 |       392 |         0 |         0 |         0 |         0
+LB command: backend p95 ms (worst min)                             |        22 |        29 |        93 |       215 |       116 |       210
+LB config: backend p95 ms (worst min)                              |       351 |       214 |       368 |       538 |       554 |       640
+LB error-reports: backend p95 ms (worst min)                       |        87 |       107 |       141 |        96 |        98 |        49
+LB nothing: backend p95 ms (worst min)                             |         - |         1 |         - |         2 |         - |         -
+LB pvp: backend p95 ms (worst min)                                 |        20 |        20 |        36 |        47 |        63 |        36
+LB village: backend p95 ms (worst min)                             |       269 |     15379 |       961 |       710 |       920 |      4205
+LB command: total p95 ms (worst min)                               |        22 |        30 |        93 |       215 |       118 |       210
+LB config: total p95 ms (worst min)                                |       351 |       214 |       368 |       538 |       554 |       640
+LB error-reports: total p95 ms (worst min)                         |        99 |       107 |       141 |        96 |        98 |        52
+LB nothing: total p95 ms (worst min)                               |         - |         3 |         - |         4 |         - |         -
+LB pvp: total p95 ms (worst min)                                   |        20 |        20 |        36 |        47 |        63 |        45
+LB village: total p95 ms (worst min)                               |       268 |     15371 |       962 |       728 |       914 |      4210
+LB client RTT p95 ms (worst min)                                   |         8 |         8 |         8 |         8 |         7 |         7
+village: copies (max)                                              |         1 |         2 |         3 |         4 |         4 |         4
+village: busy share mean %                                         |         2 |        31 |         8 |         4 |         5 |        12
+village: busiest copy, mean % in step                              |         2 |        31 |        10 |         5 |         9 |        16
+config: copies (max)                                               |         1 |         1 |         1 |         2 |         2 |         3
+config: busy share mean %                                          |         2 |         0 |         8 |        11 |         5 |         6
+config: busiest copy, mean % in step                               |         2 |         0 |         8 |        12 |        10 |        10
+command: copies (max)                                              |         1 |         1 |         1 |         2 |         2 |         3
+command: busy share mean %                                         |         0 |         0 |        10 |        14 |        16 |        12
+command: busiest copy, mean % in step                              |         0 |         0 |        10 |        18 |        25 |        15
+pvp: copies (max)                                                  |         1 |         1 |         1 |         1 |         1 |         1
+pvp: busy share mean %                                             |         0 |         0 |         0 |         0 |         2 |         0
+pvp: busiest copy, mean % in step                                  |         0 |         0 |         0 |         0 |         2 |         0
+village: CPU cores used (step mean)                                |      0.17 |      0.49 |      0.56 |      0.76 |      1.01 |      1.10
+config: CPU cores used (step mean)                                 |      0.03 |      0.07 |      0.10 |      0.15 |      0.19 |      0.22
+command: CPU cores used (step mean)                                |      0.03 |      0.09 |      0.20 |      0.35 |      0.54 |      0.78
+pvp: CPU cores used (step mean)                                    |      0.00 |      0.00 |      0.01 |      0.01 |      0.02 |      0.03
+village: CPU of limit, busiest copy-minute %                       |        40 |        85 |        75 |        65 |        69 |        83
+config: CPU of limit, busiest copy-minute %                        |        17 |        29 |        45 |        53 |        58 |        60
+command: CPU of limit, busiest copy-minute %                       |         9 |        26 |        52 |        66 |        72 |        68
+pvp: CPU of limit, busiest copy-minute %                           |         2 |         2 |         4 |         7 |         8 |        14
+village: memory of limit, max %                                    |        22 |        28 |        28 |        28 |        28 |        29
+config: memory of limit, max %                                     |        18 |        18 |        20 |        20 |        19 |        20
+command: memory of limit, max %                                    |        17 |        17 |        17 |        17 |        17 |        17
+pvp: memory of limit, max %                                        |        15 |        15 |        16 |        16 |        17 |        17
+container restarts (all pods)                                      |         0 |         0 |         0 |         0 |         0 |         0
+system pods CPU cores (step mean)                                  |      0.13 |      0.16 |      0.20 |      0.24 |      0.24 |      0.24
+other default-ns containers CPU cores                              |         - |         - |         - |         - |         - |         -
+nodes with data (max)                                              |         3 |         4 |         5 |         6 |         6 |         6
+node CPU of allocatable, mean over nodes %                         |        13 |        17 |        17 |        19 |        21 |        24
+node CPU of allocatable, busiest node-minute %                     |        45 |        52 |        42 |        44 |        56 |        67
+node memory of allocatable, max %                                  |        13 |        13 |        13 |        13 |        13 |        13
+nodes received MB/s (sum, mean)                                    |       2.1 |       7.8 |       9.5 |      12.1 |      12.3 |      13.2
+cmpe48a-redis VM CPU % mean                                        |         4 |         4 |         6 |         7 |         9 |        10
+cmpe48a-redis VM CPU % worst min                                   |         4 |         5 |         8 |        10 |        12 |        14
+cmpe48a-locust VM CPU % mean                                       |         3 |         6 |         9 |        12 |        15 |        18
+cmpe48a-locust VM CPU % worst min                                  |         6 |         9 |        17 |        23 |        27 |        32
+locust VM received MB/s (mean)                                     |       2.7 |       6.4 |       8.2 |      11.0 |      13.9 |      14.0
+redis VM sent MB/s (mean)                                          |       2.1 |       5.0 |       6.7 |       9.3 |      12.1 |      13.1
+redis VM load 1 min (max)                                          |      0.02 |      0.20 |      0.17 |      0.43 |      0.35 |      0.14
+redis commands/s (mean)                                            |       119 |       161 |       341 |       577 |       873 |      1199
+redis commands/s (worst min)                                       |       304 |       203 |       404 |       664 |       983 |      1389
+redis main CPU cores (mean)                                        |      0.01 |      0.03 |      0.04 |      0.05 |      0.07 |      0.08
+redis main CPU cores (worst min)                                   |      0.02 |      0.04 |      0.06 |      0.09 |      0.11 |      0.13
+redis child-process CPU (max)                                      |      0.00 |      0.01 |      0.01 |      0.02 |      0.02 |      0.03
+redis memory used MB (max)                                         |        81 |        81 |        81 |        88 |        83 |        83
+redis clients connected (max)                                      |         9 |        16 |        24 |        37 |        43 |        48
+redis new connections/s (mean)                                     |       0.0 |       0.0 |       0.0 |       0.0 |       0.0 |       0.0
+redis blocked clients (max)                                        |         0 |         0 |         0 |         0 |         0 |         0
+redis rejected connections                                         |         0 |         0 |         0 |         0 |         0 |         0
+redis evicted keys                                                 |         0 |         0 |         0 |         0 |         0 |         0
+redis expired keys                                                 |         0 |         0 |         0 |         4 |         0 |         0
+redis latest fork us (max)                                         |      2933 |      3978 |      3978 |      4850 |      3261 |      3181
+redis keys (max)                                                   |      4006 |      4014 |      4020 |      4027 |      4032 |      4048
+redis misses/s (mean)                                              |       0.0 |       0.0 |       0.0 |       0.0 |       0.0 |       0.0
+redis VM disk write KB/s (max)                                     |       936 |       938 |      1679 |      2398 |      3229 |      4371
+server mean ms command/command_response (worst 30 s)               |         9 |         9 |        13 |        16 |        14 |        17
+server mean ms command/unknown (worst 30 s)                        |         - |         - |         - |         - |         - |         -
+server mean ms config/get_game_config_response (worst 30 s)        |        64 |       119 |       157 |       199 |       156 |       167
+server mean ms pvp/pvp_begin (worst 30 s)                          |         2 |         2 |         2 |         2 |         2 |         2
+server mean ms pvp/pvp_end (worst 30 s)                            |        11 |        11 |        20 |        16 |        17 |        15
+server mean ms pvp/pvp_lookup (worst 30 s)                         |         9 |        14 |        14 |         8 |        10 |        11
+server mean ms pvp/unknown (worst 30 s)                            |         - |         - |         - |         - |         - |         -
+server mean ms village/get_player_info_response (worst 30 s)       |       310 |       571 |       228 |       158 |       172 |       300
+server mean ms village/login (worst 30 s)                          |       341 |       371 |       224 |       343 |       239 |       386
+server mean ms village/pvp_ranking (worst 30 s)                    |       979 |       999 |       614 |       302 |       412 |       618
+server mean ms village/ruffle (worst 30 s)                         |       639 |       690 |       296 |       383 |       275 |       491
+redis wait per request ms command/command_response (worst)         |         6 |         5 |         9 |        11 |        10 |        12
+redis wait per request ms pvp/pvp_begin (worst)                    |         1 |         1 |         1 |         1 |         2 |         1
+redis wait per request ms pvp/pvp_end (worst)                      |         7 |         6 |         6 |         6 |         6 |         7
+redis wait per request ms pvp/pvp_lookup (worst)                   |         7 |         5 |         5 |         5 |         7 |         5
+redis wait per request ms village/get_player_info_response (worst) |       264 |       483 |       180 |       115 |       128 |       239
+redis wait per request ms village/login (worst)                    |       431 |       443 |       232 |       284 |       228 |       313
+redis wait per request ms village/pvp_ranking (worst)              |       513 |       592 |       326 |       127 |       186 |       342
+redis wait per request ms village/ruffle (worst)                   |       510 |       547 |       212 |       274 |       188 |       359
+game answered 405 command/unknown (count)                          |         0 |         0 |         0 |         0 |         0 |         0
+game answered 400 config/get_game_config_response (count)          |         0 |         0 |         0 |         0 |         0 |         0
+game answered 405 pvp/unknown (count)                              |         0 |         0 |         0 |         0 |         0 |         0
+game answered 302 village/login (count)                            |       164 |       494 |       533 |       757 |       935 |      1119
+transactions attack_end committed /s (mean)                        |      0.06 |      0.13 |      0.30 |      0.53 |      0.81 |      1.30
+transactions command committed /s (mean)                           |      5.33 |     16.60 |     35.65 |     60.50 |     91.77 |    126.73
+transactions command unchanged /s (mean)                           |      0.02 |      0.08 |      0.23 |      0.44 |      0.75 |      0.92
+transactions load_village committed /s (mean)                      |      0.54 |      1.27 |      1.79 |      2.53 |      3.12 |      3.72
+transactions login committed /s (mean)                             |         - |      0.00 |      0.02 |      0.11 |      0.26 |      0.55
+transactions login unchanged /s (mean)                             |      0.54 |      1.46 |      1.77 |      2.40 |      2.88 |      3.15
+config versions live (max)                                         |         1 |         1 |         1 |         1 |         1 |         1
+config epoch changed in step                                       |         0 |         0 |         0 |         0 |         0 |         0
+redis ops/s from game (mean)                                       |        22 |        66 |       131 |       217 |       323 |       442
+cloud run error-reports 2xx req/s (mean)                           |      0.79 |      1.47 |      1.91 |      2.54 |      3.17 |      3.18
+cloud run error-reports p95 ms (worst)                             |        90 |        92 |        88 |        86 |        58 |        71
+cloud run error-reports instances active (max)                     |         2 |         3 |         3 |         3 |         3 |         3
+cloud run error-reports instances idle (max)                       |         2 |         2 |         3 |         3 |         3 |         3
+
+== 6A2 20261205-170300-pc250-village-c1000-m4
+                                                                   |       2/s |       4/s |       6/s |       8/s |     9.9/s |    11.9/s
+Locust logins asked / served /s                                    |     2 / 2 |   4 / 3.3 |   6 / 5.9 |   8 / 7.9 | 9.9 / 9.9 | 11.9 / 11.1
+Locust failed requests                                             |         0 |         1 |         1 |         1 |         0 |     22348
+LB command: req/s (step mean)                                      |       4.7 |      14.0 |      30.3 |      53.2 |      82.8 |     117.8
+LB command: 500 responses (count)                                  |         - |         - |         - |         - |         - |     18088
+LB config: req/s (step mean)                                       |       0.8 |       1.8 |       2.9 |       4.4 |       4.8 |       5.8
+LB error-reports: req/s (step mean)                                |       1.3 |       1.8 |       3.6 |       4.5 |       5.5 |       6.6
+LB pvp: req/s (step mean)                                          |       0.1 |       0.3 |       0.7 |       1.6 |       2.3 |       3.4
+LB pvp: 400 responses (count)                                      |         8 |         - |         - |         - |         - |         -
+LB village: req/s (step mean)                                      |       3.4 |       5.9 |       8.9 |      13.9 |      17.9 |      20.2
+LB command code 503  (count)                                       |         0 |         0 |         0 |         0 |         0 |     15736
+LB command code 504  (count)                                       |         0 |         0 |         0 |         0 |         0 |      2352
+LB pvp code 405  (count)                                           |         8 |         0 |         0 |         0 |         0 |         0
+LB command: backend p95 ms (worst min)                             |       117 |       211 |       193 |       702 |      2844 |     32295
+LB config: backend p95 ms (worst min)                              |       329 |       318 |       398 |       836 |       414 |       612
+LB error-reports: backend p95 ms (worst min)                       |        95 |        92 |        99 |        93 |        84 |        84
+LB pvp: backend p95 ms (worst min)                                 |        40 |        27 |        26 |        33 |        33 |        31
+LB village: backend p95 ms (worst min)                             |       273 |      7099 |       687 |      1129 |      1070 |      5974
+LB command: total p95 ms (worst min)                               |       117 |       211 |       193 |       702 |      2845 |     32277
+LB config: total p95 ms (worst min)                                |       329 |       318 |       398 |       836 |       414 |       612
+LB error-reports: total p95 ms (worst min)                         |        95 |        92 |        99 |        93 |        84 |        84
+LB pvp: total p95 ms (worst min)                                   |        40 |        27 |        36 |        34 |        35 |        31
+LB village: total p95 ms (worst min)                               |       275 |      7099 |       687 |      1129 |      1070 |      5974
+LB client RTT p95 ms (worst min)                                   |         7 |         8 |         8 |         7 |         7 |         7
+village: copies (max)                                              |         1 |         2 |         3 |         4 |         4 |         4
+village: busy share mean %                                         |         1 |        15 |         6 |         6 |         8 |        10
+village: busiest copy, mean % in step                              |         1 |        15 |         6 |        10 |        16 |        20
+config: copies (max)                                               |         1 |         1 |         1 |         3 |         3 |         3
+config: busy share mean %                                          |        12 |         0 |         2 |         2 |         1 |         4
+config: busiest copy, mean % in step                               |        12 |         0 |         2 |         2 |         2 |         8
+command: copies (max)                                              |         1 |         2 |         2 |         3 |         3 |         3
+command: busy share mean %                                         |         0 |         2 |         0 |         4 |        18 |        16
+command: busiest copy, mean % in step                              |         0 |         2 |         0 |         8 |        30 |        18
+pvp: copies (max)                                                  |         1 |         1 |         1 |         1 |         1 |         1
+pvp: busy share mean %                                             |         0 |         0 |         0 |         0 |         0 |         0
+pvp: busiest copy, mean % in step                                  |         0 |         0 |         0 |         0 |         0 |         0
+village: CPU cores used (step mean)                                |      0.16 |      0.37 |      0.55 |      0.77 |      1.00 |      1.05
+config: CPU cores used (step mean)                                 |      0.04 |      0.07 |      0.10 |      0.17 |      0.20 |      0.21
+command: CPU cores used (step mean)                                |      0.03 |      0.11 |      0.21 |      0.40 |      0.60 |      0.44
+pvp: CPU cores used (step mean)                                    |      0.00 |      0.00 |      0.01 |      0.01 |      0.02 |      0.03
+village: CPU of limit, busiest copy-minute %                       |        40 |        83 |        62 |        60 |        66 |        79
+config: CPU of limit, busiest copy-minute %                        |        19 |        36 |        69 |        71 |        39 |        57
+command: CPU of limit, busiest copy-minute %                       |        18 |        50 |        64 |        73 |        98 |       100
+pvp: CPU of limit, busiest copy-minute %                           |         1 |         2 |         4 |         6 |         7 |        13
+village: memory of limit, max %                                    |        22 |        27 |        27 |        28 |        28 |        29
+config: memory of limit, max %                                     |        17 |        18 |        19 |        19 |        19 |        19
+command: memory of limit, max %                                    |        17 |        17 |        17 |        17 |        17 |        17
+pvp: memory of limit, max %                                        |        15 |        15 |        16 |        16 |        17 |        17
+container restarts (all pods)                                      |         0 |         0 |         0 |         0 |         0 |         0
+system pods CPU cores (step mean)                                  |      0.09 |      0.13 |      0.17 |      0.20 |      0.20 |      0.21
+other default-ns containers CPU cores                              |         - |         - |         - |         - |         - |         -
+nodes with data (max)                                              |         2 |         3 |         4 |         5 |         5 |         5
+node CPU of allocatable, mean over nodes %                         |        17 |        20 |        21 |        24 |        25 |        24
+node CPU of allocatable, busiest node-minute %                     |        53 |        51 |        44 |        44 |        53 |        60
+node memory of allocatable, max %                                  |        14 |        15 |        15 |        15 |        15 |        15
+nodes received MB/s (sum, mean)                                    |       2.1 |       7.0 |       9.4 |      12.1 |      12.2 |      12.0
+cmpe48a-redis VM CPU % mean                                        |         3 |         4 |         5 |         7 |         9 |         8
+cmpe48a-redis VM CPU % worst min                                   |         4 |         5 |         7 |         9 |        11 |        12
+cmpe48a-locust VM CPU % mean                                       |         3 |         6 |         9 |        13 |        16 |        18
+cmpe48a-locust VM CPU % worst min                                  |         5 |        10 |        16 |        23 |        27 |        30
+locust VM received MB/s (mean)                                     |       2.7 |       5.5 |       8.2 |      11.0 |      13.9 |      14.0
+redis VM sent MB/s (mean)                                          |       2.1 |       4.3 |       6.7 |       9.3 |      12.1 |      12.0
+redis VM load 1 min (max)                                          |      0.06 |      0.14 |      0.20 |      0.21 |      0.30 |      0.15
+redis commands/s (mean)                                            |       103 |       165 |       340 |       577 |       873 |       639
+redis commands/s (worst min)                                       |       244 |       211 |       406 |       666 |       982 |      1064
+redis main CPU cores (mean)                                        |      0.01 |      0.02 |      0.04 |      0.05 |      0.07 |      0.06
+redis main CPU cores (worst min)                                   |      0.02 |      0.04 |      0.06 |      0.08 |      0.10 |      0.12
+redis child-process CPU (max)                                      |      0.01 |      0.01 |      0.01 |      0.02 |      0.02 |      0.02
+redis memory used MB (max)                                         |        81 |        81 |        82 |        82 |        83 |        84
+redis clients connected (max)                                      |         9 |        20 |        29 |        42 |        48 |        48
+redis new connections/s (mean)                                     |       0.0 |       0.0 |       0.0 |       0.0 |       0.0 |       0.0
+redis blocked clients (max)                                        |         0 |         0 |         0 |         0 |         0 |         0
+redis rejected connections                                         |         0 |         0 |         0 |         0 |         0 |         0
+redis evicted keys                                                 |         0 |         0 |         0 |         0 |         0 |         0
+redis expired keys                                                 |         0 |         0 |         0 |         0 |         0 |         0
+redis latest fork us (max)                                         |      3769 |      3798 |      3798 |      3661 |      3226 |      3176
+redis keys (max)                                                   |      4006 |      4013 |      4016 |      4028 |      4035 |      4052
+redis misses/s (mean)                                              |       0.0 |       0.0 |       0.0 |       0.0 |       0.0 |       0.0
+redis VM disk write KB/s (max)                                     |       833 |       788 |      1534 |      2368 |      3187 |      3311
+server mean ms command/command_response (worst 30 s)               |        16 |        31 |        22 |        35 |        53 |        74
+server mean ms command/unknown (worst 30 s)                        |         - |         - |         - |         - |         - |         -
+server mean ms config/get_game_config_response (worst 30 s)        |        93 |       139 |       184 |       207 |       141 |       153
+server mean ms pvp/pvp_begin (worst 30 s)                          |         2 |         2 |         2 |         2 |         2 |         2
+server mean ms pvp/pvp_end (worst 30 s)                            |        77 |        16 |        14 |        13 |        14 |        16
+server mean ms pvp/pvp_lookup (worst 30 s)                         |         8 |         7 |         7 |        10 |        11 |         8
+server mean ms pvp/unknown (worst 30 s)                            |         - |         - |         - |         - |         - |         -
+server mean ms village/get_player_info_response (worst 30 s)       |       146 |       498 |       204 |       203 |       178 |       282
+server mean ms village/login (worst 30 s)                          |       295 |       309 |       211 |       222 |       299 |       267
+server mean ms village/pvp_ranking (worst 30 s)                    |       851 |       842 |       655 |       440 |       411 |       601
+server mean ms village/ruffle (worst 30 s)                         |       514 |       556 |       265 |       273 |       368 |       419
+redis wait per request ms command/command_response (worst)         |        10 |        21 |        15 |        25 |        39 |        61
+redis wait per request ms pvp/pvp_begin (worst)                    |         1 |         1 |         1 |         1 |         2 |         1
+redis wait per request ms pvp/pvp_end (worst)                      |         7 |         7 |         5 |         6 |         5 |         6
+redis wait per request ms pvp/pvp_lookup (worst)                   |         6 |         5 |         4 |         5 |         5 |         6
+redis wait per request ms village/get_player_info_response (worst) |       119 |       413 |       154 |       157 |       133 |       223
+redis wait per request ms village/login (worst)                    |       336 |       353 |       195 |       196 |       285 |       278
+redis wait per request ms village/pvp_ranking (worst)              |       506 |       496 |       361 |       234 |       201 |       357
+redis wait per request ms village/ruffle (worst)                   |       388 |       424 |       179 |       189 |       268 |       308
+game answered 405 command/unknown (count)                          |         0 |         0 |         0 |         0 |         0 |         0
+game answered 400 config/get_game_config_response (count)          |         0 |         0 |         0 |         0 |         0 |         0
+game answered 405 pvp/unknown (count)                              |         0 |         0 |         0 |         0 |         0 |         0
+game answered 302 village/login (count)                            |       141 |       380 |       541 |       720 |       943 |      1129
+transactions attack_end committed /s (mean)                        |      0.06 |      0.15 |      0.30 |      0.53 |      0.82 |      1.27
+transactions command committed /s (mean)                           |      5.40 |     16.95 |     35.70 |     60.00 |     91.83 |     56.96
+transactions command unchanged /s (mean)                           |      0.05 |      0.12 |      0.28 |      0.46 |      0.53 |      0.13
+transactions load_village committed /s (mean)                      |      0.47 |      1.27 |      1.83 |      2.38 |      3.17 |      3.73
+transactions login committed /s (mean)                             |         - |      0.00 |      0.03 |      0.10 |      0.28 |      0.62
+transactions login unchanged /s (mean)                             |      0.47 |      1.26 |      1.74 |      2.32 |      2.86 |      3.11
+transaction conflicts attack_end (count)                           |       0.0 |       0.0 |       0.0 |       0.0 |       0.0 |       0.0
+transaction conflicts command (count)                              |       0.0 |       0.0 |       0.0 |       0.0 |       0.0 |       8.1
+config versions live (max)                                         |         1 |         1 |         1 |         1 |         1 |         1
+config epoch changed in step                                       |         0 |         0 |         0 |         0 |         0 |         0
+redis ops/s from game (mean)                                       |        22 |        66 |       131 |       215 |       323 |       231
+cloud run error-reports 2xx req/s (mean)                           |      0.63 |      1.27 |      1.91 |      2.54 |      3.17 |      3.17
+cloud run error-reports p95 ms (worst)                             |        97 |        90 |        84 |        71 |        78 |        64
+cloud run error-reports instances active (max)                     |         2 |         3 |         3 |         3 |         3 |         3
+cloud run error-reports instances idle (max)                       |         2 |         3 |         3 |         3 |         3 |         3
+
+== 7E1 20261206-135020-p250-village-c1000-m4
+                                                                   |       4/s |       8/s |      12/s |      16/s
+Locust logins asked / served /s                                    |     4 / 4 |   8 / 5.7 |  12 / 7.7 |  16 / 9.1
+Locust failed requests                                             |         0 |         0 |         1 |       300
+LB command: req/s (step mean)                                      |      10.7 |      25.9 |      58.6 |     109.4
+LB config: req/s (step mean)                                       |       2.1 |       3.3 |       5.1 |       5.7
+LB error-reports: req/s (step mean)                                |       2.6 |       3.4 |       4.8 |       5.4
+LB nothing: req/s (step mean)                                      |         - |         - |         - |         -
+LB nothing: 400 responses (count)                                  |         - |         - |         - |         -
+LB pvp: req/s (step mean)                                          |       0.4 |       0.6 |       1.7 |       3.1
+LB village: req/s (step mean)                                      |       7.5 |      12.7 |      20.3 |      24.6
+LB village: 500 responses (count)                                  |         - |         - |         - |       304
+LB nothing code 404  (count)                                       |         0 |         0 |         0 |         0
+LB village code 504  (count)                                       |         0 |         0 |         0 |       304
+LB command: backend p95 ms (worst min)                             |       129 |       145 |       192 |       213
+LB config: backend p95 ms (worst min)                              |       413 |       679 |      1963 |       770
+LB error-reports: backend p95 ms (worst min)                       |       120 |        86 |        99 |       104
+LB nothing: backend p95 ms (worst min)                             |         - |         - |         - |         -
+LB pvp: backend p95 ms (worst min)                                 |        19 |       101 |       133 |        42
+LB village: backend p95 ms (worst min)                             |       579 |     16475 |     27440 |     31448
+LB command: total p95 ms (worst min)                               |       133 |       147 |       192 |       214
+LB config: total p95 ms (worst min)                                |       413 |       679 |      1963 |       770
+LB error-reports: total p95 ms (worst min)                         |       120 |        96 |        99 |       104
+LB nothing: total p95 ms (worst min)                               |         - |         - |         - |         -
+LB pvp: total p95 ms (worst min)                                   |        19 |       101 |       133 |        42
+LB village: total p95 ms (worst min)                               |       579 |     16475 |     27440 |     31448
+LB client RTT p95 ms (worst min)                                   |         7 |         7 |         7 |         7
+village: copies (max)                                              |         2 |         3 |         4 |         4
+village: busy share mean %                                         |        11 |        18 |        19 |        25
+village: busiest copy, mean % in step                              |        16 |        25 |        24 |        31
+config: copies (max)                                               |         2 |         2 |         3 |         3
+config: busy share mean %                                          |         0 |         6 |         9 |         7
+config: busiest copy, mean % in step                               |         0 |         6 |        15 |         8
+command: copies (max)                                              |         2 |         1 |         2 |         3
+command: busy share mean %                                         |         2 |         0 |         2 |         9
+command: busiest copy, mean % in step                              |         2 |         0 |         6 |        12
+pvp: copies (max)                                                  |         2 |         1 |         1 |         1
+pvp: busy share mean %                                             |         0 |         0 |         0 |         2
+pvp: busiest copy, mean % in step                                  |         0 |         0 |         0 |         2
+village: CPU cores used (step mean)                                |      0.31 |      0.77 |      1.24 |      1.58
+config: CPU cores used (step mean)                                 |      0.07 |      0.16 |      0.27 |      0.32
+command: CPU cores used (step mean)                                |      0.06 |      0.19 |      0.43 |      0.74
+pvp: CPU cores used (step mean)                                    |      0.00 |      0.01 |      0.01 |      0.02
+village: CPU of limit, busiest copy-minute %                       |        75 |        83 |        95 |       101
+config: CPU of limit, busiest copy-minute %                        |        40 |        69 |        63 |        54
+command: CPU of limit, busiest copy-minute %                       |        19 |        47 |        65 |        76
+pvp: CPU of limit, busiest copy-minute %                           |         2 |         4 |         7 |        12
+village: memory of limit, max %                                    |        26 |        29 |        29 |        30
+config: memory of limit, max %                                     |        17 |        18 |        19 |        19
+command: memory of limit, max %                                    |        17 |        17 |        17 |        17
+pvp: memory of limit, max %                                        |        15 |        15 |        16 |        17
+container restarts (all pods)                                      |         0 |         0 |         0 |         0
+system pods CPU cores (step mean)                                  |      0.16 |      0.20 |      0.25 |      0.25
+other default-ns containers CPU cores                              |      0.27 |         - |         - |         -
+nodes with data (max)                                              |         4 |         5 |         6 |         6
+node CPU of allocatable, mean over nodes %                         |        19 |        21 |        26 |        29
+node CPU of allocatable, busiest node-minute %                     |        47 |        56 |        69 |        70
+node memory of allocatable, max %                                  |        13 |        13 |        13 |        13
+nodes received MB/s (sum, mean)                                    |       7.1 |      11.8 |      16.9 |      18.1
+cmpe48a-redis VM CPU % mean                                        |         4 |         6 |         8 |        11
+cmpe48a-redis VM CPU % worst min                                   |         5 |         8 |        11 |        15
+cmpe48a-locust VM CPU % mean                                       |         5 |         9 |        15 |        22
+cmpe48a-locust VM CPU % worst min                                  |         9 |        15 |        23 |        33
+locust VM received MB/s (mean)                                     |       5.7 |      11.4 |      17.2 |      20.2
+redis VM sent MB/s (mean)                                          |       4.3 |       9.0 |      14.1 |      17.9
+redis VM load 1 min (max)                                          |      0.15 |      0.06 |      0.16 |      0.41
+redis commands/s (mean)                                            |       165 |       341 |       696 |      1166
+redis commands/s (worst min)                                       |       258 |       451 |       839 |      1421
+redis main CPU cores (mean)                                        |      0.02 |      0.04 |      0.07 |      0.10
+redis main CPU cores (worst min)                                   |      0.04 |      0.07 |      0.11 |      0.15
+redis child-process CPU (max)                                      |      0.01 |      0.01 |      0.02 |      0.03
+redis memory used MB (max)                                         |        81 |        82 |        83 |        83
+redis clients connected (max)                                      |        14 |        24 |        36 |        48
+redis new connections/s (mean)                                     |       0.0 |       0.0 |       0.0 |       0.0
+redis blocked clients (max)                                        |         0 |         0 |         0 |         0
+redis rejected connections                                         |         0 |         0 |         0 |         0
+redis evicted keys                                                 |         0 |         0 |         0 |         0
+redis expired keys                                                 |         0 |         0 |         0 |         0
+redis latest fork us (max)                                         |      4426 |      3859 |      3195 |      3460
+redis keys (max)                                                   |      4009 |      4015 |      4026 |      4056
+redis misses/s (mean)                                              |       0.0 |       0.0 |       0.0 |       0.0
+redis VM disk write KB/s (max)                                     |       900 |      1534 |      3088 |      4268
+server mean ms command/command_response (worst 30 s)               |        20 |        18 |        16 |        15
+server mean ms command/unknown (worst 30 s)                        |         - |         - |         - |         -
+server mean ms config/get_game_config_response (worst 30 s)        |       120 |       184 |       246 |       168
+server mean ms pvp/pvp_begin (worst 30 s)                          |         2 |         2 |         2 |         2
+server mean ms pvp/pvp_end (worst 30 s)                            |        12 |        14 |        18 |        19
+server mean ms pvp/pvp_lookup (worst 30 s)                         |        50 |        10 |         9 |        10
+server mean ms pvp/unknown (worst 30 s)                            |         - |         - |         - |         -
+server mean ms village/get_player_info_response (worst 30 s)       |       227 |       385 |       389 |       364
+server mean ms village/login (worst 30 s)                          |       196 |       330 |       329 |       356
+server mean ms village/pvp_ranking (worst 30 s)                    |       557 |       487 |       802 |       721
+server mean ms village/ruffle (worst 30 s)                         |       267 |       513 |       561 |       574
+redis wait per request ms command/command_response (worst)         |        16 |        14 |        11 |        10
+redis wait per request ms pvp/pvp_begin (worst)                    |         2 |         1 |         2 |         1
+redis wait per request ms pvp/pvp_end (worst)                      |         6 |         5 |         8 |         9
+redis wait per request ms pvp/pvp_lookup (worst)                   |         6 |         4 |         5 |         6
+redis wait per request ms village/get_player_info_response (worst) |       184 |       310 |       315 |       296
+redis wait per request ms village/login (worst)                    |       198 |       334 |       358 |       386
+redis wait per request ms village/pvp_ranking (worst)              |       335 |       214 |       446 |       396
+redis wait per request ms village/ruffle (worst)                   |       186 |       380 |       424 |       436
+game answered 405 command/unknown (count)                          |         0 |         0 |         0 |         0
+game answered 400 config/get_game_config_response (count)          |         0 |         0 |         0 |         0
+game answered 405 pvp/unknown (count)                              |         0 |         0 |         0 |         0
+game answered 302 village/login (count)                            |       336 |       758 |      1128 |      1692
+transactions attack_end committed /s (mean)                        |      0.12 |      0.31 |      0.62 |      1.12
+transactions command committed /s (mean)                           |     11.31 |     35.58 |     71.41 |    120.62
+transactions command unchanged /s (mean)                           |      0.12 |      0.23 |      0.44 |      0.73
+transactions load_village committed /s (mean)                      |      1.13 |      2.56 |      3.80 |      5.22
+transactions load_village unchanged /s (mean)                      |         - |         - |         - |      0.08
+transactions login committed /s (mean)                             |         - |      0.03 |      0.16 |      0.44
+transactions login unchanged /s (mean)                             |      1.12 |      2.52 |      3.62 |      5.08
+transaction conflicts load_village (count)                         |       0.0 |       0.0 |       0.0 |       0.0
+config versions live (max)                                         |         1 |         1 |         1 |         1
+config epoch changed in step                                       |         0 |         0 |         0 |         0
+redis ops/s from game (mean)                                       |        47 |       138 |       264 |       437
+cloud run error-reports 2xx req/s (mean)                           |      1.67 |      2.67 |      4.00 |      4.61
+cloud run error-reports p95 ms (worst)                             |        96 |        70 |        79 |        77
+cloud run error-reports instances active (max)                     |         3 |         3 |         3 |         3
+cloud run error-reports instances idle (max)                       |         3 |         3 |         3 |         3
+
+== 7T1 20261206-143547-p250-village-c1000-m4
+                                                                   |       4/s |       8/s |      12/s |    15.9/s
+Locust logins asked / served /s                                    |     4 / 4 |   8 / 2.9 | 12 / 11.9 | 15.9 / 15.8
+Locust failed requests                                             |         0 |      2329 |        63 |       107
+LB command: req/s (step mean)                                      |       8.3 |      23.8 |      63.7 |     122.3
+LB config: req/s (step mean)                                       |       2.3 |       3.3 |       4.4 |       7.3
+LB config: 500 responses (count)                                   |         - |         - |        10 |       166
+LB error-reports: req/s (step mean)                                |       1.8 |       4.4 |       4.5 |       7.3
+LB pvp: req/s (step mean)                                          |       0.2 |       0.6 |       2.1 |       3.2
+LB village: req/s (step mean)                                      |       6.9 |      24.1 |      20.2 |      26.4
+LB village: 500 responses (count)                                  |         - |      2088 |         - |         -
+LB config code 503  (count)                                        |         0 |         0 |        10 |       166
+LB village code 503  (count)                                       |         0 |      1984 |         0 |         0
+LB village code 504  (count)                                       |         0 |       104 |         0 |         0
+LB command: backend p95 ms (worst min)                             |        27 |        36 |        96 |       136
+LB config: backend p95 ms (worst min)                              |       136 |       269 |       299 |      1384
+LB error-reports: backend p95 ms (worst min)                       |       908 |       102 |       110 |       105
+LB pvp: backend p95 ms (worst min)                                 |        14 |        37 |        21 |        33
+LB village: backend p95 ms (worst min)                             |       333 |     29204 |       514 |      1120
+LB command: total p95 ms (worst min)                               |        27 |        36 |        97 |       137
+LB config: total p95 ms (worst min)                                |       136 |       269 |       299 |      1384
+LB error-reports: total p95 ms (worst min)                         |       908 |       103 |       110 |       104
+LB pvp: total p95 ms (worst min)                                   |        14 |        37 |        29 |        33
+LB village: total p95 ms (worst min)                               |       333 |     29204 |       514 |      1125
+LB client RTT p95 ms (worst min)                                   |         7 |         7 |         7 |         7
+village: copies (max)                                              |         1 |         3 |         4 |         4
+village: busy share mean %                                         |         4 |        14 |         9 |         8
+village: busiest copy, mean % in step                              |         4 |        15 |        10 |        16
+config: copies (max)                                               |         1 |         1 |         1 |         2
+config: busy share mean %                                          |         0 |         2 |         8 |        10
+config: busiest copy, mean % in step                               |         0 |         2 |         8 |         8
+command: copies (max)                                              |         1 |         1 |         1 |         2
+command: busy share mean %                                         |         0 |         5 |        10 |         8
+command: busiest copy, mean % in step                              |         0 |         5 |        10 |        10
+pvp: copies (max)                                                  |         1 |         1 |         1 |         1
+pvp: busy share mean %                                             |         0 |         0 |         0 |         0
+pvp: busiest copy, mean % in step                                  |         0 |         0 |         0 |         0
+village: CPU cores used (step mean)                                |      0.22 |      0.66 |      0.70 |      0.85
+config: CPU cores used (step mean)                                 |      0.03 |      0.07 |      0.09 |      0.11
+command: CPU cores used (step mean)                                |      0.03 |      0.09 |      0.22 |      0.39
+pvp: CPU cores used (step mean)                                    |      0.00 |      0.00 |      0.01 |      0.01
+village: CPU of limit, busiest copy-minute %                       |        46 |        84 |        54 |        65
+config: CPU of limit, busiest copy-minute %                        |        15 |        27 |        40 |        48
+command: CPU of limit, busiest copy-minute %                       |         9 |        27 |        56 |        58
+pvp: CPU of limit, busiest copy-minute %                           |         1 |         2 |         4 |         7
+village: memory of limit, max %                                    |        25 |        28 |        28 |        29
+config: memory of limit, max %                                     |        17 |        19 |        19 |        19
+command: memory of limit, max %                                    |        17 |        17 |        17 |        17
+pvp: memory of limit, max %                                        |        15 |        15 |        16 |        17
+container restarts (all pods)                                      |         0 |         0 |         0 |         0
+system pods CPU cores (step mean)                                  |      0.08 |      0.09 |      0.14 |      0.14
+other default-ns containers CPU cores                              |      0.22 |         - |         - |         -
+nodes with data (max)                                              |         3 |         4 |         6 |         6
+node CPU of allocatable, mean over nodes %                         |        10 |        15 |        14 |        15
+node CPU of allocatable, busiest node-minute %                     |        28 |        55 |        31 |        37
+node memory of allocatable, max %                                  |        11 |        11 |        11 |        11
+nodes received MB/s (sum, mean)                                    |       4.9 |      15.7 |      18.4 |      17.8
+cmpe48a-redis VM CPU % mean                                        |         4 |         6 |         8 |        11
+cmpe48a-redis VM CPU % worst min                                   |         5 |         8 |        11 |        14
+cmpe48a-locust VM CPU % mean                                       |         5 |        10 |        15 |        21
+cmpe48a-locust VM CPU % worst min                                  |         8 |        15 |        23 |        35
+locust VM received MB/s (mean)                                     |       5.7 |      14.0 |      17.4 |      19.9
+redis VM sent MB/s (mean)                                          |       4.4 |      11.7 |      14.4 |      17.8
+redis VM load 1 min (max)                                          |      0.15 |      0.06 |      0.33 |      0.36
+redis commands/s (mean)                                            |       217 |       306 |       714 |      1176
+redis commands/s (worst min)                                       |       558 |       459 |       866 |      1426
+redis main CPU cores (mean)                                        |      0.02 |      0.05 |      0.07 |      0.09
+redis main CPU cores (worst min)                                   |      0.04 |      0.07 |      0.11 |      0.16
+redis child-process CPU (max)                                      |      0.01 |      0.01 |      0.02 |      0.03
+redis memory used MB (max)                                         |        81 |        81 |        82 |        83
+redis clients connected (max)                                      |        11 |        23 |        33 |        44
+redis new connections/s (mean)                                     |       0.0 |       0.0 |       0.0 |       0.0
+redis blocked clients (max)                                        |         0 |         0 |         0 |         0
+redis rejected connections                                         |         0 |         0 |         0 |         0
+redis evicted keys                                                 |         0 |         0 |         0 |         0
+redis expired keys                                                 |         0 |         0 |         0 |         6
+redis latest fork us (max)                                         |      3139 |      3603 |      3472 |      3132
+redis keys (max)                                                   |      4009 |      4019 |      4038 |      4050
+redis misses/s (mean)                                              |       0.0 |       0.0 |       0.0 |       0.0
+redis VM disk write KB/s (max)                                     |      1377 |      1652 |      2986 |      4426
+server mean ms command/command_response (worst 30 s)               |         7 |         7 |         7 |         8
+server mean ms command/unknown (worst 30 s)                        |         - |         - |         - |         -
+server mean ms config/get_game_config_response (worst 30 s)        |        26 |        63 |        67 |        71
+server mean ms pvp/pvp_begin (worst 30 s)                          |         1 |         1 |         1 |         1
+server mean ms pvp/pvp_end (worst 30 s)                            |         6 |         8 |         8 |         7
+server mean ms pvp/pvp_lookup (worst 30 s)                         |         5 |         4 |         5 |         6
+server mean ms pvp/unknown (worst 30 s)                            |         - |         - |         - |         -
+server mean ms village/get_player_info_response (worst 30 s)       |        51 |       211 |        71 |       123
+server mean ms village/login (worst 30 s)                          |       117 |       241 |       140 |       164
+server mean ms village/pvp_ranking (worst 30 s)                    |       289 |       574 |       145 |       271
+server mean ms village/ruffle (worst 30 s)                         |       141 |       311 |       129 |       192
+redis wait per request ms command/command_response (worst)         |         6 |         5 |         5 |         6
+redis wait per request ms pvp/pvp_begin (worst)                    |         1 |         1 |         1 |         1
+redis wait per request ms pvp/pvp_end (worst)                      |         4 |         5 |         5 |         4
+redis wait per request ms pvp/pvp_lookup (worst)                   |         4 |         3 |         3 |         4
+redis wait per request ms village/get_player_info_response (worst) |        29 |       170 |        49 |        97
+redis wait per request ms village/login (worst)                    |       113 |       215 |       139 |       157
+redis wait per request ms village/pvp_ranking (worst)              |        77 |       241 |        57 |       145
+redis wait per request ms village/ruffle (worst)                   |        85 |       228 |        83 |       134
+game answered 405 command/unknown (count)                          |         0 |         0 |         0 |         0
+game answered 400 config/get_game_config_response (count)          |         0 |         0 |         0 |         0
+game answered 405 pvp/unknown (count)                              |         0 |         0 |         0 |         0
+game answered 302 village/login (count)                            |       397 |       976 |      1222 |      1683
+transactions attack_end committed /s (mean)                        |      0.12 |      0.23 |      0.64 |      1.17
+transactions command committed /s (mean)                           |     11.29 |     31.43 |     74.57 |    124.58
+transactions command unchanged /s (mean)                           |      0.12 |      0.14 |      0.63 |      1.14
+transactions load_village committed /s (mean)                      |      1.03 |      1.93 |      3.85 |      4.90
+transactions login committed /s (mean)                             |         - |      0.01 |      0.12 |      0.48
+transactions login unchanged /s (mean)                             |      1.32 |      2.18 |      3.93 |      5.10
+transaction conflicts command (count)                              |       0.0 |       0.0 |       0.0 |       0.0
+config versions live (max)                                         |         1 |         1 |         1 |         1
+config epoch changed in step                                       |         0 |         0 |         0 |         0
+redis ops/s from game (mean)                                       |        48 |       121 |       275 |       450
+cloud run error-reports 2xx req/s (mean)                           |      1.67 |      3.07 |      4.11 |      4.81
+cloud run error-reports p95 ms (worst)                             |        82 |        88 |       101 |        88
+cloud run error-reports instances active (max)                     |         3 |         3 |         3 |         3
+cloud run error-reports instances idle (max)                       |         3 |         3 |         3 |         3
+
+== 7T2 20261206-151402-p250-village-c1000-m4
+                                                                   |       4/s |       8/s |      12/s |      16/s
+Locust logins asked / served /s                                    |     4 / 4 |   8 / 5.4 | 12 / 11.7 | 16 / 15.9
+Locust failed requests                                             |        36 |       749 |         0 |         2
+LB command: req/s (step mean)                                      |       8.1 |      26.1 |      62.8 |     114.8
+LB config: req/s (step mean)                                       |       2.0 |       3.3 |       6.8 |       8.9
+LB error-reports: req/s (step mean)                                |       2.3 |       4.2 |       6.2 |       7.5
+LB nothing: req/s (step mean)                                      |         - |         - |       0.8 |         -
+LB nothing: 400 responses (count)                                  |         - |         - |        96 |         -
+LB pvp: req/s (step mean)                                          |       0.1 |       0.9 |       1.8 |       3.7
+LB pvp: 400 responses (count)                                      |         8 |         - |         - |         -
+LB village: req/s (step mean)                                      |       7.5 |      16.8 |      19.0 |      23.4
+LB village: 500 responses (count)                                  |        40 |       760 |         - |         -
+LB nothing code 404  (count)                                       |         0 |         0 |        96 |         0
+LB pvp code 405  (count)                                           |         8 |         0 |         0 |         0
+LB village code 503  (count)                                       |        40 |       760 |         0 |         0
+LB command: backend p95 ms (worst min)                             |        35 |        79 |       103 |       150
+LB config: backend p95 ms (worst min)                              |       141 |       216 |       305 |       423
+LB error-reports: backend p95 ms (worst min)                       |       108 |       100 |        94 |        98
+LB nothing: backend p95 ms (worst min)                             |         - |         - |         2 |         -
+LB pvp: backend p95 ms (worst min)                                 |        29 |        23 |        31 |        27
+LB village: backend p95 ms (worst min)                             |       283 |     12235 |      1141 |       455
+LB command: total p95 ms (worst min)                               |        35 |        79 |       104 |       150
+LB config: total p95 ms (worst min)                                |       141 |       216 |       305 |       423
+LB error-reports: total p95 ms (worst min)                         |       108 |       100 |        94 |        99
+LB nothing: total p95 ms (worst min)                               |         - |         - |         3 |         -
+LB pvp: total p95 ms (worst min)                                   |        29 |        33 |        31 |        28
+LB village: total p95 ms (worst min)                               |       284 |     12235 |      1141 |       458
+LB client RTT p95 ms (worst min)                                   |         8 |         7 |         8 |         7
+village: copies (max)                                              |         1 |         2 |         4 |         4
+village: busy share mean %                                         |         8 |        18 |        14 |         4
+village: busiest copy, mean % in step                              |         8 |        18 |        25 |         8
+config: copies (max)                                               |         1 |         1 |         1 |         2
+config: busy share mean %                                          |         0 |         0 |         0 |         1
+config: busiest copy, mean % in step                               |         0 |         0 |         0 |         2
+command: copies (max)                                              |         1 |         1 |         1 |         2
+command: busy share mean %                                         |         0 |         0 |         0 |        20
+command: busiest copy, mean % in step                              |         0 |         0 |         0 |        50
+pvp: copies (max)                                                  |         1 |         1 |         1 |         1
+pvp: busy share mean %                                             |         0 |         0 |         0 |         0
+pvp: busiest copy, mean % in step                                  |         0 |         0 |         0 |         0
+village: CPU cores used (step mean)                                |      0.20 |      0.48 |      0.65 |      0.73
+config: CPU cores used (step mean)                                 |      0.03 |      0.07 |      0.09 |      0.11
+command: CPU cores used (step mean)                                |      0.03 |      0.10 |      0.22 |      0.40
+pvp: CPU cores used (step mean)                                    |      0.00 |      0.00 |      0.01 |      0.01
+village: CPU of limit, busiest copy-minute %                       |        57 |        97 |        78 |        53
+config: CPU of limit, busiest copy-minute %                        |        16 |        22 |        46 |        42
+command: CPU of limit, busiest copy-minute %                       |        10 |        29 |        59 |        57
+pvp: CPU of limit, busiest copy-minute %                           |         1 |         2 |         4 |         8
+village: memory of limit, max %                                    |        26 |        29 |        30 |        30
+config: memory of limit, max %                                     |        19 |        19 |        20 |        19
+command: memory of limit, max %                                    |        17 |        17 |        17 |        17
+pvp: memory of limit, max %                                        |        15 |        15 |        16 |        17
+container restarts (all pods)                                      |         0 |         0 |         0 |         0
+system pods CPU cores (step mean)                                  |      0.07 |      0.08 |      0.12 |      0.13
+other default-ns containers CPU cores                              |      0.19 |         - |         - |         -
+nodes with data (max)                                              |         3 |         4 |         6 |         6
+node CPU of allocatable, mean over nodes %                         |         9 |        14 |        15 |        14
+node CPU of allocatable, busiest node-minute %                     |        28 |        54 |        44 |        36
+node memory of allocatable, max %                                  |        11 |        11 |        11 |        11
+nodes received MB/s (sum, mean)                                    |       5.0 |      13.2 |      19.6 |      17.1
+cmpe48a-redis VM CPU % mean                                        |         4 |         6 |         8 |        11
+cmpe48a-redis VM CPU % worst min                                   |         5 |         8 |        12 |        16
+cmpe48a-locust VM CPU % mean                                       |         5 |        10 |        15 |        22
+cmpe48a-locust VM CPU % worst min                                  |         8 |        16 |        26 |        40
+locust VM received MB/s (mean)                                     |       5.8 |      13.5 |      17.2 |      19.4
+redis VM sent MB/s (mean)                                          |       4.5 |      10.5 |      14.2 |      17.0
+redis VM load 1 min (max)                                          |      0.31 |      0.31 |      0.34 |      0.45
+redis commands/s (mean)                                            |       188 |       338 |       710 |      1168
+redis commands/s (worst min)                                       |       380 |       421 |       844 |      1392
+redis main CPU cores (mean)                                        |      0.02 |      0.05 |      0.07 |      0.09
+redis main CPU cores (worst min)                                   |      0.04 |      0.08 |      0.11 |      0.16
+redis child-process CPU (max)                                      |      0.01 |      0.01 |      0.02 |      0.03
+redis memory used MB (max)                                         |        81 |        82 |        82 |        83
+redis clients connected (max)                                      |        13 |        17 |        25 |        44
+redis new connections/s (mean)                                     |       0.0 |       0.0 |       0.0 |       0.1
+redis blocked clients (max)                                        |         0 |         0 |         0 |         0
+redis rejected connections                                         |         0 |         0 |         0 |         0
+redis evicted keys                                                 |         0 |         0 |         0 |         0
+redis expired keys                                                 |         0 |         0 |         0 |         6
+redis latest fork us (max)                                         |      2903 |      3566 |      2874 |      3416
+redis keys (max)                                                   |      4009 |      4028 |      4038 |      4058
+redis misses/s (mean)                                              |       0.0 |       0.0 |       0.0 |       0.0
+redis VM disk write KB/s (max)                                     |      1018 |      1546 |      2711 |      4373
+server mean ms command/command_response (worst 30 s)               |         7 |         7 |         7 |         8
+server mean ms command/unknown (worst 30 s)                        |         - |         - |         - |         -
+server mean ms config/get_game_config_response (worst 30 s)        |        27 |        46 |        71 |        70
+server mean ms pvp/pvp_begin (worst 30 s)                          |         1 |         1 |         1 |         2
+server mean ms pvp/pvp_end (worst 30 s)                            |         7 |         7 |         8 |         9
+server mean ms pvp/pvp_lookup (worst 30 s)                         |         5 |         6 |         5 |         6
+server mean ms pvp/unknown (worst 30 s)                            |         - |         - |         - |         -
+server mean ms village/get_player_info_response (worst 30 s)       |        83 |       190 |       144 |        72
+server mean ms village/login (worst 30 s)                          |       128 |       171 |       163 |       135
+server mean ms village/pvp_ranking (worst 30 s)                    |       310 |       268 |       231 |       220
+server mean ms village/ruffle (worst 30 s)                         |       205 |       227 |       199 |       180
+redis wait per request ms command/command_response (worst)         |         6 |         5 |         5 |         6
+redis wait per request ms pvp/pvp_begin (worst)                    |         1 |         1 |         1 |         2
+redis wait per request ms pvp/pvp_end (worst)                      |         4 |         5 |         5 |         6
+redis wait per request ms pvp/pvp_lookup (worst)                   |         4 |         4 |         4 |         5
+redis wait per request ms village/get_player_info_response (worst) |        70 |       157 |       117 |        53
+redis wait per request ms village/login (worst)                    |       134 |       161 |       172 |       139
+redis wait per request ms village/pvp_ranking (worst)              |       205 |       166 |        91 |        97
+redis wait per request ms village/ruffle (worst)                   |       150 |       164 |       142 |       137
+game answered 405 command/unknown (count)                          |         0 |         0 |         0 |         0
+game answered 400 config/get_game_config_response (count)          |         0 |         0 |         0 |         0
+game answered 405 pvp/unknown (count)                              |         0 |         0 |         0 |         0
+game answered 302 village/login (count)                            |       387 |       991 |      1139 |      1444
+transactions attack_end committed /s (mean)                        |      0.11 |      0.28 |      0.64 |      1.17
+transactions command committed /s (mean)                           |     11.10 |     35.01 |     74.51 |    125.91
+transactions command unchanged /s (mean)                           |      0.11 |      0.23 |      0.60 |      1.09
+transactions load_village committed /s (mean)                      |      1.25 |      2.72 |      3.96 |      4.84
+transactions login committed /s (mean)                             |         - |      0.04 |      0.13 |      0.39
+transactions login unchanged /s (mean)                             |      1.27 |      3.15 |      3.80 |      4.44
+config versions live (max)                                         |         1 |         1 |         1 |         1
+config epoch changed in step                                       |         0 |         0 |         0 |         0
+redis ops/s from game (mean)                                       |        47 |       139 |       275 |       450
+cloud run error-reports 2xx req/s (mean)                           |      1.69 |      3.13 |      4.00 |      4.44
+cloud run error-reports p95 ms (worst)                             |        93 |        84 |        74 |        83
+cloud run error-reports instances active (max)                     |         3 |         3 |         3 |         3
+cloud run error-reports instances idle (max)                       |         3 |         3 |         3 |         3
+
+== 7E2 20261206-155902-p250-village-c1000-m4
+                                                                   |       4/s |       8/s |      12/s |      16/s
+Locust logins asked / served /s                                    |   4 / 3.3 |   8 / 5.3 | 12 / 11.6 |  16 / 8.7
+Locust failed requests                                             |         0 |         4 |         2 |       508
+LB command: req/s (step mean)                                      |       7.9 |      26.1 |      64.6 |     114.4
+LB config: req/s (step mean)                                       |       2.8 |       4.0 |       7.1 |       6.8
+LB config: 400 responses (count)                                   |         8 |         - |         - |         -
+LB error-reports: req/s (step mean)                                |       3.1 |       3.0 |       6.4 |       6.0
+LB nothing: req/s (step mean)                                      |         - |         - |         - |       0.1
+LB nothing: 400 responses (count)                                  |         - |         - |         - |        16
+LB pvp: req/s (step mean)                                          |       0.3 |       0.7 |       1.8 |       3.7
+LB village: req/s (step mean)                                      |       6.9 |      12.0 |      19.3 |      25.9
+LB village: 500 responses (count)                                  |         - |         - |         - |       456
+LB config code 400  (count)                                        |         8 |         0 |         0 |         0
+LB nothing code 404  (count)                                       |         0 |         0 |         0 |        16
+LB village code 504  (count)                                       |         0 |         0 |         0 |       456
+LB command: backend p95 ms (worst min)                             |        77 |       114 |       199 |       225
+LB config: backend p95 ms (worst min)                              |       332 |       589 |      1292 |       540
+LB error-reports: backend p95 ms (worst min)                       |       158 |        97 |        70 |        85
+LB nothing: backend p95 ms (worst min)                             |         - |         - |         - |         3
+LB pvp: backend p95 ms (worst min)                                 |        20 |        99 |        39 |        58
+LB village: backend p95 ms (worst min)                             |      6067 |     23559 |      2964 |     32279
+LB command: total p95 ms (worst min)                               |        77 |       119 |       199 |       226
+LB config: total p95 ms (worst min)                                |       332 |       589 |      1292 |       540
+LB error-reports: total p95 ms (worst min)                         |       158 |        97 |        70 |        85
+LB nothing: total p95 ms (worst min)                               |         - |         - |         - |         5
+LB pvp: total p95 ms (worst min)                                   |        28 |        99 |        39 |        58
+LB village: total p95 ms (worst min)                               |      6067 |     23559 |      2967 |     32279
+LB client RTT p95 ms (worst min)                                   |         8 |         9 |         7 |         7
+village: copies (max)                                              |         2 |         4 |         4 |         4
+village: busy share mean %                                         |        25 |        24 |        16 |        27
+village: busiest copy, mean % in step                              |        25 |        26 |        18 |        30
+config: copies (max)                                               |         1 |         2 |         3 |         3
+config: busy share mean %                                          |         2 |         9 |        10 |         4
+config: busiest copy, mean % in step                               |         2 |        10 |        12 |        10
+command: copies (max)                                              |         1 |         1 |         2 |         3
+command: busy share mean %                                         |         0 |         0 |        10 |        13
+command: busiest copy, mean % in step                              |         0 |         0 |        25 |        22
+pvp: copies (max)                                                  |         1 |         1 |         1 |         1
+pvp: busy share mean %                                             |         0 |         0 |         0 |         2
+pvp: busiest copy, mean % in step                                  |         0 |         0 |         0 |         2
+village: CPU cores used (step mean)                                |      0.39 |      0.82 |      1.28 |      1.76
+config: CPU cores used (step mean)                                 |      0.07 |      0.17 |      0.28 |      0.33
+command: CPU cores used (step mean)                                |      0.06 |      0.20 |      0.44 |      0.81
+pvp: CPU cores used (step mean)                                    |      0.00 |      0.01 |      0.01 |      0.02
+village: CPU of limit, busiest copy-minute %                       |       101 |        88 |        80 |       103
+config: CPU of limit, busiest copy-minute %                        |        33 |        39 |        67 |        52
+command: CPU of limit, busiest copy-minute %                       |        21 |        57 |        70 |        73
+pvp: CPU of limit, busiest copy-minute %                           |         3 |         4 |         7 |        12
+village: memory of limit, max %                                    |        28 |        28 |        29 |        30
+config: memory of limit, max %                                     |        17 |        19 |        19 |        19
+command: memory of limit, max %                                    |        17 |        17 |        17 |        17
+pvp: memory of limit, max %                                        |        15 |        16 |        16 |        17
+container restarts (all pods)                                      |         0 |         0 |         0 |         0
+system pods CPU cores (step mean)                                  |      0.18 |      0.26 |      0.27 |      0.27
+other default-ns containers CPU cores                              |         - |         - |         - |         -
+nodes with data (max)                                              |         4 |         6 |         6 |         6
+node CPU of allocatable, mean over nodes %                         |        18 |        22 |        24 |        32
+node CPU of allocatable, busiest node-minute %                     |        57 |        61 |        71 |        71
+node memory of allocatable, max %                                  |        12 |        12 |        12 |        13
+nodes received MB/s (sum, mean)                                    |       7.1 |      14.5 |      14.2 |      18.7
+cmpe48a-redis VM CPU % mean                                        |         5 |         6 |         9 |        12
+cmpe48a-redis VM CPU % worst min                                   |         6 |         9 |        13 |        16
+cmpe48a-locust VM CPU % mean                                       |         5 |        10 |        16 |        22
+cmpe48a-locust VM CPU % worst min                                  |         9 |        16 |        27 |        32
+locust VM received MB/s (mean)                                     |       5.7 |      11.4 |      17.2 |      20.9
+redis VM sent MB/s (mean)                                          |       4.4 |       9.0 |      14.2 |      18.6
+redis VM load 1 min (max)                                          |      0.10 |      0.12 |      0.20 |      0.19
+redis commands/s (mean)                                            |       153 |       337 |       711 |      1134
+redis commands/s (worst min)                                       |       218 |       426 |       851 |      1377
+redis main CPU cores (mean)                                        |      0.03 |      0.05 |      0.07 |      0.10
+redis main CPU cores (worst min)                                   |      0.04 |      0.07 |      0.12 |      0.15
+redis child-process CPU (max)                                      |      0.01 |      0.01 |      0.02 |      0.03
+redis memory used MB (max)                                         |        81 |        82 |        83 |        84
+redis clients connected (max)                                      |        16 |        26 |        44 |        48
+redis new connections/s (mean)                                     |       0.1 |       0.0 |       0.1 |       0.0
+redis blocked clients (max)                                        |         0 |         0 |         0 |         0
+redis rejected connections                                         |         0 |         0 |         0 |         0
+redis evicted keys                                                 |         0 |         0 |         0 |         0
+redis expired keys                                                 |         0 |         0 |         0 |         0
+redis latest fork us (max)                                         |      4274 |      3992 |      3811 |      3538
+redis keys (max)                                                   |      4009 |      4020 |      4032 |      4059
+redis misses/s (mean)                                              |       0.0 |       0.0 |       0.0 |       0.0
+redis VM disk write KB/s (max)                                     |       898 |      1582 |      2940 |      4352
+server mean ms command/command_response (worst 30 s)               |        12 |        13 |        18 |        19
+server mean ms command/unknown (worst 30 s)                        |         - |         - |         - |         -
+server mean ms config/get_game_config_response (worst 30 s)        |        96 |       206 |       267 |       157
+server mean ms pvp/pvp_begin (worst 30 s)                          |         2 |         2 |         2 |         2
+server mean ms pvp/pvp_end (worst 30 s)                            |        11 |        17 |        14 |        16
+server mean ms pvp/pvp_lookup (worst 30 s)                         |         7 |         7 |         9 |         8
+server mean ms pvp/unknown (worst 30 s)                            |         - |         - |         - |         -
+server mean ms village/get_player_info_response (worst 30 s)       |       548 |       429 |       349 |       376
+server mean ms village/login (worst 30 s)                          |       334 |       346 |       319 |       390
+server mean ms village/pvp_ranking (worst 30 s)                    |       794 |      1066 |       575 |       877
+server mean ms village/ruffle (worst 30 s)                         |       631 |       552 |       475 |       604
+redis wait per request ms command/command_response (worst)         |         9 |         9 |        13 |        13
+redis wait per request ms pvp/pvp_begin (worst)                    |         1 |         2 |         1 |         1
+redis wait per request ms pvp/pvp_end (worst)                      |         6 |         6 |         6 |         8
+redis wait per request ms pvp/pvp_lookup (worst)                   |         5 |         5 |         5 |         5
+redis wait per request ms village/get_player_info_response (worst) |       454 |       345 |       277 |       301
+redis wait per request ms village/login (worst)                    |       394 |       359 |       310 |       422
+redis wait per request ms village/pvp_ranking (worst)              |       511 |       568 |       298 |       472
+redis wait per request ms village/ruffle (worst)                   |       480 |       407 |       350 |       449
+game answered 405 command/unknown (count)                          |         0 |         0 |         0 |         0
+game answered 400 config/get_game_config_response (count)          |         0 |         0 |         0 |         0
+game answered 405 pvp/unknown (count)                              |         0 |         0 |         0 |         0
+game answered 302 village/login (count)                            |       337 |       794 |      1183 |      1818
+transactions attack_end committed /s (mean)                        |      0.11 |      0.30 |      0.63 |      1.11
+transactions command committed /s (mean)                           |     11.06 |     35.17 |     72.60 |    118.54
+transactions command unchanged /s (mean)                           |      0.09 |      0.26 |      0.51 |      0.68
+transactions load_village committed /s (mean)                      |      1.13 |      2.36 |      3.95 |      5.28
+transactions load_village unchanged /s (mean)                      |         - |         - |         - |      0.21
+transactions login committed /s (mean)                             |         - |      0.03 |      0.15 |      0.55
+transactions login unchanged /s (mean)                             |      1.11 |      2.62 |      3.79 |      5.25
+config versions live (max)                                         |         1 |         1 |         1 |         1
+config epoch changed in step                                       |         0 |         0 |         0 |         0
+redis ops/s from game (mean)                                       |        46 |       136 |       269 |       432
+cloud run error-reports 2xx req/s (mean)                           |      1.67 |      2.67 |      4.00 |      4.74
+cloud run error-reports p95 ms (worst)                             |        86 |        83 |        66 |        75
+cloud run error-reports instances active (max)                     |         3 |         3 |         3 |         3
+cloud run error-reports instances idle (max)                       |         3 |         3 |         3 |         3

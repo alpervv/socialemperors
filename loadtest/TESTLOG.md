@@ -412,6 +412,28 @@ node-hour and with more failed requests in the first wait for a node; B on e2 is
 requests in that wait. Not changed: the live system, `base` and the Terraform default stay on e2-standard-2. The report
 gives test 7 as this trade-off.
 
+## Monitoring review of the runs on our project (2026-12-06, after test 7)
+
+- What: after the runs we read Cloud Monitoring, Managed Prometheus and Cloud Logging for every run on our project
+  (the first try, test 6 and test 7), for every component, not only what Locust saw. No new runs. Data, scripts,
+  table and dashboard screenshots: `monitoring/` (its README has the details).
+- Result: only the game copies' CPU came near 100 %, and in any one step only one group (village; command in setup A
+  of test 6). Outside the game copies nothing passed 73 % in any minute: the busiest node 73 % of its CPU, game memory
+  30 % of its limit, node memory 15 %, Redis 16 % of its one core, the Locust VM 42 % (59 % in the first try's
+  collapse), the error-report function 27 %. No container restarted. The load balancer's failure counts per reason
+  match Locust's.
+- Addition to test 7: T's run 1 failed 2,499 requests; 2,329 came in the 8 per second step (village, in the first wait,
+  as above). 164 of the 170 at 12 and 16 per second were in the config group: its only copy failed its health check
+  and answered nothing, not even for its metrics, from 14:47 to about 14:51, while it used almost no CPU (its busiest
+  minute in the run was 48 % of its limit). The load balancer answered 161 × 503 "no ready copy" and 3 × 504 until a
+  second config copy started. Not a CPU limit; the cause is not known. The gunicorn change (`ba1063f`) was in place.
+- First try (`results/20261201-092504-c500-w1-m3`): from 09:51 to 09:55 the load balancer found no ready village copy
+  for about 54,500 requests (503), after about 2,000 had timed out (504). From 09:54, while the load still ran, the
+  copies used almost no CPU but kept failing their health checks, and from 09:53 to 09:58 none of them answered for its
+  metrics. So they were out of the load balancer, and their threads were waiting, not working. The dashboard showed
+  one copy with half of its threads busy in that time only because it repeats the last value it read.
+- Locust does not fetch the game files: the game-files bucket had no requests on the test days, so it was not tested.
+
 ## Open
 
 - Run the two missing runs (second run of setups 1 and 2).
@@ -425,3 +447,7 @@ gives test 7 as this trade-off.
 - The first wait for a node on T2D: copies cross the HPA's 60 % later, so the wait comes with more load and more
   failed requests (test 7). Not tested on its own.
 - Check the T2D price on the bill for 6 December (the list price is used so far).
+- Why the only config copy in T's run 1 (test 7) stopped answering for about four minutes at almost no CPU, with the
+  gunicorn change in place (monitoring review).
+- A copy that hangs leaves the load balancer but is not restarted: the liveness probe checks only the TCP port. A
+  liveness check on `/healthz`, with more patience than the readiness check, could restart it.

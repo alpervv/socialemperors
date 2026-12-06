@@ -17,3 +17,5 @@ Include/
 Lib/
 Scripts/
 pyvenv.cfg
+# extracted copy of loadtest/monitoring/data.tar.gz
+loadtest/monitoring/data/
