@@ -501,6 +501,30 @@ stays the same, one step lower: do 4 copies serve twice the logins of 2?
 | Actions every 15 s | With 4,000 playing the command group needs about 1.7 CPU and has 1.5: its p95 goes over 300 ms and requests fail, as with 0.25 CPU in tests 5 and 6 | Command stays within its target with 4,000 playing |
 | Actions every 15 s, 6 copies | The command group grows past 3 copies and stays within its target with 4,000 playing | It still misses with more than 3 copies ready |
 
+## 9b. Why a copy hangs at no CPU: seen after a run, and one run to test a fix (written before it, 2026-12-06)
+
+- Seen after the "actions every 15 s" run of test 9 (`results/20261206-213900-p250-village-c1000-m4`, files in
+  `after-the-run/`): the load ended at 21:54, and all three command copies stayed "not ready" for another five and a
+  half minutes while they used 0.001 CPU. This is the hang of the first try and of test 7 (config copy), and this time
+  we looked inside a copy while it hung:
+  - its server process held 1,006 open connections (about 1,060 established and 815 that the other side had already
+    closed, for the three copies' addresses), and its threads were idle;
+  - gunicorn takes no new connection once a process holds `worker_connections` of them, and the default is 1,000
+    (`can_accept = nr_conns < worker_connections` in its gthread worker). So the copy also takes no health check;
+  - we keep idle connections for 620 seconds (`keepalive`, longer than the load balancer's 600). At 21:59:30 the open
+    connections fell from 1,026 to 592 and then to 26, and the copy was ready again: about 7 to 10 minutes after the
+    overload began.
+- So our explanation: under overload the load balancer opens ever more connections to a copy; at 1,000 the copy stops
+  taking connections, health checks included; it stays out until the idle connections time out. Not a CPU limit.
+- The fix we test: `--worker-connections 10000`, set through the environment (`GUNICORN_CMD_ARGS`), so the image and
+  the game code stay the same. Setup `p250-village-c1000-m4-conn`, load and mix as in the "actions every 15 s" run,
+  which overloads the command group on purpose. One run.
+
+| | What we expect | We are wrong if |
+|---|---|---|
+| During the overload | The command group still misses its target with 4,000 playing (it still has too little CPU), but its copies keep passing their health checks more of the time, and fewer requests fail than 72 % | As many requests fail as before, and the copies are "not ready" as long as before |
+| After the load ends | All command copies are ready within one minute | They stay "not ready" for minutes again |
+
 ## Open
 
 - Run the two missing runs (second run of setups 1 and 2).

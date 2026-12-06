@@ -1,0 +1,36 @@
+Sun Dec  6 09:56:34 PM UTC 2026
+game-command-595fddf8b8-d59qc   0/1   Running   0     10m
+game-command-595fddf8b8-dfn2q   0/1   Running   0     21m
+game-command-595fddf8b8-v5fvh   0/1   Running   0     13m
+game-config-5d45658df4-2qnqv    1/1   Running   0     21m
+game-config-5d45658df4-7xzc4    1/1   Running   0     6m46s
+game-config-5d45658df4-rlvcq    1/1   Running   0     14m
+game-pvp-5f7fddc45d-lvrv5       1/1   Running   0     21m
+game-village-6584bb9948-8cckq   1/1   Running   0     21m
+game-village-6584bb9948-9sc9t   1/1   Running   0     11m
+game-village-6584bb9948-lk75q   1/1   Running   0     16m
+game-village-6584bb9948-rczw8   1/1   Running   0     14m
+game-command-595fddf8b8-d59qc   1m    87Mi    
+game-command-595fddf8b8-dfn2q   1m    87Mi    
+game-command-595fddf8b8-v5fvh   1m    88Mi    
+game-config-5d45658df4-2qnqv    6m    95Mi    
+game-config-5d45658df4-7xzc4    3m    87Mi    
+game-config-5d45658df4-rlvcq    7m    90Mi    
+game-pvp-5f7fddc45d-lvrv5       3m    86Mi    
+game-village-6584bb9948-8cckq   4m    148Mi   
+game-village-6584bb9948-9sc9t   2m    146Mi   
+game-village-6584bb9948-lk75q   3m    142Mi   
+game-village-6584bb9948-rczw8   5m    141Mi   
+5
+State:	S (sleeping)
+Threads:	5
+      3 do_epoll_wait
+      2 futex_wait_queue
+1028
+1006
+Max open files            1048576              1048576              files     
+sockets: used 1892
+TCP: inuse 1892 orphan 8 tw 0 alloc 2622 mem 1116
+UDP: inuse 0 mem 0
+{'/dev/null': 1, 'pipe': 6, '/tmp/metrics/gauge_livesum_7.db': 2, '/tmp/metrics/gauge_livemin_7.db': 2, '/tmp/metrics/gauge_livemax_7.db': 2, 'socket': 1006, '/dev/shm/wgunicorn-cu7ufgp2 (deleted)': 1, 'anon_inode': 2, '/tmp/metrics/summary_7.db': 2, '/tmp/metrics/counter_7.db': 2}
+{('LISTEN', '2382'): 1, ('LISTEN', '1F90'): 1, ('ESTABLISHED', '1F90'): 1064, ('CLOSE_WAIT', '1F90'): 815, ('ESTABLISHED', '906C'): 1, ('LAST_ACK', '1F90'): 8, ('ESTABLISHED', '905E'): 1, ('ESTABLISHED', '2382'): 1, ('ESTABLISHED', 'B9F0'): 1, ('ESTABLISHED', '9064'): 1}
