@@ -461,6 +461,17 @@ gives test 7 as this trade-off.
 | The next limit | At 24 per second the config group gives up before the village group does: one login needs 51 ms of config CPU, so 24 per second need 1.2 CPU, and the config group starts with one copy of 0.5 CPU and its new copies wait for nodes | At 24 per second config stays within its target (1,000 ms) and has no errors |
 | Redis | Stays far from its limit (under 0.5 of a core) | Redis uses more than 0.8 of a core |
 
+Change of plan, written before the replacement run (2026-12-06, 22:00 UTC): the run with 8 copies could not start.
+The cluster refused to add nodes ("quota exceeded"): the project may use 8 external IP addresses in the region, and
+six nodes, the Redis VM and the Locust VM use all of them. So more than six nodes are not possible on this account,
+whatever `node_max` says. Instead we halve: `p250-village-c1000-n2` (2 copies from the start), same load. The question
+stays the same, one step lower: do 4 copies serve twice the logins of 2?
+
+| | What we expect | We are wrong if |
+|---|---|---|
+| 2 copies | Serve about half of what 4 copies served at their best step (10.3 per second): 4.5 to 6 | They serve more than 7 or fewer than 4 logins per second at their best step |
+
+
 ## 9. Other players: more attacks, more actions: written down before the runs (2026-12-06)
 
 - Question: the shares of what a player does are our assumption (attack in 1 % of the turns, a push of actions every

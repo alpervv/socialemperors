@@ -56,7 +56,8 @@ Tests 8 and 9 use three more setups, all built on `p250-village-c1000-m4`:
 | | What it changes |
 |---|---|
 | `p250-village-c1000-n4` | the village group has 4 copies from the start and never more or fewer |
-| `p250-village-c1000-n8` | the same with 8 copies; needs `node_max = 10` |
+| `p250-village-c1000-n8` | the same with 8 copies; needs more than six nodes, which our account does not allow |
+| `p250-village-c1000-n2` | the same with 2 copies |
 | `p250-village-c1000-m4-cm6` | the command group may grow to 6 copies instead of 3 |
 
 The two `-n` setups are for measuring only: copies that are always there are against our rule.
