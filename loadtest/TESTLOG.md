@@ -307,6 +307,111 @@ latency and the node-minutes can.
 Decision: B (`p250-village-c1000-m4`: PvP 0.25, command 0.5, village 1 CPU x 4) is the best setup we measured and the
 one we recommend. `base` is not changed until the team decides.
 
+## 7. Faster nodes, and where B stops keeping pace: written down before the runs (2026-12-06)
+
+- Question: B, the best setup of test 6, misses the village targets while players log in at 10 to 12 per second, with
+  all four village copies at their CPU limit. If only the node type changes, from e2-standard-2 to t2d-standard-2, do
+  the village pages get faster? And at which login rate does B stop keeping pace, on each node type?
+- Setup: B (`p250-village-c1000-m4`) on both. E = nodes e2-standard-2 (the control; today's two nodes have Intel
+  Broadwell CPUs). T = nodes t2d-standard-2 (AMD EPYC Milan, a whole core for every vCPU). Both have 2 vCPU and 8 GB,
+  and GKE leaves the same CPU for pods on both, so the copies fit onto the nodes in the same way: only the speed of a
+  vCPU changes. Only the node pool `game` changes (`node_machine_type` in Terraform); Redis and the Locust VM stay
+  e2-standard-2. Same project, image (`sha256:88d7bebe…`) and HPA settings as in test 6.
+- Load: `--login-rates 4,8,12,16 --step-seconds 300 --settle 10`, 4,000 players, `VILLAGES=varied`. Players log in for
+  100 seconds per step (400, 1,200, 2,400 and 4,000 players at the end of the steps), then everybody plays. 20 minutes
+  under load per run. 16 per second is new: nothing above 12 was tried before. The load is not the one of test 6, so E
+  is compared with T only, not with the runs of test 6.
+- Order: E T T E. Before the switch the game is taken down until two nodes are left; then Terraform changes the node
+  type and GKE replaces the nodes one by one. Recorded per run as in test 6 (`usage.csv`, `events.txt`), and also the
+  machine type and CPU of every node at the start and the end of the run (`cpu_platform.txt`).
+- Not controlled: the number of nodes at the start (two or three), as in test 6.
+- Scored by `loadtest/score.py`, as in test 6. Two runs per setup give no confidence interval, so a measure counts as
+  better on T only if both T runs are better than both E runs; otherwise we write "no difference shown".
+
+What we expect, and what would prove us wrong:
+
+| | What we expect | We are wrong if |
+|---|---|---|
+| Village at 12 per second | Own village p95 in the login part is lower on T than on E, in both runs | Either T run's own village p95 at 12 per second is not below both E runs |
+| Logins at 16 per second | E serves fewer than 95 % of the logins asked for (below 15.2 per second); T serves more than E, in both runs | E serves 95 % or more, or a T run serves no more than both E runs |
+| Wait for a node | A village copy that needs a new node is ready about two minutes after it is asked for, on both: T's mean wait within 30 s of E's | T's mean wait differs from E's by more than 30 s |
+| Scale-up misses at 4 per second | Both have them in the login part at 4 per second: a faster node does not take away the wait | A run of T has no miss in the login part at 4 per second |
+| Node-minutes | T uses no more node-minutes than E (village copies are added later or not at all) | Both T runs use more node-minutes than both E runs |
+
+## 7. Results (2026-12-06)
+
+- Data: `results/20261206-135020-p250-village-c1000-m4` (E, run 1), `…-143547-p250-village-c1000-m4` (T, run 1),
+  `…-151402-p250-village-c1000-m4` (T, run 2), `…-155902-p250-village-c1000-m4` (E, run 2). Each has
+  `cpu_platform.txt`: every e2 node was an Intel Broadwell, every T2D node an AMD Milan. All four: 4,000 players,
+  about 107,000 to 111,000 requests, "the commands were refused" 0, no CPU warning of Locust. All four had three
+  nodes when the load began and reached six. (The "start" list in `cpu_platform.txt` is taken before the game is
+  deployed; in T's run 2 it still shows the six nodes left from run 1.)
+- The series script wrote "end of run 2" for run 4 into its own log (a variable used twice); the data is not affected.
+- Price per node-hour, from Google's billing catalog (list prices for europe-west1, read on 2026-12-06): e2-standard-2
+  $0.0737 (2 vCPU × $0.02399 + 8 GB × $0.00322, the same as on our bill), t2d-standard-2 $0.0929 (2 × $0.03025 +
+  8 × $0.00406): 26 % more. Our bill does not show 6 December yet.
+
+| Nodes | Run | Own village p95, 12/s | Own village p95, 16/s | Logins per s served at 16/s | Failed requests | Village copies ready at 12/s | Node-minutes |
+|---|---|--:|--:|--:|--:|--:|--:|
+| E, e2-standard-2 | 1 | 23,000 ms | 28,000 ms | 9.1 | 301 of 106,929 | 3 of 4 | 98 |
+| T, t2d-standard-2 | 1 | 390 ms | 1,000 ms | 15.8 | 2,499 of 111,044 | 3 of 4 | 92 |
+| T, t2d-standard-2 | 2 | 1,100 ms | 430 ms | 15.9 | 787 of 109,518 | 2 of 4 | 89 |
+| E, e2-standard-2 | 2 | 2,600 ms | 30,000 ms | 8.7 | 514 of 107,510 | 4 of 4 | 104 |
+
+"Village copies ready at 12/s": ready while players logged in at 12 per second; the others waited for a node. 30,000
+ms is the load balancer's limit.
+
+What the expectations became:
+
+- **Village at 12 per second: right.** T 390 and 1,100 ms, E 23,000 and 2,600 ms: both T runs below both E runs. T
+  did it with fewer copies ready (3 and 2) than E's run 2, which had all four.
+- **Logins at 16 per second: right.** E served 9.1 and 8.7 (below 15.2), T 15.8 and 15.9. With 16 per second T's own
+  village p95 was 1,000 and 430 ms; run 2 of T met every target in that step, run 1 missed by a little (visits 450 ms,
+  opponent village 580 ms, against 300). On E the village pages reached the load balancer's 30-second limit and
+  298 and 497 requests failed in its login part.
+- **Wait for a node: right.** From a village copy asked for to healthy, when it needed a new node: E 112 to 121 s
+  (mean 115), T 97 to 109 s (mean 105). About two minutes on both; T's 10 s shorter is within the 30 s we set.
+- **Scale-up misses at 4 per second: wrong as written.** Three of the four runs (E's run 1 and both T runs) had no
+  miss in the login part at 4 per second; only E's run 2 did (own village 5,000 ms). In this load 4 per second is the
+  first step, with 400 players. The misses came one step later instead: all four runs had scale-up misses in the
+  login part at 8 per second (own village 15,000, 22,000, 8,600 and 21,000 ms; 5.7, 2.9, 5.4 and 5.3 of 8 logins per
+  second served), so the point behind the expectation held there: a faster node did not take away the wait.
+- **Node-minutes: right.** T 92 and 89, E 98 and 104: T used fewer in both runs, about 10 % fewer.
+
+What we did not expect:
+
+- On e2 all four village copies failed their health check during the 16 per second step, in both runs. On T2D no
+  village copy failed it at 12 or 16 per second; the three failures on T2D came in the 8 per second step, while the
+  only copy (run 1) or two copies (run 2) waited for the next one.
+- On T2D one village copy held 4 per second on its own: the second copy was asked for only in the 8 per second step
+  (14:41:42 and 15:19:55), while on e2 it was asked for during the 4 per second step. So on T2D the first wait came
+  one step later, with more load on the only copy: T's run 1 failed 2,328 requests in the login part of that step, nearly all of them
+  503 from the load balancer.
+- Failed requests were worse on T, in both runs: 2,499 and 787 against 301 and 514. Nearly all of T's came in the
+  8 per second step (2,329 and 749; E: 0 and 4), while the first new copy waited for its node; E's came at 16 per
+  second (300 and 508), where it could not keep pace. In the same wait E's copies were slow (own village 15,000 and
+  21,000 ms) but answered. The event times fit one explanation, not tested on its own: a faster core spends less CPU
+  on a login, so a copy stays under the HPA's 60 % longer, and the next copy is asked for when there is more load to
+  carry through the wait.
+- On e2 this load was much harder than test 6's: run 1 served only 7.7 of 12 logins per second at 12, where both B
+  runs of test 6 kept pace at 11.9. Here the steps rise by 4 logins per second instead of 2, and in run 1 the fourth
+  copy was still waiting for its node at 12 per second. With all four copies ready (run 2), e2 kept pace at 12 but
+  not at 16.
+
+Finding: with the same setup B and only the node type changed, t2d-standard-2 nodes kept pace with 16 logins per
+second (15.8 and 15.9 served), with every target met in one run and village pages up to 580 ms (against 300) in the
+other, while e2-standard-2 nodes served
+8.7 and 9.1 with pages at the load balancer's 30-second limit. At 12 per second T2D with two or three village copies
+ready did better than e2 with four. T2D used about 10 % fewer node-minutes. It did not shorten the wait for a new node
+(about two minutes on both), and on both node types the worst misses came in that wait, at 8 per second; on T2D that
+wait also had far more failed requests. A T2D node costs 26 % more per hour: with 10 % fewer node-minutes a run cost
+about $0.14 in nodes on T against $0.12 to $0.13 on E, and at rest, with the same nodes, T2D costs the full 26 % more.
+
+Decision: no node type is better on every count. B on T2D handles the most load we measured, at 26 % more per
+node-hour and with more failed requests in the first wait for a node; B on e2 is cheaper at rest and failed fewer
+requests in that wait. Not changed: the live system, `base` and the Terraform default stay on e2-standard-2. The report
+gives test 7 as this trade-off.
+
 ## Open
 
 - Run the two missing runs (second run of setups 1 and 2).
@@ -316,4 +421,7 @@ one we recommend. `base` is not changed until the team decides.
   node takes.
 - Take away the wait for a node without copies that are always there (room on the nodes that are there).
 - What happens when logins come at once: accept it as a limit, or protect the copies.
-- Nothing above 4,000 players or 12 logins per second was tried.
+- Nothing above 4,000 players or 16 logins per second was tried; B on T2D still kept pace at 16 (test 7).
+- The first wait for a node on T2D: copies cross the HPA's 60 % later, so the wait comes with more load and more
+  failed requests (test 7). Not tested on its own.
+- Check the T2D price on the bill for 6 December (the list price is used so far).

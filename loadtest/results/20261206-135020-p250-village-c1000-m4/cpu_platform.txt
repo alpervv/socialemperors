@@ -1,0 +1,10 @@
+# start
+gke-cmpe48a-game-5c2ee367-dh7d	e2-standard-2	Intel Broadwell	2026-12-05T09:19:15.269-08:00
+gke-cmpe48a-game-5c2ee367-f4rq	e2-standard-2	Intel Broadwell	2026-12-05T07:12:22.457-08:00
+# end
+gke-cmpe48a-game-5c2ee367-2cvp	e2-standard-2	Intel Broadwell	2026-12-06T05:56:10.726-08:00
+gke-cmpe48a-game-5c2ee367-bx68	e2-standard-2	Intel Broadwell	2026-12-06T06:01:10.840-08:00
+gke-cmpe48a-game-5c2ee367-cdb2	e2-standard-2	Intel Broadwell	2026-12-06T05:47:07.795-08:00
+gke-cmpe48a-game-5c2ee367-dh7d	e2-standard-2	Intel Broadwell	2026-12-05T09:19:15.269-08:00
+gke-cmpe48a-game-5c2ee367-f4rq	e2-standard-2	Intel Broadwell	2026-12-05T07:12:22.457-08:00
+gke-cmpe48a-game-5c2ee367-q2hn	e2-standard-2	Intel Broadwell	2026-12-06T05:51:04.173-08:00

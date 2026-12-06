@@ -1,0 +1,370 @@
+TIME                   REASON                                   OBJECT                           MESSAGE
+<nil>                  Starting                                 gke-cmpe48a-game-5c2ee367-bphz   <none>
+<nil>                  Starting                                 gke-cmpe48a-game-5c2ee367-2qqf   <none>
+<nil>                  Starting                                 gke-cmpe48a-game-5c2ee367-hw28   <none>
+<nil>                  Starting                                 gke-cmpe48a-game-5c2ee367-gxf9   <none>
+<nil>                  Starting                                 gke-cmpe48a-game-5c2ee367-vk8f   <none>
+<nil>                  Starting                                 gke-cmpe48a-game-5c2ee367-fqmx   <none>
+<nil>                  Starting                                 gke-cmpe48a-game-5c2ee367-nxwt   <none>
+2026-12-06T14:34:37Z   Created                                  game-village-57f46c57-4bhr8      Container created
+2026-12-06T14:34:37Z   Pulled                                   game-village-57f46c57-4bhr8      Successfully pulled image "europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db" in 7.085s (24.094s including waiting). Image size: 61638925 bytes.
+2026-12-06T14:34:38Z   Unhealthy                                game-village-57f46c57-4bhr8      Startup probe failed: Get "http://10.20.2.2:8080/healthz": dial tcp 10.20.2.2:8080: connect: connection refused
+2026-12-06T14:34:38Z   Started                                  game-village-57f46c57-4bhr8      Container started
+2026-12-06T14:34:40Z   LoadBalancerNegWithoutHealthCheck        game-village-57f46c57-4bhr8      Pod is in NEG "Key{\"cmpe48a-village\", zone: \"europe-west1-b\"}". NEG is not attached to any BackendService with health checking. Marking condition "cloud.google.com/load-balancer-neg-ready" to True.
+2026-12-06T14:34:51Z   FailedGetResourceMetric                  game-village                     did not receive metrics for targeted pods (pods might be unready)
+2026-12-06T14:34:52Z   Scheduled                                seed-players-8nvft               Successfully assigned default/seed-players-8nvft to gke-cmpe48a-game-5c2ee367-wpjn
+2026-12-06T14:34:52Z   Pulled                                   seed-players-8nvft               Container image "europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db" already present on machine and can be accessed by the pod
+2026-12-06T14:34:52Z   Created                                  seed-players-8nvft               Container created
+2026-12-06T14:34:52Z   Started                                  seed-players-8nvft               Container started
+2026-12-06T14:34:52Z   SuccessfulCreate                         seed-players                     Created pod: seed-players-8nvft
+2026-12-06T14:34:58Z   NodeRegistrationCheckerDidNotRunChecks   gke-cmpe48a-game-5c2ee367-bx68   Sun Dec  6 14:34:58 UTC 2026 - **     Node ready and registered. **
+2026-12-06T14:35:06Z   FailedGetResourceMetric                  game-village                     No recommendation
+2026-12-06T14:35:44Z   Completed                                seed-players                     Job completed
+2026-12-06T14:38:35Z   NodeRegistrationCheckerDidNotRunChecks   gke-cmpe48a-game-5c2ee367-f4rq   Sun Dec  6 14:38:34 UTC 2026 - **     Node ready and registered. **
+2026-12-06T14:40:50Z   NodeRegistrationCheckerDidNotRunChecks   gke-cmpe48a-game-5c2ee367-wpjn   Sun Dec  6 14:40:49 UTC 2026 - **     Node ready and registered. **
+2026-12-06T14:41:42Z   ScalingReplicaSet                        game-village                     Scaled up replica set game-village-57f46c57 from 1 to 2
+2026-12-06T14:41:42Z   SuccessfulRescale                        game-village                     New size: 2; reason: cpu resource utilization (percentage of request) above target
+2026-12-06T14:41:42Z   SuccessfulCreate                         game-village-57f46c57            Created pod: game-village-57f46c57-jxhx6
+2026-12-06T14:41:42Z   FailedScheduling                         game-village-57f46c57-jxhx6      0/3 nodes are available: 3 Insufficient cpu. no new claims to deallocate, preemption: 0/3 nodes are available: 3 No preemption victims found for incoming pod.
+2026-12-06T14:41:43Z   LoadBalancerNegNotReady                  game-village-57f46c57-jxhx6      Waiting for pod to become healthy in at least one of the NEG(s): [cmpe48a-village]
+2026-12-06T14:41:44Z   TriggeredScaleUp                         game-village-57f46c57-jxhx6      Pod triggered scale-up: [{https://www.googleapis.com/compute/v1/projects/cmpe48a-term-12010/zones/europe-west1-b/instanceGroups/gke-cmpe48a-game-5c2ee367-grp 3->4 (max: 6)}]
+2026-12-06T14:42:36Z   Starting                                 gke-cmpe48a-game-5c2ee367-nxwt   Starting kubelet.
+2026-12-06T14:42:36Z   InvalidDiskCapacity                      gke-cmpe48a-game-5c2ee367-nxwt   invalid capacity 0 on image filesystem
+2026-12-06T14:42:37Z   DockerStart                              gke-cmpe48a-game-5c2ee367-nxwt   Starting docker.service...
+2026-12-06T14:42:37Z   ContainerdStart                          gke-cmpe48a-game-5c2ee367-nxwt   Starting containerd.service...
+2026-12-06T14:42:37Z   KubeletStart                             gke-cmpe48a-game-5c2ee367-nxwt   Started kubelet.service.
+2026-12-06T14:42:37Z   NodeRegistrationCheckerStart             gke-cmpe48a-game-5c2ee367-nxwt   Sun Dec  6 14:42:23 UTC 2026 - ** Starting Node Registration Checker **
+2026-12-06T14:42:37Z   NodeAllocatableEnforced                  gke-cmpe48a-game-5c2ee367-nxwt   Updated Node Allocatable limit across pods
+2026-12-06T14:42:37Z   NodeHasSufficientPID                     gke-cmpe48a-game-5c2ee367-nxwt   Node gke-cmpe48a-game-5c2ee367-nxwt status is now: NodeHasSufficientPID
+2026-12-06T14:42:37Z   NodeHasNoDiskPressure                    gke-cmpe48a-game-5c2ee367-nxwt   Node gke-cmpe48a-game-5c2ee367-nxwt status is now: NodeHasNoDiskPressure
+2026-12-06T14:42:37Z   NodeHasSufficientMemory                  gke-cmpe48a-game-5c2ee367-nxwt   Node gke-cmpe48a-game-5c2ee367-nxwt status is now: NodeHasSufficientMemory
+2026-12-06T14:42:38Z   Synced                                   gke-cmpe48a-game-5c2ee367-nxwt   Node synced successfully
+2026-12-06T14:42:38Z   KubeletConfigDriftDetected               gke-cmpe48a-game-5c2ee367-nxwt   {"changes":[{"file":"/home/kubernetes/kubelet-config.yaml","status":"Modified","managed":{"containerRuntimeEndpoint":"unix:///run/containerd/containerd.sock","registryBurst":20,"registryPullQPS":10}}]}
+2026-12-06T14:42:39Z   RegisteredNode                           gke-cmpe48a-game-5c2ee367-nxwt   Node gke-cmpe48a-game-5c2ee367-nxwt event: Registered Node gke-cmpe48a-game-5c2ee367-nxwt in Controller
+2026-12-06T14:42:39Z   FailedScheduling                         game-village-57f46c57-jxhx6      0/4 nodes are available: 1 node(s) had untolerated taint(s), 3 Insufficient cpu. no new claims to deallocate, preemption: 0/4 nodes are available: 1 Preemption is not helpful for scheduling, 3 No preemption victims found for incoming pod.
+2026-12-06T14:42:42Z   Scheduled                                game-village-57f46c57-jxhx6      Successfully assigned default/game-village-57f46c57-jxhx6 to gke-cmpe48a-game-5c2ee367-nxwt
+2026-12-06T14:42:42Z   NodeReady                                gke-cmpe48a-game-5c2ee367-nxwt   Node gke-cmpe48a-game-5c2ee367-nxwt status is now: NodeReady
+2026-12-06T14:42:44Z   TaintManagerEviction                     game-village-57f46c57-jxhx6      Cancelling deletion of Pod default/game-village-57f46c57-jxhx6
+2026-12-06T14:42:47Z   Pulling                                  game-village-57f46c57-jxhx6      Pulling image "europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db"
+2026-12-06T14:43:12Z   Pulled                                   game-village-57f46c57-jxhx6      Successfully pulled image "europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db" in 12.085s (25.427s including waiting). Image size: 61638925 bytes.
+2026-12-06T14:43:13Z   Started                                  game-village-57f46c57-jxhx6      Container started
+2026-12-06T14:43:13Z   Created                                  game-village-57f46c57-jxhx6      Container created
+2026-12-06T14:43:19Z   LoadBalancerNegReady                     game-village-57f46c57-jxhx6      Pod has become Healthy in NEG "Key{\"cmpe48a-village\", zone: \"europe-west1-b\"}" attached to BackendService "Key{\"cmpe48a-village\"}". Marking condition "cloud.google.com/load-balancer-neg-ready" to True.
+2026-12-06T14:43:35Z   Unhealthy                                game-village-57f46c57-4bhr8      Readiness probe failed: Get "http://10.20.2.2:8080/healthz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026-12-06T14:43:42Z   FailedScheduling                         game-village-57f46c57-sdtr7      0/4 nodes are available: 4 Insufficient cpu. no new claims to deallocate, preemption: 0/4 nodes are available: 4 No preemption victims found for incoming pod.
+2026-12-06T14:43:42Z   SuccessfulRescale                        game-village                     New size: 3; reason: cpu resource utilization (percentage of request) above target
+2026-12-06T14:43:42Z   ScalingReplicaSet                        game-village                     Scaled up replica set game-village-57f46c57 from 2 to 3
+2026-12-06T14:43:42Z   LoadBalancerNegNotReady                  game-village-57f46c57-sdtr7      Waiting for pod to become healthy in at least one of the NEG(s): [cmpe48a-village]
+2026-12-06T14:43:42Z   SuccessfulCreate                         game-village-57f46c57            Created pod: game-village-57f46c57-sdtr7
+2026-12-06T14:43:44Z   TriggeredScaleUp                         game-village-57f46c57-sdtr7      Pod triggered scale-up: [{https://www.googleapis.com/compute/v1/projects/cmpe48a-term-12010/zones/europe-west1-b/instanceGroups/gke-cmpe48a-game-5c2ee367-grp 4->5 (max: 6)}]
+2026-12-06T14:44:00Z   Unhealthy                                game-village-57f46c57-jxhx6      Readiness probe failed: Get "http://10.20.3.2:8080/healthz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026-12-06T14:44:36Z   Starting                                 gke-cmpe48a-game-5c2ee367-hw28   Starting kubelet.
+2026-12-06T14:44:37Z   NodeHasSufficientMemory                  gke-cmpe48a-game-5c2ee367-hw28   Node gke-cmpe48a-game-5c2ee367-hw28 status is now: NodeHasSufficientMemory
+2026-12-06T14:44:37Z   NodeAllocatableEnforced                  gke-cmpe48a-game-5c2ee367-hw28   Updated Node Allocatable limit across pods
+2026-12-06T14:44:37Z   NodeHasSufficientPID                     gke-cmpe48a-game-5c2ee367-hw28   Node gke-cmpe48a-game-5c2ee367-hw28 status is now: NodeHasSufficientPID
+2026-12-06T14:44:37Z   NodeHasNoDiskPressure                    gke-cmpe48a-game-5c2ee367-hw28   Node gke-cmpe48a-game-5c2ee367-hw28 status is now: NodeHasNoDiskPressure
+2026-12-06T14:44:37Z   InvalidDiskCapacity                      gke-cmpe48a-game-5c2ee367-hw28   invalid capacity 0 on image filesystem
+2026-12-06T14:44:38Z   Synced                                   gke-cmpe48a-game-5c2ee367-hw28   Node synced successfully
+2026-12-06T14:44:38Z   NodeRegistrationCheckerStart             gke-cmpe48a-game-5c2ee367-hw28   Sun Dec  6 14:44:24 UTC 2026 - ** Starting Node Registration Checker **
+2026-12-06T14:44:39Z   RegisteredNode                           gke-cmpe48a-game-5c2ee367-hw28   Node gke-cmpe48a-game-5c2ee367-hw28 event: Registered Node gke-cmpe48a-game-5c2ee367-hw28 in Controller
+2026-12-06T14:44:39Z   FailedScheduling                         game-village-57f46c57-sdtr7      0/5 nodes are available: 1 node(s) had untolerated taint(s), 4 Insufficient cpu. no new claims to deallocate, preemption: 0/5 nodes are available: 1 Preemption is not helpful for scheduling, 4 No preemption victims found for incoming pod.
+2026-12-06T14:44:39Z   ContainerdStart                          gke-cmpe48a-game-5c2ee367-hw28   Starting containerd.service...
+2026-12-06T14:44:39Z   DockerStart                              gke-cmpe48a-game-5c2ee367-hw28   Starting docker.service...
+2026-12-06T14:44:39Z   KubeletStart                             gke-cmpe48a-game-5c2ee367-hw28   Started kubelet.service.
+2026-12-06T14:44:41Z   KubeletConfigDriftDetected               gke-cmpe48a-game-5c2ee367-hw28   {"changes":[{"file":"/home/kubernetes/kubelet-config.yaml","status":"Modified","managed":{"containerRuntimeEndpoint":"unix:///run/containerd/containerd.sock","registryBurst":20,"registryPullQPS":10}}]}
+2026-12-06T14:44:43Z   Scheduled                                game-village-57f46c57-sdtr7      Successfully assigned default/game-village-57f46c57-sdtr7 to gke-cmpe48a-game-5c2ee367-hw28
+2026-12-06T14:44:43Z   NodeReady                                gke-cmpe48a-game-5c2ee367-hw28   Node gke-cmpe48a-game-5c2ee367-hw28 status is now: NodeReady
+2026-12-06T14:44:44Z   TaintManagerEviction                     game-village-57f46c57-sdtr7      Cancelling deletion of Pod default/game-village-57f46c57-sdtr7
+2026-12-06T14:44:54Z   Pulling                                  game-village-57f46c57-sdtr7      Pulling image "europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db"
+2026-12-06T14:45:17Z   Pulled                                   game-village-57f46c57-sdtr7      Successfully pulled image "europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db" in 5.324s (23.014s including waiting). Image size: 61638925 bytes.
+2026-12-06T14:45:18Z   Created                                  game-village-57f46c57-sdtr7      Container created
+2026-12-06T14:45:18Z   Started                                  game-village-57f46c57-sdtr7      Container started
+2026-12-06T14:45:24Z   LoadBalancerNegReady                     game-village-57f46c57-sdtr7      Pod has become Healthy in NEG "Key{\"cmpe48a-village\", zone: \"europe-west1-b\"}" attached to BackendService "Key{\"cmpe48a-village\"}". Marking condition "cloud.google.com/load-balancer-neg-ready" to True.
+2026-12-06T14:46:48Z   HpaProfilePerformance                    game-village                     The HPA rescaled target based on performance profile
+2026-12-06T14:46:48Z   SuccessfulCreate                         game-village-57f46c57            Created pod: game-village-57f46c57-8gw5h
+2026-12-06T14:46:48Z   SuccessfulRescale                        game-village                     New size: 4; reason: cpu resource utilization (percentage of request) above target
+2026-12-06T14:46:48Z   ScalingReplicaSet                        game-village                     Scaled up replica set game-village-57f46c57 from 3 to 4
+2026-12-06T14:46:48Z   LoadBalancerNegNotReady                  game-village-57f46c57-8gw5h      Waiting for pod to become healthy in at least one of the NEG(s): [cmpe48a-village]
+2026-12-06T14:46:48Z   FailedScheduling                         game-village-57f46c57-8gw5h      0/5 nodes are available: 5 Insufficient cpu. no new claims to deallocate, preemption: 0/5 nodes are available: 5 No preemption victims found for incoming pod.
+2026-12-06T14:46:49Z   TriggeredScaleUp                         game-village-57f46c57-8gw5h      Pod triggered scale-up: [{https://www.googleapis.com/compute/v1/projects/cmpe48a-term-12010/zones/europe-west1-b/instanceGroups/gke-cmpe48a-game-5c2ee367-grp 5->6 (max: 6)}]
+2026-12-06T14:47:44Z   Starting                                 gke-cmpe48a-game-5c2ee367-fqmx   Starting kubelet.
+2026-12-06T14:47:44Z   InvalidDiskCapacity                      gke-cmpe48a-game-5c2ee367-fqmx   invalid capacity 0 on image filesystem
+2026-12-06T14:47:44Z   NodeAllocatableEnforced                  gke-cmpe48a-game-5c2ee367-fqmx   Updated Node Allocatable limit across pods
+2026-12-06T14:47:44Z   NodeHasNoDiskPressure                    gke-cmpe48a-game-5c2ee367-fqmx   Node gke-cmpe48a-game-5c2ee367-fqmx status is now: NodeHasNoDiskPressure
+2026-12-06T14:47:44Z   NodeHasSufficientPID                     gke-cmpe48a-game-5c2ee367-fqmx   Node gke-cmpe48a-game-5c2ee367-fqmx status is now: NodeHasSufficientPID
+2026-12-06T14:47:44Z   NodeHasSufficientMemory                  gke-cmpe48a-game-5c2ee367-fqmx   Node gke-cmpe48a-game-5c2ee367-fqmx status is now: NodeHasSufficientMemory
+2026-12-06T14:47:45Z   DockerStart                              gke-cmpe48a-game-5c2ee367-fqmx   Starting docker.service...
+2026-12-06T14:47:45Z   NodeRegistrationCheckerStart             gke-cmpe48a-game-5c2ee367-fqmx   Sun Dec  6 14:47:31 UTC 2026 - ** Starting Node Registration Checker **
+2026-12-06T14:47:45Z   ContainerdStart                          gke-cmpe48a-game-5c2ee367-fqmx   Starting containerd.service...
+2026-12-06T14:47:45Z   Synced                                   gke-cmpe48a-game-5c2ee367-fqmx   Node synced successfully
+2026-12-06T14:47:45Z   KubeletStart                             gke-cmpe48a-game-5c2ee367-fqmx   Started kubelet.service.
+2026-12-06T14:47:46Z   KubeletConfigDriftDetected               gke-cmpe48a-game-5c2ee367-fqmx   {"changes":[{"file":"/home/kubernetes/kubelet-config.yaml","status":"Modified","managed":{"containerRuntimeEndpoint":"unix:///run/containerd/containerd.sock","registryBurst":20,"registryPullQPS":10}}]}
+2026-12-06T14:47:49Z   RegisteredNode                           gke-cmpe48a-game-5c2ee367-fqmx   Node gke-cmpe48a-game-5c2ee367-fqmx event: Registered Node gke-cmpe48a-game-5c2ee367-fqmx in Controller
+2026-12-06T14:47:49Z   FailedScheduling                         game-village-57f46c57-8gw5h      0/6 nodes are available: 1 node(s) had untolerated taint(s), 5 Insufficient cpu. no new claims to deallocate, preemption: 0/6 nodes are available: 1 Preemption is not helpful for scheduling, 5 No preemption victims found for incoming pod.
+2026-12-06T14:47:51Z   NodeReady                                gke-cmpe48a-game-5c2ee367-fqmx   Node gke-cmpe48a-game-5c2ee367-fqmx status is now: NodeReady
+2026-12-06T14:47:51Z   Scheduled                                game-village-57f46c57-8gw5h      Successfully assigned default/game-village-57f46c57-8gw5h to gke-cmpe48a-game-5c2ee367-fqmx
+2026-12-06T14:47:54Z   TaintManagerEviction                     game-village-57f46c57-8gw5h      Cancelling deletion of Pod default/game-village-57f46c57-8gw5h
+2026-12-06T14:47:55Z   Pulling                                  game-village-57f46c57-8gw5h      Pulling image "europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db"
+2026-12-06T14:48:30Z   Pulled                                   game-village-57f46c57-8gw5h      Successfully pulled image "europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db" in 9.275s (35.547s including waiting). Image size: 61638925 bytes.
+2026-12-06T14:48:30Z   Created                                  game-village-57f46c57-8gw5h      Container created
+2026-12-06T14:48:31Z   Started                                  game-village-57f46c57-8gw5h      Container started
+2026-12-06T14:48:31Z   Unhealthy                                game-village-57f46c57-8gw5h      Startup probe failed: Get "http://10.20.5.2:8080/healthz": dial tcp 10.20.5.2:8080: connect: connection refused
+2026-12-06T14:48:37Z   LoadBalancerNegReady                     game-village-57f46c57-8gw5h      Pod has become Healthy in NEG "Key{\"cmpe48a-village\", zone: \"europe-west1-b\"}" attached to BackendService "Key{\"cmpe48a-village\"}". Marking condition "cloud.google.com/load-balancer-neg-ready" to True.
+2026-12-06T14:49:24Z   NodeRegistrationCheckerDidNotRunChecks   gke-cmpe48a-game-5c2ee367-nxwt   Sun Dec  6 14:49:24 UTC 2026 - **     Node ready and registered. **
+2026-12-06T14:49:52Z   Unhealthy                                game-config-577b85fbc7-l6p95     Readiness probe failed: Get "http://10.20.0.5:8080/healthz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026-12-06T14:51:25Z   NodeRegistrationCheckerDidNotRunChecks   gke-cmpe48a-game-5c2ee367-hw28   Sun Dec  6 14:51:25 UTC 2026 - **     Node ready and registered. **
+2026-12-06T14:51:52Z   LoadBalancerNegNotReady                  game-config-577b85fbc7-x94nt     Waiting for pod to become healthy in at least one of the NEG(s): [cmpe48a-config]
+2026-12-06T14:51:52Z   Scheduled                                game-config-577b85fbc7-x94nt     Successfully assigned default/game-config-577b85fbc7-x94nt to gke-cmpe48a-game-5c2ee367-wpjn
+2026-12-06T14:51:52Z   SuccessfulCreate                         game-config-577b85fbc7           Created pod: game-config-577b85fbc7-x94nt
+2026-12-06T14:51:52Z   SuccessfulRescale                        game-command                     New size: 2; reason: cpu resource utilization (percentage of request) above target
+2026-12-06T14:51:52Z   SuccessfulRescale                        game-config                      New size: 2; reason: cpu resource utilization (percentage of request) above target
+2026-12-06T14:51:52Z   HpaProfilePerformance                    game-config                      The HPA rescaled target based on performance profile
+2026-12-06T14:51:52Z   ScalingReplicaSet                        game-config                      Scaled up replica set game-config-577b85fbc7 from 1 to 2
+2026-12-06T14:51:52Z   SuccessfulCreate                         game-command-954559c99           Created pod: game-command-954559c99-rnbhc
+2026-12-06T14:51:52Z   HpaProfilePerformance                    game-command                     The HPA rescaled target based on performance profile
+2026-12-06T14:51:52Z   ScalingReplicaSet                        game-command                     Scaled up replica set game-command-954559c99 from 1 to 2
+2026-12-06T14:51:53Z   Created                                  game-command-954559c99-rnbhc     Container created
+2026-12-06T14:51:53Z   Started                                  game-command-954559c99-rnbhc     Container started
+2026-12-06T14:51:53Z   Started                                  game-config-577b85fbc7-x94nt     Container started
+2026-12-06T14:51:53Z   Pulled                                   game-command-954559c99-rnbhc     Container image "europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db" already present on machine and can be accessed by the pod
+2026-12-06T14:51:53Z   Scheduled                                game-command-954559c99-rnbhc     Successfully assigned default/game-command-954559c99-rnbhc to gke-cmpe48a-game-5c2ee367-nxwt
+2026-12-06T14:51:53Z   LoadBalancerNegNotReady                  game-command-954559c99-rnbhc     Waiting for pod to become healthy in at least one of the NEG(s): [cmpe48a-command]
+2026-12-06T14:51:53Z   Created                                  game-config-577b85fbc7-x94nt     Container created
+2026-12-06T14:51:53Z   Pulled                                   game-config-577b85fbc7-x94nt     Container image "europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db" already present on machine and can be accessed by the pod
+2026-12-06T14:51:55Z   Unhealthy                                game-config-577b85fbc7-x94nt     Startup probe failed: Get "http://10.20.2.6:8080/healthz": dial tcp 10.20.2.6:8080: connect: connection refused
+2026-12-06T14:51:55Z   Unhealthy                                game-command-954559c99-rnbhc     Startup probe failed: Get "http://10.20.3.5:8080/healthz": dial tcp 10.20.3.5:8080: connect: connection refused
+2026-12-06T14:51:59Z   LoadBalancerNegReady                     game-command-954559c99-rnbhc     Pod has become Healthy in NEG "Key{\"cmpe48a-command\", zone: \"europe-west1-b\"}" attached to BackendService "Key{\"cmpe48a-command\"}". Marking condition "cloud.google.com/load-balancer-neg-ready" to True.
+2026-12-06T14:52:00Z   LoadBalancerNegReady                     game-config-577b85fbc7-x94nt     Pod has become Healthy in NEG "Key{\"cmpe48a-config\", zone: \"europe-west1-b\"}" attached to BackendService "Key{\"cmpe48a-config\"}". Marking condition "cloud.google.com/load-balancer-neg-ready" to True.
+2026-12-06T14:54:32Z   NodeRegistrationCheckerDidNotRunChecks   gke-cmpe48a-game-5c2ee367-fqmx   Sun Dec  6 14:54:32 UTC 2026 - **     Node ready and registered. **
+2026-12-06T14:57:47Z   Killing                                  game-config-577b85fbc7-l6p95     Stopping container game
+2026-12-06T14:57:47Z   Killing                                  game-command-954559c99-rnbhc     Stopping container game
+2026-12-06T14:57:47Z   Killing                                  game-config-577b85fbc7-x94nt     Stopping container game
+2026-12-06T14:57:47Z   Killing                                  game-command-954559c99-zr8xj     Stopping container game
+2026-12-06T14:57:47Z   Killing                                  game-pvp-844fd5db59-h4wn5        Stopping container game
+2026-12-06T14:57:48Z   Killing                                  game-village-57f46c57-4bhr8      Stopping container game
+2026-12-06T14:57:48Z   Killing                                  game-village-57f46c57-sdtr7      Stopping container game
+2026-12-06T14:57:48Z   Killing                                  game-village-57f46c57-jxhx6      Stopping container game
+2026-12-06T14:57:48Z   Killing                                  game-village-57f46c57-8gw5h      Stopping container game
+2026-12-06T14:58:30Z   Unhealthy                                game-village-57f46c57-sdtr7      Readiness probe failed: Get "http://10.20.4.3:8080/healthz": dial tcp 10.20.4.3:8080: connect: connection refused
+2026-12-06T14:58:30Z   Unhealthy                                game-pvp-844fd5db59-h4wn5        Readiness probe failed: Get "http://10.20.1.14:8080/healthz": read tcp 10.20.1.1:37922->10.20.1.14:8080: read: connection reset by peer
+2026-12-06T14:58:30Z   Unhealthy                                game-village-57f46c57-8gw5h      Readiness probe failed: Get "http://10.20.5.2:8080/healthz": read tcp 10.20.5.1:38576->10.20.5.2:8080: read: connection reset by peer
+2026-12-06T14:58:30Z   Unhealthy                                game-village-57f46c57-jxhx6      Readiness probe failed: Get "http://10.20.3.2:8080/healthz": read tcp 10.20.3.1:53852->10.20.3.2:8080: read: connection reset by peer
+2026-12-06T14:58:31Z   SyncNetworkEndpointGroupFailed           game-command                     Failed to sync NEG "cmpe48a-command" (will retry): endpoint count from endpointPodMap cannot be zero: Detect endpoint count goes to zero
+2026-12-06T14:58:31Z   EnterDegradedMode                        game-config                      Entering degraded mode for NEG default/game-config-cmpe48a-config-http/80-http-GCE_VM_IP_PORT-L7-includeDrainNodesL4Local=true due to sync err: endpoint count from endpointPodMap cannot be zero
+2026-12-06T14:58:31Z   SyncNetworkEndpointGroupFailed           game-config                      Failed to sync NEG "cmpe48a-config" (will retry): endpoint count from endpointPodMap cannot be zero: Detect endpoint count goes to zero
+2026-12-06T14:58:31Z   Detach                                   game-config                      Detach 2 network endpoint(s) (NEG "cmpe48a-config" in zone "europe-west1-b")
+2026-12-06T14:58:31Z   EnterDegradedMode                        game-pvp                         Entering degraded mode for NEG default/game-pvp-cmpe48a-pvp-http/80-http-GCE_VM_IP_PORT-L7-includeDrainNodesL4Local=true due to sync err: endpoint count from endpointPodMap cannot be zero
+2026-12-06T14:58:31Z   EnterDegradedMode                        game-village                     Entering degraded mode for NEG default/game-village-cmpe48a-village-http/80-http-GCE_VM_IP_PORT-L7-includeDrainNodesL4Local=true due to sync err: endpoint count from endpointPodMap cannot be zero
+2026-12-06T14:58:31Z   SyncNetworkEndpointGroupFailed           game-village                     Failed to sync NEG "cmpe48a-village" (will retry): endpoint count from endpointPodMap cannot be zero: Detect endpoint count goes to zero
+2026-12-06T14:58:31Z   Detach                                   game-village                     Detach 4 network endpoint(s) (NEG "cmpe48a-village" in zone "europe-west1-b")
+2026-12-06T14:58:31Z   EnterDegradedMode                        game-command                     Entering degraded mode for NEG default/game-command-cmpe48a-command-http/80-http-GCE_VM_IP_PORT-L7-includeDrainNodesL4Local=true due to sync err: endpoint count from endpointPodMap cannot be zero
+2026-12-06T14:58:31Z   Detach                                   game-command                     Detach 2 network endpoint(s) (NEG "cmpe48a-command" in zone "europe-west1-b")
+2026-12-06T14:58:31Z   SyncNetworkEndpointGroupFailed           game-pvp                         Failed to sync NEG "cmpe48a-pvp" (will retry): endpoint count from endpointPodMap cannot be zero: Detect endpoint count goes to zero
+2026-12-06T14:58:35Z   Detach                                   game-pvp                         Detach 1 network endpoint(s) (NEG "cmpe48a-pvp" in zone "europe-west1-b")
+2026-12-06T14:58:36Z   ExitDegradedMode                         game-pvp                         NEG default/game-pvp-cmpe48a-pvp-http/80-http-GCE_VM_IP_PORT-L7-includeDrainNodesL4Local=true is no longer in degraded mode
+2026-12-06T14:58:36Z   ExitDegradedMode                         game-village                     NEG default/game-village-cmpe48a-village-http/80-http-GCE_VM_IP_PORT-L7-includeDrainNodesL4Local=true is no longer in degraded mode
+2026-12-06T14:58:36Z   ExitDegradedMode                         game-command                     NEG default/game-command-cmpe48a-command-http/80-http-GCE_VM_IP_PORT-L7-includeDrainNodesL4Local=true is no longer in degraded mode
+2026-12-06T14:58:37Z   ExitDegradedMode                         game-config                      NEG default/game-config-cmpe48a-config-http/80-http-GCE_VM_IP_PORT-L7-includeDrainNodesL4Local=true is no longer in degraded mode
+2026-12-06T15:08:31Z   ScaleDown                                gke-cmpe48a-game-5c2ee367-fqmx   marked the node as toBeDeleted/unschedulable
+2026-12-06T15:08:31Z   ScaleDown                                gke-cmpe48a-game-5c2ee367-hw28   marked the node as toBeDeleted/unschedulable
+2026-12-06T15:08:31Z   ScaleDown                                gke-cmpe48a-game-5c2ee367-nxwt   marked the node as toBeDeleted/unschedulable
+2026-12-06T15:08:31Z   ScaleDown                                gke-cmpe48a-game-5c2ee367-wpjn   marked the node as toBeDeleted/unschedulable
+2026-12-06T15:08:34Z   NodeNotSchedulable                       gke-cmpe48a-game-5c2ee367-wpjn   Node gke-cmpe48a-game-5c2ee367-wpjn status is now: NodeNotSchedulable
+2026-12-06T15:08:37Z   NodeNotSchedulable                       gke-cmpe48a-game-5c2ee367-hw28   Node gke-cmpe48a-game-5c2ee367-hw28 status is now: NodeNotSchedulable
+2026-12-06T15:08:40Z   NodeNotSchedulable                       gke-cmpe48a-game-5c2ee367-nxwt   Node gke-cmpe48a-game-5c2ee367-nxwt status is now: NodeNotSchedulable
+2026-12-06T15:08:41Z   NodeNotSchedulable                       gke-cmpe48a-game-5c2ee367-fqmx   Node gke-cmpe48a-game-5c2ee367-fqmx status is now: NodeNotSchedulable
+2026-12-06T15:09:54Z   NodeNotReady                             gke-cmpe48a-game-5c2ee367-nxwt   Node gke-cmpe48a-game-5c2ee367-nxwt status is now: NodeNotReady
+2026-12-06T15:09:54Z   NodeNotReady                             gke-cmpe48a-game-5c2ee367-fqmx   Node gke-cmpe48a-game-5c2ee367-fqmx status is now: NodeNotReady
+2026-12-06T15:09:59Z   DeletingNode                             gke-cmpe48a-game-5c2ee367-fqmx   Deleting node gke-cmpe48a-game-5c2ee367-fqmx because it does not exist in the cloud provider
+2026-12-06T15:10:00Z   NodeNotReady                             gke-cmpe48a-game-5c2ee367-hw28   Node gke-cmpe48a-game-5c2ee367-hw28 status is now: NodeNotReady
+2026-12-06T15:10:00Z   NodeNotReady                             gke-cmpe48a-game-5c2ee367-wpjn   Node gke-cmpe48a-game-5c2ee367-wpjn status is now: NodeNotReady
+2026-12-06T15:10:00Z   RemovingNode                             gke-cmpe48a-game-5c2ee367-fqmx   Node gke-cmpe48a-game-5c2ee367-fqmx event: Removing Node gke-cmpe48a-game-5c2ee367-fqmx from Controller
+2026-12-06T15:10:04Z   DeletingNode                             gke-cmpe48a-game-5c2ee367-hw28   Deleting node gke-cmpe48a-game-5c2ee367-hw28 because it does not exist in the cloud provider
+2026-12-06T15:10:04Z   DeletingNode                             gke-cmpe48a-game-5c2ee367-wpjn   Deleting node gke-cmpe48a-game-5c2ee367-wpjn because it does not exist in the cloud provider
+2026-12-06T15:10:06Z   RemovingNode                             gke-cmpe48a-game-5c2ee367-hw28   Node gke-cmpe48a-game-5c2ee367-hw28 event: Removing Node gke-cmpe48a-game-5c2ee367-hw28 from Controller
+2026-12-06T15:10:06Z   RemovingNode                             gke-cmpe48a-game-5c2ee367-wpjn   Node gke-cmpe48a-game-5c2ee367-wpjn event: Removing Node gke-cmpe48a-game-5c2ee367-wpjn from Controller
+2026-12-06T15:10:56Z   DeletingNode                             gke-cmpe48a-game-5c2ee367-nxwt   Deleting node gke-cmpe48a-game-5c2ee367-nxwt because it does not exist in the cloud provider
+2026-12-06T15:10:56Z   RemovingNode                             gke-cmpe48a-game-5c2ee367-nxwt   Node gke-cmpe48a-game-5c2ee367-nxwt event: Removing Node gke-cmpe48a-game-5c2ee367-nxwt from Controller
+2026-12-06T15:11:16Z   LoadBalancerNegNotReady                  game-config-577b85fbc7-zbdh2     Waiting for pod to become healthy in at least one of the NEG(s): [cmpe48a-config]
+2026-12-06T15:11:16Z   SuccessfulCreate                         game-command-954559c99           Created pod: game-command-954559c99-qtj9v
+2026-12-06T15:11:16Z   Scheduled                                game-config-577b85fbc7-zbdh2     Successfully assigned default/game-config-577b85fbc7-zbdh2 to gke-cmpe48a-game-5c2ee367-f4rq
+2026-12-06T15:11:16Z   SuccessfulCreate                         game-config-577b85fbc7           Created pod: game-config-577b85fbc7-zbdh2
+2026-12-06T15:11:16Z   ScalingReplicaSet                        game-config                      Scaled up replica set game-config-577b85fbc7 from 0 to 1
+2026-12-06T15:11:16Z   ScalingReplicaSet                        game-command                     Scaled up replica set game-command-954559c99 from 0 to 1
+2026-12-06T15:11:16Z   Scheduled                                game-command-954559c99-qtj9v     Successfully assigned default/game-command-954559c99-qtj9v to gke-cmpe48a-game-5c2ee367-f4rq
+2026-12-06T15:11:16Z   LoadBalancerNegNotReady                  game-command-954559c99-qtj9v     Waiting for pod to become healthy in at least one of the NEG(s): [cmpe48a-command]
+2026-12-06T15:11:17Z   Scheduled                                game-pvp-844fd5db59-x7pp4        Successfully assigned default/game-pvp-844fd5db59-x7pp4 to gke-cmpe48a-game-5c2ee367-bx68
+2026-12-06T15:11:17Z   Pulled                                   game-pvp-844fd5db59-x7pp4        Container image "europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db" already present on machine and can be accessed by the pod
+2026-12-06T15:11:17Z   SuccessfulCreate                         game-village-57f46c57            Created pod: game-village-57f46c57-h7dcc
+2026-12-06T15:11:17Z   ScalingReplicaSet                        game-pvp                         Scaled up replica set game-pvp-844fd5db59 from 0 to 1
+2026-12-06T15:11:17Z   SuccessfulCreate                         game-pvp-844fd5db59              Created pod: game-pvp-844fd5db59-x7pp4
+2026-12-06T15:11:17Z   Started                                  game-pvp-844fd5db59-x7pp4        Container started
+2026-12-06T15:11:17Z   Created                                  game-config-577b85fbc7-zbdh2     Container created
+2026-12-06T15:11:17Z   LoadBalancerNegNotReady                  game-village-57f46c57-h7dcc      Waiting for pod to become healthy in at least one of the NEG(s): [cmpe48a-village]
+2026-12-06T15:11:17Z   Created                                  game-pvp-844fd5db59-x7pp4        Container created
+2026-12-06T15:11:17Z   Started                                  game-config-577b85fbc7-zbdh2     Container started
+2026-12-06T15:11:17Z   LoadBalancerNegNotReady                  game-pvp-844fd5db59-x7pp4        Waiting for pod to become healthy in at least one of the NEG(s): [cmpe48a-pvp]
+2026-12-06T15:11:17Z   Pulled                                   game-command-954559c99-qtj9v     Container image "europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db" already present on machine and can be accessed by the pod
+2026-12-06T15:11:17Z   Created                                  game-command-954559c99-qtj9v     Container created
+2026-12-06T15:11:17Z   Started                                  game-command-954559c99-qtj9v     Container started
+2026-12-06T15:11:17Z   ScalingReplicaSet                        game-village                     Scaled up replica set game-village-57f46c57 from 0 to 1
+2026-12-06T15:11:17Z   Pulled                                   game-config-577b85fbc7-zbdh2     Container image "europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db" already present on machine and can be accessed by the pod
+2026-12-06T15:11:18Z   Unhealthy                                game-command-954559c99-qtj9v     Startup probe failed: Get "http://10.20.0.6:8080/healthz": dial tcp 10.20.0.6:8080: connect: connection refused
+2026-12-06T15:11:18Z   TriggeredScaleUp                         game-village-57f46c57-h7dcc      Pod triggered scale-up: [{https://www.googleapis.com/compute/v1/projects/cmpe48a-term-12010/zones/europe-west1-b/instanceGroups/gke-cmpe48a-game-5c2ee367-grp 2->3 (max: 6)}]
+2026-12-06T15:11:19Z   LoadBalancerNegWithoutHealthCheck        game-command-954559c99-qtj9v     Pod is in NEG "Key{\"cmpe48a-command\", zone: \"europe-west1-b\"}". NEG is not attached to any BackendService with health checking. Marking condition "cloud.google.com/load-balancer-neg-ready" to True.
+2026-12-06T15:11:19Z   Unhealthy                                game-config-577b85fbc7-zbdh2     Startup probe failed: Get "http://10.20.0.7:8080/healthz": dial tcp 10.20.0.7:8080: connect: connection refused
+2026-12-06T15:11:19Z   LoadBalancerNegWithoutHealthCheck        game-config-577b85fbc7-zbdh2     Pod is in NEG "Key{\"cmpe48a-config\", zone: \"europe-west1-b\"}". NEG is not attached to any BackendService with health checking. Marking condition "cloud.google.com/load-balancer-neg-ready" to True.
+2026-12-06T15:11:19Z   Attach                                   game-pvp                         Attach 1 network endpoint(s) (NEG "cmpe48a-pvp" in zone "europe-west1-b")
+2026-12-06T15:11:20Z   LoadBalancerNegWithoutHealthCheck        game-pvp-844fd5db59-x7pp4        Pod is in NEG "Key{\"cmpe48a-pvp\", zone: \"europe-west1-b\"}". NEG is not attached to any BackendService with health checking. Marking condition "cloud.google.com/load-balancer-neg-ready" to True.
+2026-12-06T15:11:21Z   Unhealthy                                game-pvp-844fd5db59-x7pp4        Startup probe failed: Get "http://10.20.1.18:8080/healthz": dial tcp 10.20.1.18:8080: connect: connection refused
+2026-12-06T15:11:37Z   FailedGetResourceMetric                  game-command                     No recommendation
+2026-12-06T15:11:45Z   FailedScheduling                         game-village-57f46c57-h7dcc      0/2 nodes are available: 2 Insufficient cpu. no new claims to deallocate, preemption: 0/2 nodes are available: 2 No preemption victims found for incoming pod.
+2026-12-06T15:11:47Z   FailedGetResourceMetric                  game-config                      No recommendation
+2026-12-06T15:11:47Z   FailedGetResourceMetric                  game-pvp                         No recommendation
+2026-12-06T15:12:13Z   NodeHasSufficientMemory                  gke-cmpe48a-game-5c2ee367-bphz   Node gke-cmpe48a-game-5c2ee367-bphz status is now: NodeHasSufficientMemory
+2026-12-06T15:12:13Z   NodeAllocatableEnforced                  gke-cmpe48a-game-5c2ee367-bphz   Updated Node Allocatable limit across pods
+2026-12-06T15:12:13Z   InvalidDiskCapacity                      gke-cmpe48a-game-5c2ee367-bphz   invalid capacity 0 on image filesystem
+2026-12-06T15:12:13Z   NodeHasNoDiskPressure                    gke-cmpe48a-game-5c2ee367-bphz   Node gke-cmpe48a-game-5c2ee367-bphz status is now: NodeHasNoDiskPressure
+2026-12-06T15:12:13Z   Starting                                 gke-cmpe48a-game-5c2ee367-bphz   Starting kubelet.
+2026-12-06T15:12:13Z   NodeHasSufficientPID                     gke-cmpe48a-game-5c2ee367-bphz   Node gke-cmpe48a-game-5c2ee367-bphz status is now: NodeHasSufficientPID
+2026-12-06T15:12:14Z   ContainerdStart                          gke-cmpe48a-game-5c2ee367-bphz   Starting containerd.service...
+2026-12-06T15:12:14Z   Synced                                   gke-cmpe48a-game-5c2ee367-bphz   Node synced successfully
+2026-12-06T15:12:14Z   NodeRegistrationCheckerStart             gke-cmpe48a-game-5c2ee367-bphz   Sun Dec  6 15:12:00 UTC 2026 - ** Starting Node Registration Checker **
+2026-12-06T15:12:14Z   KubeletConfigDriftDetected               gke-cmpe48a-game-5c2ee367-bphz   {"changes":[{"file":"/home/kubernetes/kubelet-config.yaml","status":"Modified","managed":{"containerRuntimeEndpoint":"unix:///run/containerd/containerd.sock","registryBurst":20,"registryPullQPS":10}}]}
+2026-12-06T15:12:14Z   DockerStart                              gke-cmpe48a-game-5c2ee367-bphz   Starting docker.service...
+2026-12-06T15:12:14Z   KubeletStart                             gke-cmpe48a-game-5c2ee367-bphz   Started kubelet.service.
+2026-12-06T15:12:16Z   RegisteredNode                           gke-cmpe48a-game-5c2ee367-bphz   Node gke-cmpe48a-game-5c2ee367-bphz event: Registered Node gke-cmpe48a-game-5c2ee367-bphz in Controller
+2026-12-06T15:12:16Z   FailedScheduling                         game-village-57f46c57-h7dcc      0/3 nodes are available: 1 node(s) had untolerated taint(s), 2 Insufficient cpu. no new claims to deallocate, preemption: 0/3 nodes are available: 1 Preemption is not helpful for scheduling, 2 No preemption victims found for incoming pod.
+2026-12-06T15:12:19Z   Scheduled                                game-village-57f46c57-h7dcc      Successfully assigned default/game-village-57f46c57-h7dcc to gke-cmpe48a-game-5c2ee367-bphz
+2026-12-06T15:12:19Z   NodeReady                                gke-cmpe48a-game-5c2ee367-bphz   Node gke-cmpe48a-game-5c2ee367-bphz status is now: NodeReady
+2026-12-06T15:12:21Z   TaintManagerEviction                     game-village-57f46c57-h7dcc      Cancelling deletion of Pod default/game-village-57f46c57-h7dcc
+2026-12-06T15:12:24Z   Pulling                                  game-village-57f46c57-h7dcc      Pulling image "europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db"
+2026-12-06T15:12:58Z   Pulled                                   game-village-57f46c57-h7dcc      Successfully pulled image "europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db" in 8.313s (34.274s including waiting). Image size: 61638925 bytes.
+2026-12-06T15:12:58Z   Started                                  game-village-57f46c57-h7dcc      Container started
+2026-12-06T15:12:58Z   Created                                  game-village-57f46c57-h7dcc      Container created
+2026-12-06T15:13:00Z   LoadBalancerNegWithoutHealthCheck        game-village-57f46c57-h7dcc      Pod is in NEG "Key{\"cmpe48a-village\", zone: \"europe-west1-b\"}". NEG is not attached to any BackendService with health checking. Marking condition "cloud.google.com/load-balancer-neg-ready" to True.
+2026-12-06T15:13:02Z   FailedGetResourceMetric                  game-village                     did not receive metrics for targeted pods (pods might be unready)
+2026-12-06T15:13:12Z   Scheduled                                seed-players-68fx2               Successfully assigned default/seed-players-68fx2 to gke-cmpe48a-game-5c2ee367-bphz
+2026-12-06T15:13:12Z   Started                                  seed-players-68fx2               Container started
+2026-12-06T15:13:12Z   Pulled                                   seed-players-68fx2               Container image "europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db" already present on machine and can be accessed by the pod
+2026-12-06T15:13:12Z   Created                                  seed-players-68fx2               Container created
+2026-12-06T15:13:12Z   SuccessfulCreate                         seed-players                     Created pod: seed-players-68fx2
+2026-12-06T15:13:40Z   FailedGetResourceMetric                  game-village                     No recommendation
+2026-12-06T15:13:58Z   Completed                                seed-players                     Job completed
+2026-12-06T15:19:01Z   NodeRegistrationCheckerDidNotRunChecks   gke-cmpe48a-game-5c2ee367-bphz   Sun Dec  6 15:19:01 UTC 2026 - **     Node ready and registered. **
+2026-12-06T15:19:55Z   SuccessfulCreate                         game-village-57f46c57            Created pod: game-village-57f46c57-q9w95
+2026-12-06T15:19:55Z   SuccessfulRescale                        game-village                     New size: 2; reason: cpu resource utilization (percentage of request) above target
+2026-12-06T15:19:55Z   ScalingReplicaSet                        game-village                     Scaled up replica set game-village-57f46c57 from 1 to 2
+2026-12-06T15:19:55Z   FailedScheduling                         game-village-57f46c57-q9w95      0/3 nodes are available: 3 Insufficient cpu. no new claims to deallocate, preemption: 0/3 nodes are available: 3 No preemption victims found for incoming pod.
+2026-12-06T15:19:55Z   LoadBalancerNegNotReady                  game-village-57f46c57-q9w95      Waiting for pod to become healthy in at least one of the NEG(s): [cmpe48a-village]
+2026-12-06T15:19:57Z   TriggeredScaleUp                         game-village-57f46c57-q9w95      Pod triggered scale-up: [{https://www.googleapis.com/compute/v1/projects/cmpe48a-term-12010/zones/europe-west1-b/instanceGroups/gke-cmpe48a-game-5c2ee367-grp 3->4 (max: 6)}]
+2026-12-06T15:20:50Z   NodeAllocatableEnforced                  gke-cmpe48a-game-5c2ee367-gxf9   Updated Node Allocatable limit across pods
+2026-12-06T15:20:50Z   Starting                                 gke-cmpe48a-game-5c2ee367-gxf9   Starting kubelet.
+2026-12-06T15:20:50Z   InvalidDiskCapacity                      gke-cmpe48a-game-5c2ee367-gxf9   invalid capacity 0 on image filesystem
+2026-12-06T15:20:50Z   NodeHasSufficientMemory                  gke-cmpe48a-game-5c2ee367-gxf9   Node gke-cmpe48a-game-5c2ee367-gxf9 status is now: NodeHasSufficientMemory
+2026-12-06T15:20:50Z   NodeHasNoDiskPressure                    gke-cmpe48a-game-5c2ee367-gxf9   Node gke-cmpe48a-game-5c2ee367-gxf9 status is now: NodeHasNoDiskPressure
+2026-12-06T15:20:50Z   NodeHasSufficientPID                     gke-cmpe48a-game-5c2ee367-gxf9   Node gke-cmpe48a-game-5c2ee367-gxf9 status is now: NodeHasSufficientPID
+2026-12-06T15:20:51Z   KubeletStart                             gke-cmpe48a-game-5c2ee367-gxf9   Started kubelet.service.
+2026-12-06T15:20:51Z   RegisteredNode                           gke-cmpe48a-game-5c2ee367-gxf9   Node gke-cmpe48a-game-5c2ee367-gxf9 event: Registered Node gke-cmpe48a-game-5c2ee367-gxf9 in Controller
+2026-12-06T15:20:51Z   DockerStart                              gke-cmpe48a-game-5c2ee367-gxf9   Starting docker.service...
+2026-12-06T15:20:51Z   ContainerdStart                          gke-cmpe48a-game-5c2ee367-gxf9   Starting containerd.service...
+2026-12-06T15:20:51Z   Synced                                   gke-cmpe48a-game-5c2ee367-gxf9   Node synced successfully
+2026-12-06T15:20:51Z   NodeRegistrationCheckerStart             gke-cmpe48a-game-5c2ee367-gxf9   Sun Dec  6 15:20:37 UTC 2026 - ** Starting Node Registration Checker **
+2026-12-06T15:20:51Z   KubeletConfigDriftDetected               gke-cmpe48a-game-5c2ee367-gxf9   {"changes":[{"file":"/home/kubernetes/kubelet-config.yaml","status":"Modified","managed":{"containerRuntimeEndpoint":"unix:///run/containerd/containerd.sock","registryBurst":20,"registryPullQPS":10}}]}
+2026-12-06T15:20:56Z   FailedScheduling                         game-village-57f46c57-q9w95      0/4 nodes are available: 1 node(s) had untolerated taint(s), 3 Insufficient cpu. no new claims to deallocate, preemption: 0/4 nodes are available: 1 Preemption is not helpful for scheduling, 3 No preemption victims found for incoming pod.
+2026-12-06T15:20:57Z   Scheduled                                game-village-57f46c57-q9w95      Successfully assigned default/game-village-57f46c57-q9w95 to gke-cmpe48a-game-5c2ee367-gxf9
+2026-12-06T15:20:57Z   NodeReady                                gke-cmpe48a-game-5c2ee367-gxf9   Node gke-cmpe48a-game-5c2ee367-gxf9 status is now: NodeReady
+2026-12-06T15:21:01Z   TaintManagerEviction                     game-village-57f46c57-q9w95      Cancelling deletion of Pod default/game-village-57f46c57-q9w95
+2026-12-06T15:21:09Z   Pulling                                  game-village-57f46c57-q9w95      Pulling image "europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db"
+2026-12-06T15:21:25Z   Unhealthy                                game-village-57f46c57-h7dcc      Readiness probe failed: Get "http://10.20.2.2:8080/healthz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026-12-06T15:21:38Z   Pulled                                   game-village-57f46c57-q9w95      Successfully pulled image "europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db" in 10.324s (29.325s including waiting). Image size: 61638925 bytes.
+2026-12-06T15:21:38Z   Created                                  game-village-57f46c57-q9w95      Container created
+2026-12-06T15:21:39Z   Started                                  game-village-57f46c57-q9w95      Container started
+2026-12-06T15:21:40Z   Unhealthy                                game-village-57f46c57-q9w95      Startup probe failed: Get "http://10.20.3.2:8080/healthz": dial tcp 10.20.3.2:8080: connect: connection refused
+2026-12-06T15:21:44Z   LoadBalancerNegReady                     game-village-57f46c57-q9w95      Pod has become Healthy in NEG "Key{\"cmpe48a-village\", zone: \"europe-west1-b\"}" attached to BackendService "Key{\"cmpe48a-village\"}". Marking condition "cloud.google.com/load-balancer-neg-ready" to True.
+2026-12-06T15:24:55Z   SuccessfulRescale                        game-village                     New size: 4; reason: cpu resource utilization (percentage of request) above target
+2026-12-06T15:24:55Z   LoadBalancerNegNotReady                  game-village-57f46c57-q7g2l      Waiting for pod to become healthy in at least one of the NEG(s): [cmpe48a-village]
+2026-12-06T15:24:55Z   FailedScheduling                         game-village-57f46c57-q7g2l      0/4 nodes are available: 4 Insufficient cpu. no new claims to deallocate, preemption: 0/4 nodes are available: 4 No preemption victims found for incoming pod.
+2026-12-06T15:24:55Z   SuccessfulCreate                         game-village-57f46c57            Created pod: game-village-57f46c57-q7g2l
+2026-12-06T15:24:55Z   ScalingReplicaSet                        game-village                     Scaled up replica set game-village-57f46c57 from 2 to 4
+2026-12-06T15:24:55Z   HpaProfilePerformance                    game-village                     The HPA rescaled target based on performance profile
+2026-12-06T15:24:55Z   FailedScheduling                         game-village-57f46c57-9mlft      0/4 nodes are available: 4 Insufficient cpu. no new claims to deallocate, preemption: 0/4 nodes are available: 4 No preemption victims found for incoming pod.
+2026-12-06T15:24:55Z   SuccessfulCreate                         game-village-57f46c57            Created pod: game-village-57f46c57-9mlft
+2026-12-06T15:24:55Z   LoadBalancerNegNotReady                  game-village-57f46c57-9mlft      Waiting for pod to become healthy in at least one of the NEG(s): [cmpe48a-village]
+2026-12-06T15:24:57Z   TriggeredScaleUp                         game-village-57f46c57-q7g2l      Pod triggered scale-up: [{https://www.googleapis.com/compute/v1/projects/cmpe48a-term-12010/zones/europe-west1-b/instanceGroups/gke-cmpe48a-game-5c2ee367-grp 4->6 (max: 6)}]
+2026-12-06T15:25:49Z   Starting                                 gke-cmpe48a-game-5c2ee367-vk8f   Starting kubelet.
+2026-12-06T15:25:50Z   NodeHasNoDiskPressure                    gke-cmpe48a-game-5c2ee367-vk8f   Node gke-cmpe48a-game-5c2ee367-vk8f status is now: NodeHasNoDiskPressure
+2026-12-06T15:25:50Z   NodeHasNoDiskPressure                    gke-cmpe48a-game-5c2ee367-2qqf   Node gke-cmpe48a-game-5c2ee367-2qqf status is now: NodeHasNoDiskPressure
+2026-12-06T15:25:50Z   FailedScheduling                         game-village-57f46c57-9mlft      0/5 nodes are available: 1 node(s) had untolerated taint(s), 4 Insufficient cpu. no new claims to deallocate, preemption: 0/5 nodes are available: 1 Preemption is not helpful for scheduling, 4 No preemption victims found for incoming pod.
+2026-12-06T15:25:50Z   NodeHasSufficientMemory                  gke-cmpe48a-game-5c2ee367-2qqf   Node gke-cmpe48a-game-5c2ee367-2qqf status is now: NodeHasSufficientMemory
+2026-12-06T15:25:50Z   FailedScheduling                         game-village-57f46c57-q7g2l      0/5 nodes are available: 1 node(s) had untolerated taint(s), 4 Insufficient cpu. no new claims to deallocate, preemption: 0/5 nodes are available: 1 Preemption is not helpful for scheduling, 4 No preemption victims found for incoming pod.
+2026-12-06T15:25:50Z   InvalidDiskCapacity                      gke-cmpe48a-game-5c2ee367-2qqf   invalid capacity 0 on image filesystem
+2026-12-06T15:25:50Z   Starting                                 gke-cmpe48a-game-5c2ee367-2qqf   Starting kubelet.
+2026-12-06T15:25:50Z   NodeHasSufficientPID                     gke-cmpe48a-game-5c2ee367-2qqf   Node gke-cmpe48a-game-5c2ee367-2qqf status is now: NodeHasSufficientPID
+2026-12-06T15:25:50Z   NodeAllocatableEnforced                  gke-cmpe48a-game-5c2ee367-2qqf   Updated Node Allocatable limit across pods
+2026-12-06T15:25:50Z   InvalidDiskCapacity                      gke-cmpe48a-game-5c2ee367-vk8f   invalid capacity 0 on image filesystem
+2026-12-06T15:25:50Z   NodeHasSufficientMemory                  gke-cmpe48a-game-5c2ee367-vk8f   Node gke-cmpe48a-game-5c2ee367-vk8f status is now: NodeHasSufficientMemory
+2026-12-06T15:25:50Z   NodeHasSufficientPID                     gke-cmpe48a-game-5c2ee367-vk8f   Node gke-cmpe48a-game-5c2ee367-vk8f status is now: NodeHasSufficientPID
+2026-12-06T15:25:50Z   NodeAllocatableEnforced                  gke-cmpe48a-game-5c2ee367-vk8f   Updated Node Allocatable limit across pods
+2026-12-06T15:25:51Z   Synced                                   gke-cmpe48a-game-5c2ee367-vk8f   Node synced successfully
+2026-12-06T15:25:51Z   NodeRegistrationCheckerStart             gke-cmpe48a-game-5c2ee367-2qqf   Sun Dec  6 15:25:37 UTC 2026 - ** Starting Node Registration Checker **
+2026-12-06T15:25:51Z   RegisteredNode                           gke-cmpe48a-game-5c2ee367-vk8f   Node gke-cmpe48a-game-5c2ee367-vk8f event: Registered Node gke-cmpe48a-game-5c2ee367-vk8f in Controller
+2026-12-06T15:25:51Z   ContainerdStart                          gke-cmpe48a-game-5c2ee367-vk8f   Starting containerd.service...
+2026-12-06T15:25:51Z   DockerStart                              gke-cmpe48a-game-5c2ee367-vk8f   Starting docker.service...
+2026-12-06T15:25:51Z   KubeletStart                             gke-cmpe48a-game-5c2ee367-vk8f   Started kubelet.service.
+2026-12-06T15:25:51Z   KubeletConfigDriftDetected               gke-cmpe48a-game-5c2ee367-vk8f   {"changes":[{"file":"/home/kubernetes/kubelet-config.yaml","status":"Modified","managed":{"containerRuntimeEndpoint":"unix:///run/containerd/containerd.sock","registryBurst":20,"registryPullQPS":10}}]}
+2026-12-06T15:25:51Z   NodeRegistrationCheckerStart             gke-cmpe48a-game-5c2ee367-vk8f   Sun Dec  6 15:25:37 UTC 2026 - ** Starting Node Registration Checker **
+2026-12-06T15:25:51Z   RegisteredNode                           gke-cmpe48a-game-5c2ee367-2qqf   Node gke-cmpe48a-game-5c2ee367-2qqf event: Registered Node gke-cmpe48a-game-5c2ee367-2qqf in Controller
+2026-12-06T15:25:51Z   FailedScheduling                         game-village-57f46c57-9mlft      0/6 nodes are available: 2 node(s) had untolerated taint(s), 4 Insufficient cpu. no new claims to deallocate, preemption: 0/6 nodes are available: 2 Preemption is not helpful for scheduling, 4 No preemption victims found for incoming pod.
+2026-12-06T15:25:51Z   FailedScheduling                         game-village-57f46c57-q7g2l      0/6 nodes are available: 2 node(s) had untolerated taint(s), 4 Insufficient cpu. no new claims to deallocate, preemption: 0/6 nodes are available: 2 Preemption is not helpful for scheduling, 4 No preemption victims found for incoming pod.
+2026-12-06T15:25:52Z   ContainerdStart                          gke-cmpe48a-game-5c2ee367-2qqf   Starting containerd.service...
+2026-12-06T15:25:52Z   DockerStart                              gke-cmpe48a-game-5c2ee367-2qqf   Starting docker.service...
+2026-12-06T15:25:52Z   KubeletStart                             gke-cmpe48a-game-5c2ee367-2qqf   Started kubelet.service.
+2026-12-06T15:25:52Z   Synced                                   gke-cmpe48a-game-5c2ee367-2qqf   Node synced successfully
+2026-12-06T15:25:53Z   KubeletConfigDriftDetected               gke-cmpe48a-game-5c2ee367-2qqf   {"changes":[{"file":"/home/kubernetes/kubelet-config.yaml","status":"Modified","managed":{"containerRuntimeEndpoint":"unix:///run/containerd/containerd.sock","registryBurst":20,"registryPullQPS":10}}]}
+2026-12-06T15:25:56Z   NodeReady                                gke-cmpe48a-game-5c2ee367-vk8f   Node gke-cmpe48a-game-5c2ee367-vk8f status is now: NodeReady
+2026-12-06T15:25:56Z   Scheduled                                game-village-57f46c57-q7g2l      Successfully assigned default/game-village-57f46c57-q7g2l to gke-cmpe48a-game-5c2ee367-vk8f
+2026-12-06T15:25:56Z   TaintManagerEviction                     game-village-57f46c57-q7g2l      Cancelling deletion of Pod default/game-village-57f46c57-q7g2l
+2026-12-06T15:25:56Z   NodeReady                                gke-cmpe48a-game-5c2ee367-2qqf   Node gke-cmpe48a-game-5c2ee367-2qqf status is now: NodeReady
+2026-12-06T15:25:56Z   FailedScheduling                         game-village-57f46c57-9mlft      0/6 nodes are available: 1 node(s) had untolerated taint(s), 5 Insufficient cpu. no new claims to deallocate, preemption: 0/6 nodes are available: 1 Preemption is not helpful for scheduling, 5 No preemption victims found for incoming pod.
+2026-12-06T15:25:57Z   Scheduled                                game-village-57f46c57-9mlft      Successfully assigned default/game-village-57f46c57-9mlft to gke-cmpe48a-game-5c2ee367-2qqf
+2026-12-06T15:25:59Z   Pulling                                  game-village-57f46c57-q7g2l      Pulling image "europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db"
+2026-12-06T15:26:01Z   TaintManagerEviction                     game-village-57f46c57-9mlft      Cancelling deletion of Pod default/game-village-57f46c57-9mlft
+2026-12-06T15:26:12Z   Pulling                                  game-village-57f46c57-9mlft      Pulling image "europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db"
+2026-12-06T15:26:35Z   Pulled                                   game-village-57f46c57-q7g2l      Successfully pulled image "europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db" in 11.232s (35.099s including waiting). Image size: 61638925 bytes.
+2026-12-06T15:26:35Z   Created                                  game-village-57f46c57-q7g2l      Container created
+2026-12-06T15:26:35Z   Started                                  game-village-57f46c57-q7g2l      Container started
+2026-12-06T15:26:38Z   Created                                  game-village-57f46c57-9mlft      Container created
+2026-12-06T15:26:38Z   Pulled                                   game-village-57f46c57-9mlft      Successfully pulled image "europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db" in 11.209s (25.664s including waiting). Image size: 61638925 bytes.
+2026-12-06T15:26:38Z   Started                                  game-village-57f46c57-9mlft      Container started
+2026-12-06T15:26:39Z   Unhealthy                                game-village-57f46c57-9mlft      Startup probe failed: Get "http://10.20.4.2:8080/healthz": dial tcp 10.20.4.2:8080: connect: connection refused
+2026-12-06T15:26:40Z   Attach                                   game-village                     Attach 1 network endpoint(s) (NEG "cmpe48a-village" in zone "europe-west1-b")
+2026-12-06T15:26:43Z   LoadBalancerNegReady                     game-village-57f46c57-q7g2l      Pod has become Healthy in NEG "Key{\"cmpe48a-village\", zone: \"europe-west1-b\"}" attached to BackendService "Key{\"cmpe48a-village\"}". Marking condition "cloud.google.com/load-balancer-neg-ready" to True.
+2026-12-06T15:26:45Z   LoadBalancerNegReady                     game-village-57f46c57-9mlft      Pod has become Healthy in NEG "Key{\"cmpe48a-village\", zone: \"europe-west1-b\"}" attached to BackendService "Key{\"cmpe48a-village\"}". Marking condition "cloud.google.com/load-balancer-neg-ready" to True.
+2026-12-06T15:27:38Z   NodeRegistrationCheckerDidNotRunChecks   gke-cmpe48a-game-5c2ee367-gxf9   Sun Dec  6 15:27:38 UTC 2026 - **     Node ready and registered. **
+2026-12-06T15:29:52Z   Scheduled                                game-config-577b85fbc7-f4hn5     Successfully assigned default/game-config-577b85fbc7-f4hn5 to gke-cmpe48a-game-5c2ee367-bphz
+2026-12-06T15:29:52Z   ScalingReplicaSet                        game-config                      Scaled up replica set game-config-577b85fbc7 from 1 to 2
+2026-12-06T15:29:52Z   SuccessfulCreate                         game-config-577b85fbc7           Created pod: game-config-577b85fbc7-f4hn5
+2026-12-06T15:29:52Z   SuccessfulRescale                        game-config                      New size: 2; reason: cpu resource utilization (percentage of request) above target
+2026-12-06T15:29:52Z   LoadBalancerNegNotReady                  game-config-577b85fbc7-f4hn5     Waiting for pod to become healthy in at least one of the NEG(s): [cmpe48a-config]
+2026-12-06T15:29:52Z   HpaProfilePerformance                    game-config                      The HPA rescaled target based on performance profile
+2026-12-06T15:29:53Z   Created                                  game-config-577b85fbc7-f4hn5     Container created
+2026-12-06T15:29:53Z   Pulled                                   game-config-577b85fbc7-f4hn5     Container image "europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db" already present on machine and can be accessed by the pod
+2026-12-06T15:29:53Z   Started                                  game-config-577b85fbc7-f4hn5     Container started
+2026-12-06T15:29:55Z   Unhealthy                                game-config-577b85fbc7-f4hn5     Startup probe failed: Get "http://10.20.2.6:8080/healthz": dial tcp 10.20.2.6:8080: connect: connection refused
+2026-12-06T15:29:55Z   Attach                                   game-config                      Attach 1 network endpoint(s) (NEG "cmpe48a-config" in zone "europe-west1-b")
+2026-12-06T15:30:00Z   LoadBalancerNegReady                     game-config-577b85fbc7-f4hn5     Pod has become Healthy in NEG "Key{\"cmpe48a-config\", zone: \"europe-west1-b\"}" attached to BackendService "Key{\"cmpe48a-config\"}". Marking condition "cloud.google.com/load-balancer-neg-ready" to True.
+2026-12-06T15:30:22Z   LoadBalancerNegNotReady                  game-command-954559c99-7wpd6     Waiting for pod to become healthy in at least one of the NEG(s): [cmpe48a-command]
+2026-12-06T15:30:22Z   HpaProfilePerformance                    game-command                     The HPA rescaled target based on performance profile
+2026-12-06T15:30:22Z   ScalingReplicaSet                        game-command                     Scaled up replica set game-command-954559c99 from 1 to 2
+2026-12-06T15:30:22Z   SuccessfulRescale                        game-command                     New size: 2; reason: cpu resource utilization (percentage of request) above target
+2026-12-06T15:30:22Z   Scheduled                                game-command-954559c99-7wpd6     Successfully assigned default/game-command-954559c99-7wpd6 to gke-cmpe48a-game-5c2ee367-gxf9
+2026-12-06T15:30:22Z   SuccessfulCreate                         game-command-954559c99           Created pod: game-command-954559c99-7wpd6
+2026-12-06T15:30:23Z   Created                                  game-command-954559c99-7wpd6     Container created
+2026-12-06T15:30:23Z   Pulled                                   game-command-954559c99-7wpd6     Container image "europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db" already present on machine and can be accessed by the pod
+2026-12-06T15:30:23Z   Started                                  game-command-954559c99-7wpd6     Container started
+2026-12-06T15:30:25Z   Unhealthy                                game-command-954559c99-7wpd6     Startup probe failed: Get "http://10.20.3.5:8080/healthz": dial tcp 10.20.3.5:8080: connect: connection refused
+2026-12-06T15:30:25Z   Attach                                   game-command                     Attach 1 network endpoint(s) (NEG "cmpe48a-command" in zone "europe-west1-b")
+2026-12-06T15:30:29Z   LoadBalancerNegReady                     game-command-954559c99-7wpd6     Pod has become Healthy in NEG "Key{\"cmpe48a-command\", zone: \"europe-west1-b\"}" attached to BackendService "Key{\"cmpe48a-command\"}". Marking condition "cloud.google.com/load-balancer-neg-ready" to True.
+2026-12-06T15:32:38Z   NodeRegistrationCheckerDidNotRunChecks   gke-cmpe48a-game-5c2ee367-vk8f   Sun Dec  6 15:32:38 UTC 2026 - **     Node ready and registered. **
+2026-12-06T15:32:39Z   NodeRegistrationCheckerDidNotRunChecks   gke-cmpe48a-game-5c2ee367-2qqf   Sun Dec  6 15:32:39 UTC 2026 - **     Node ready and registered. **

@@ -1,0 +1,6 @@
+setup   p250-village-c1000-m4
+image   europe-west1-docker.pkg.dev/cmpe48a-term-12010/cmpe48a/game@sha256:88d7bebec210357dbf7ed0b3e0397e629ab7b669785d7bac138c1745a07a41db
+players 4000
+villages varied
+options --login-rates 4,8,12,16 --step-seconds 300 --settle 10
+nodes   t2d-standard-2 (T)

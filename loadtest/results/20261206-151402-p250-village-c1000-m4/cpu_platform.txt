@@ -1,0 +1,14 @@
+# start
+gke-cmpe48a-game-5c2ee367-bx68	t2d-standard-2	AMD Milan	2026-12-06T06:27:17.662-08:00
+gke-cmpe48a-game-5c2ee367-f4rq	t2d-standard-2	AMD Milan	2026-12-06T06:30:53.508-08:00
+gke-cmpe48a-game-5c2ee367-fqmx	t2d-standard-2	AMD Milan	2026-12-06T06:46:50.571-08:00
+gke-cmpe48a-game-5c2ee367-hw28	t2d-standard-2	AMD Milan	2026-12-06T06:43:44.732-08:00
+gke-cmpe48a-game-5c2ee367-nxwt	t2d-standard-2	AMD Milan	2026-12-06T06:41:44.868-08:00
+gke-cmpe48a-game-5c2ee367-wpjn	t2d-standard-2	AMD Milan	2026-12-06T06:33:08.324-08:00
+# end
+gke-cmpe48a-game-5c2ee367-2qqf	t2d-standard-2	AMD Milan	2026-12-06T07:24:57.617-08:00
+gke-cmpe48a-game-5c2ee367-bphz	t2d-standard-2	AMD Milan	2026-12-06T07:11:19.605-08:00
+gke-cmpe48a-game-5c2ee367-bx68	t2d-standard-2	AMD Milan	2026-12-06T06:27:17.662-08:00
+gke-cmpe48a-game-5c2ee367-f4rq	t2d-standard-2	AMD Milan	2026-12-06T06:30:53.508-08:00
+gke-cmpe48a-game-5c2ee367-gxf9	t2d-standard-2	AMD Milan	2026-12-06T07:19:57.820-08:00
+gke-cmpe48a-game-5c2ee367-vk8f	t2d-standard-2	AMD Milan	2026-12-06T07:24:57.671-08:00
