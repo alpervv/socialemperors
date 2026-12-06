@@ -4,9 +4,20 @@ This fork is our term project for CMPE 48A (Cloud Computing) at Boğaziçi Unive
 
 Team: Alper Vural, İbrahim Fırat Yoğurtçi
 
-We are moving the Social Empires server to Google Cloud and load-testing it with Locust to find where it slows down. The plan for Phase 1: game servers on Kubernetes (GKE), the player database (Redis) on a Compute Engine VM, game files in Cloud Storage, and two Cloud Run functions.
+We moved the Social Empires server to Google Cloud and load-tested it with Locust to find where it slows down: game servers on Kubernetes (GKE), the player database (Redis) on a Compute Engine VM, game files in Cloud Storage, two Cloud Run functions, and a global Application Load Balancer in front.
 
-We start from the `nerroth-rewrite` branch of [AcidCaos/socialemperors](https://github.com/AcidCaos/socialemperors), which is the default branch of this fork. Our deployment files are in [`infra`](infra/README.md), which also says how to set everything up from scratch, and the load test is in [`loadtest`](loadtest/locustfile.py).
+This branch, `infra`, is the default branch of the fork and has all of our work. It starts from the `nerroth-rewrite` branch of [AcidCaos/socialemperors](https://github.com/AcidCaos/socialemperors).
+
+| Where | What |
+|---|---|
+| [`infra/README.md`](infra/README.md) | how to set everything up from scratch, step by step, and how to run a load test |
+| [`infra`](infra) | Terraform, Kubernetes manifests and test setups, function code, scripts |
+| [`loadtest/locustfile.py`](loadtest/locustfile.py) | the Locust test |
+| [`loadtest/TESTLOG.md`](loadtest/TESTLOG.md) | every load test behind the load balancer, in the order we ran them: question, setup, result, decision |
+| [`loadtest/results`](loadtest/results) | the raw data of every run |
+| [`loadtest/score.py`](loadtest/score.py) | scores a run by the rules written down in the test log |
+| [`loadtest/experiments`](loadtest/experiments) | stage 1, one copy at a time: plan, results, scripts and raw data |
+| [`project/screenshots`](project/screenshots) | screenshots of the monitoring dashboard during the runs |
 
 ### What is different from the original
 
