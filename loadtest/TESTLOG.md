@@ -66,6 +66,13 @@ A short diary of the ideas, in the order we had them. The tests they led to are 
     up next (test 8)? And PvP was never a bottleneck, but we had chosen that players attack in only 1 % of their
     turns. How far can the shares of attacks and of player actions go before another group becomes the bottleneck
     (test 9)? For the group that gives up, we also try the obvious fix: let it grow further.
+    What came out: more village CPU buys more logins, until the account allows no more nodes (8 IP addresses, six
+    nodes). Twice the pushes break the command group, many attacks break the pvp group. Letting the command group
+    grow helped only halfway, for the same six nodes.
+14. **A copy that hangs.** After the run that overloaded the command group, its copies stayed "not ready" for minutes
+    at no CPU, the hang we had seen before and could not explain. This time we looked inside one: 1,006 open
+    connections, and gunicorn takes no more than 1,000. We raised the limit and no copy hung (test 9b), then
+    repeated both runs with the connections recorded (test 9c).
 
 ## 1. Pilot: where does the system give up? (2026-12-03)
 
@@ -507,8 +514,9 @@ stays the same, one step lower: do 4 copies serve twice the logins of 2?
   `after-the-run/`): the load ended at 21:54, and all three command copies stayed "not ready" for another five and a
   half minutes while they used 0.001 CPU. This is the hang of the first try and of test 7 (config copy), and this time
   we looked inside a copy while it hung:
-  - its server process held 1,006 open connections (about 1,060 established and 815 that the other side had already
-    closed, for the three copies' addresses), and its threads were idle;
+  - its server process held 1,006 open connections and its threads were idle. In the pod there were about 1,890
+    connections to the game's port (1,064 established, 815 that the other side had already closed), so about 880
+    more were waiting to be accepted, health checks among them;
   - gunicorn takes no new connection once a process holds `worker_connections` of them, and the default is 1,000
     (`can_accept = nr_conns < worker_connections` in its gthread worker). So the copy also takes no health check;
   - we keep idle connections for 620 seconds (`keepalive`, longer than the load balancer's 600). At 21:59:30 the open
@@ -535,7 +543,6 @@ stays the same, one step lower: do 4 copies serve twice the logins of 2?
   run. From the second series on, `after-the-run/ready.txt` records the ready copies after the load.
 - Two runs did not happen at first: the run with 8 copies (no more than six nodes, see test 8) and the first try of
   the attacks run (the load balancer answered 503 at the first request, Locust stopped; it ran on the second try).
-- Not checked in these runs: the CPU of Redis (our expectation in test 8). `usage.csv` does not record it.
 
 ### Test 8: simply more CPU for the village group
 
@@ -545,11 +552,16 @@ stays the same, one step lower: do 4 copies serve twice the logins of 2?
 | 4 | 8.0 | 10.3 | 6.4 | 0 / 15 % |
 
 - **4 copies: right.** They kept pace at 8 per second and not at 16 (10.3 served, own village 16 s).
-- **2 copies: right.** Their best was 6.2 logins per second (we said 4.5 to 6, wrong above 7). So twice the copies
-  served 1.7 times the logins at the best step. More CPU for the village group buys logins nearly in proportion.
+- **2 copies: right.** Their best was 6.2 logins per second (we said 4.5 to 6, wrong above 7). What the two runs
+  bracket: 2 copies do not keep pace with 8 per second, 4 copies do, and 4 copies do not keep pace with 16. The 6.2
+  and the 10.3 were both served while overloaded, so their ratio (1.7) is only a rough size: more village CPU buys
+  more logins, by how much exactly these steps do not show.
 - **Past its limit a group does not just stay at its limit, it serves less.** With 16 asked, 2 copies served 2.2; with
   24 asked, 4 copies served 6.4 and 2 copies 0.5. The copies failed their health checks (0 of 4 and 0 of 2 ready at
   times) and the players' retries added load, as in test 4.
+- **Redis: right.** Its VM used at most 0.30 of a core with 4 copies and 0.15 with 2 (Cloud Monitoring, read after
+  the runs). In the runs of test 9 it used up to 0.45 (attacks run); the Locust VM used at most 43 % of its CPU in
+  all seven runs.
 - **The next limit: not shown.** We expected the config group to give up at 24 per second. It did not (p95 650 ms, no
   errors), but the village group had already broken down there, so only 20 logins per second reached it. At 8 per
   second the config group missed its target once (1,600 ms) while its second copy was starting.
@@ -559,11 +571,12 @@ stays the same, one step lower: do 4 copies serve twice the logins of 2?
 
 ### Test 9: other players
 
-With all 4,000 playing (in the attacks run also with 2,000):
+With all 4,000 playing (in the attacks run also with fewer):
 
 | Run | Pushes per s | Attacks or searches per s | Command p95 | PvP p95 | Failed |
 |---|--:|--:|--:|--:|--:|
 | Control | 138 | 1.5 | 89 ms | 25 ms | 0 |
+| Attacks at 40 %, 667 playing | 43 | 6.5 | 140 ms | 190 to 290 ms | 0 |
 | Attacks at 40 %, 2,000 playing | 123 | 19 | 62 ms | 720 to 1,000 ms | 0 |
 | Attacks at 40 %, 4,000 playing | 179 | 37 | 4,200 ms | 30 s | 16 % (98 % of the searches) |
 | Actions every 15 s | 238 | 1.2 | 30 s | 25 ms | 72 % |
@@ -572,8 +585,10 @@ With all 4,000 playing (in the attacks run also with 2,000):
 - **Attacks, pvp group: wrong.** We expected it to hold. With 19 attacks per second (2,000 playing) its three copies
   of 0.25 CPU used 0.43 of their 0.75 CPU and already missed the target (p95 720 to 1,000 ms against 500). With 37
   searches per second (4,000 playing) they were at 0.73 of 0.75 CPU, failed their health checks (0 of 3 ready at
-  times), and 98 % of the searches failed. So the pvp group does become the bottleneck: at about 13 times the attacks
-  of our usual mix it misses its target, at about 25 times it breaks down. In our usual mix it uses 4 % of its CPU.
+  times), and 98 % of the searches failed. With 6.5 attacks per second (667 playing) it was within its target (p95
+  190 to 290 ms). So the pvp group does become the bottleneck: it holds at about 4 times the attacks of our usual mix
+  (1.5 per second), misses its target at about 13 times, and breaks down at about 25 times. In our usual mix it uses
+  4 % of its CPU.
 - **The shields did not stop the attacks in time.** What we wrote before the run was too strong: 6,244 attacks began
   in the run, more than the 4,000 players, and only 432 searches found nobody. The limit we saw locally with 300
   players is there, but with 4,000 players the pvp group broke down before it was reached.
@@ -596,24 +611,48 @@ With all 4,000 playing (in the attacks run also with 2,000):
 | Command copies ready during the overload | 0 to 2 of 3 | 0 to 2 of 3 |
 | Command copies ready again after the load ended | after 5.5 minutes | at once (3 of 3 at the first look, 18 s after) |
 
-- **During the overload: right.** The group still had too little CPU and the pushes were as slow, but far fewer
-  failed. The copies still dropped out of the load balancer at times.
+- **During the overload: right by what we wrote, but the two runs are not like for like.** The group still had too
+  little CPU and the pushes were as slow. Fewer failed, but the run with 10,000 also had less load in that part (187
+  pushes per second against 238, and 3,755 of the 4,000 players in), and its requests waited up to the load
+  balancer's 30 seconds instead of failing fast. The copies still dropped out of the load balancer at times.
 - **After the load: right.** No copy hung.
-- One run of each. It supports our explanation of the hang (a copy at 1,000 open connections takes no new one until
-  idle connections time out after 620 seconds); it is not proof. In the attacks run the pvp copies were ready 30
+- One run of each, and we did not record the open connections during these two runs. It is consistent with our
+  explanation of the hang (a copy at 1,000 open connections takes no new one until
+  idle connections time out after 620 seconds); it is not proof. Test 9c repeats the pair with the connections
+  recorded. In the attacks run the pvp copies were ready 30
   seconds after the load with the old limit, so not every overload ends in a hang.
 
 Findings:
 
-- More CPU for the village group buys logins nearly in proportion (1.7 times for twice the copies), until the account
-  allows no more nodes. Our six-node limit came from external IP addresses, not from CPU quota.
+- More CPU for the village group buys more logins (2 copies stay below 8 per second, 4 keep pace with 8 and not with
+  16), until the account allows no more nodes. Our six-node limit came from external IP addresses, not from CPU quota.
 - Which group is the bottleneck depends on what the players do. With our mix it is the village group. With twice the
-  pushes it is the command group; with about 13 to 25 times the attacks it is the pvp group, and the attacks' extra
+  pushes it is the command group; with about 13 to 25 times the attacks it is the pvp group (at 4 times it still holds), and the attacks' extra
   pushes hurt the command group too. The command group has the least room: 4,000 players in our usual mix use 56 %
   of its CPU.
 - The fix for a group that gives up is to let it grow, but on our account it then competes for the same six nodes.
-- A copy that hangs at no CPU after an overload is probably at gunicorn's limit of 1,000 open connections. Raising
-  the limit removed the hang in one run and needs no new image.
+- A copy that hangs at no CPU after an overload may be at gunicorn's limit of 1,000 open connections: we saw one
+  such copy from inside. With the limit raised, no copy hung in one run; the change needs no new image.
+
+## 9c. The hang once more with the connections recorded, and pvp back at 0.5 CPU: written before the runs (2026-12-07)
+
+- Why: test 9b compared one run with one run, the two did not carry the same load, and the open connections were
+  seen only once, after a run. And test 9 left open whether the pvp group missed its target at 0.43 of its 0.75 CPU
+  because its copies are small.
+- New per run: `connections.csv` (`infra/sample_connections.sh`): every 15 seconds, for every game pod, the open
+  files of its server process, the connections to the game's port in the pod, and whether it is ready.
+- Runs, one each, same project, image and load as test 9 (`--login-rates 4,8,12 --step-seconds 300 --settle 10`):
+  1. `p250-village-c1000-m4`, actions every 15 s (`--push-seconds 15 --fight .005 --visit .025`): 1,000 connections.
+  2. `p250-village-c1000-m4-conn`, the same mix: 10,000 connections.
+  3. `village-c1000-m4` (pvp back at 0.5 CPU, everything else as B), attacks at 40 % (`--fight .4`).
+
+| | What we expect | We are wrong if |
+|---|---|---|
+| 1,000 connections | When the command copies go "not ready" with 4,000 playing, their server processes hold about 1,000 connections (950 to 1,050) and more are waiting in the pod; they are ready again only when that number has fallen | Copies go "not ready" for more than a minute while holding fewer than 900 |
+| 10,000 connections | A command copy holds more than 1,000 connections at some time and all copies are ready within one minute after the load ends | Copies stay "not ready" for minutes after the load. If no copy ever holds more than 1,000, the run says nothing about the fix |
+| Like for like | Compared at the same load only: pushes per second and players in are reported next to the failures | - |
+| Pvp at 0.5 CPU | With 19 attacks per second (2,000 playing) the pvp group is within its target (500 ms), and with 4,000 playing it does not break down (fewer than 1 % of its requests fail) | A pvp request misses its target with 2,000 playing, or more than 1 % fail with 4,000 playing |
+| Pvp at 0.5 CPU, command | The command group misses its target with 4,000 playing again (179 pushes per second), as in test 9 | Command is within its target there |
 
 ## Open
 

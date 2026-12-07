@@ -62,3 +62,5 @@ Tests 8 and 9 use three more setups, all built on `p250-village-c1000-m4`:
 | `p250-village-c1000-m4-conn` | every server process may hold 10,000 open connections instead of 1,000 (test 9b) |
 
 The two `-n` setups are for measuring only: copies that are always there are against our rule.
+
+`village-c1000-m4` is `p250-village-c1000-m4` with the pvp copies back at 500 millicores (test 9c).
