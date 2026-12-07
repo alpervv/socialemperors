@@ -8,7 +8,7 @@ Branch: `infra-ibrahim`. It is `infra` plus the work of 3 to 5 December. Not mer
 **Since then (7 December).** This file is the state of 5 December; `loadtest/TESTLOG.md` is up to date. Tests 6 and 7
 and the monitoring review are done (in `infra` and here). Tests 8, 9, 9b and 9c (simply more CPU, other mixes of what
 players do, the hang at 1,000 connections) are in this branch only. Report and slides are written; they are not in
-the repo. Of the open list below, items 2, 3 and 4 are done.
+the repo. Of the open list below, items 2 and 3 are done, and item 4 except for "more visits".
 
 ## Rules
 

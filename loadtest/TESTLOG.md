@@ -601,7 +601,8 @@ With all 4,000 playing (in the attacks run also with fewer):
   nobody. *Corrected after test 9c:* we first wrote here that the pvp group broke down before the shields mattered.
   It is the other way round. 5,989 attacks had begun when the breakdown started, the first searches that found
   nobody are in that same part of the run, and with twice the pvp CPU (test 9c) the breakdown came at the same
-  point. A search that finds nobody is the expensive request: it tries up to 2,200 players before it gives up.
+  point. After that run every player who can be attacked had a shield (read from Redis). A search that finds nobody
+  is the expensive request: it tries up to 2,200 players before it gives up.
 - **Attacks, other groups: wrong for command.** Each attack adds two pushes, so the command group got 179 pushes per
   second instead of 138 and missed its target with 4,000 playing (p95 4,200 ms, no errors). The village group met its
   targets in the playing parts.
@@ -709,9 +710,9 @@ In the part with all 4,000 playing (124 seconds):
 - **Like for like:** same players in (3,794 and 3,869), same mix. The group has too little CPU in both runs and misses
   its target in both. What the limit changes is how it fails: with 1,000 the group drops out altogether and answers a
   quarter of the pushes; with 10,000 it answers them slowly (p50 14 s) and 9 % time out.
-- So the hang of the first try, of test 7 and of test 9 is explained for the command group: the limit of 1,000
-  connections together with an overload. Two runs against two now (tests 9 and 9b, and this pair), the second pair
-  with the connections recorded.
+- So the hang of the command group in test 9 is explained: the limit of 1,000 connections together with an
+  overload. Two runs against two now (tests 9 and 9b, and this pair), the second pair with the connections recorded.
+  The hangs of the first try and of test 7 look the same from outside, but we have no connection counts for them.
 
 ### Pvp back at 0.5 CPU (attacks at 40 %)
 
@@ -719,7 +720,7 @@ In the part with all 4,000 playing (124 seconds):
 |---|--:|--:|
 | 19 attacks per s (2,000 playing): pvp p95, search / begin / end | 1,000 / 720 / 760 ms | 220 / 110 / 160 ms |
 | CPU of the pvp group there | 0.44 of 0.75 | 0.53 to 0.59 of 1.0 (2 copies) |
-| Attacks begun before the breakdown | 5,989 | 6,054 |
+| Attacks begun before the breakdown (same schedule in both runs) | 5,989 | 6,054 |
 | CPU of the pvp group one minute into the next part | 0.75 of 0.75 | 1.49 of 1.5 |
 | Searches that failed with 4,000 playing | 98 % | 100 % |
 | Command p95 with 4,000 playing | 4,200 ms | 4,200 ms |
@@ -727,15 +728,20 @@ In the part with all 4,000 playing (124 seconds):
 - **19 attacks per second: right.** With copies of 0.5 CPU the pvp group is within its target at about 13 times the
   attacks of our usual mix. So the miss in test 9 came from the small copies, as with the village copies of 0.5 CPU.
 - **4,000 playing: wrong, and it shows what the breakdown is.** We expected twice the CPU to hold. It broke down at
-  the same point as before: after about 6,000 attacks, when the searches began to find nobody. Within one minute the
-  group went from 0.55 CPU to all of its 1.5, while the players only went from 2,000 to about 2,700. So it is not the
-  rate. When nearly every player has a shield, a search tries up to 2,200 players before it gives up
-  (`max_attempts` in `server_config.json`), and that is far more expensive than a search that finds somebody.
+  the start of that part again. Within one minute the group went from 0.55 CPU to all of its 1.5, while the players
+  only went from 2,000 to about 2,700: not the rate alone. The first searches that found nobody are in that part.
+- **Read from Redis after the run** (the players are seeded again only at the next run): 4,000 players in the pool,
+  3,880 of them with a shield. The 120 without are all below level 8, and those cannot be attacked. So every player
+  who can be attacked had a shield: the players had run out of opponents. A search then tries up to 2,200 players
+  before it gives up (`max_attempts` in `server_config.json`), far more than a search that finds somebody.
+- **Why about 6,000 attacks for 3,880 players:** the game puts the shield on when the attack ends (`pvp_end`), not
+  when it begins. Until then other players can find the same opponent.
+- The pvp copies were also at 1,000 connections and "not ready" from 04:57 on, so the 100 % is the expensive search
+  together with the dropout described above.
 - **What this means for the question "how many attacks until pvp is the bottleneck":** up to about 13 times our share
   the answer is CPU per copy (0.25 is too little, 0.5 is enough). Above that our test cannot say: 4,000 players run
-  out of opponents after about 6,000 attacks, whatever the pvp group has. We did not find out why it is 6,000 and
-  not 4,000. A game with many shielded players would meet the same expensive search; it is a property of the game
-  code, which we do not change.
+  out of opponents after about 6,000 attacks, whatever the pvp group has. A game with many shielded players would
+  meet the same expensive search; it is a property of the game code, which we do not change.
 - **Command: right.** It missed its target with 4,000 playing again (182 pushes per second, p95 4,200 ms, no errors).
   With 2,000 playing it also missed (p95 5,800 ms) while its third copy waited for a node.
 
@@ -744,7 +750,8 @@ Findings:
 - A group that is overloaded and whose copies are at gunicorn's 1,000 connections stops answering altogether, also
   for minutes after the load. With `--worker-connections 10000` it stays slow but answers and recovers in half a
   minute. The change is one environment variable, no new image and no change to the game code.
-- Our copies are at 1,000 connections in every ordinary run. That alone did no harm that we can see.
+- Our copies were at 1,000 connections in all three runs in which we recorded it, from the first minutes on. That
+  alone did no harm that we can see.
 - The pvp group needs 0.5 CPU per copy when players attack about 13 times as often as in our mix. With our mix 0.25
   is enough (4 % used).
 - The most expensive pvp request is a search that finds nobody. It, and not the number of attacks, broke the pvp
@@ -768,8 +775,9 @@ Findings:
   connections together with an overload. For the config copy of test 7 we have no connection counts. Make
   `--worker-connections 10000` the default (`base`)? It is not the default yet: every result but the two `-conn`
   runs is with 1,000.
-- Why copies at the connection limit still answer when the load is moderate, and why about 6,000 attacks happen
-  before 4,000 players run out of opponents.
+- Why copies at the connection limit still answer when the load is moderate.
+- Tests 4 ("does not come back" after logins at once) and 8 ("serves less past its limit") ran with 1,000
+  connections. They may be this same dropout; not tested with 10,000.
 - The pvp group at 0.25 CPU misses its target at 0.43 of its 0.75 CPU (test 9): small copies are paused midway, as
   the village copies of 0.5 CPU were. With 0.5 CPU it is within its target there (test 9c). B keeps 0.25, which is
   enough for our mix.
