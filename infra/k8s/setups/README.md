@@ -59,6 +59,6 @@ Tests 8 and 9 use three more setups, all built on `p250-village-c1000-m4`:
 | `p250-village-c1000-n8` | the same with 8 copies; needs more than six nodes, which our account does not allow |
 | `p250-village-c1000-n2` | the same with 2 copies |
 | `p250-village-c1000-m4-cm6` | the command group may grow to 6 copies instead of 3 |
+| `p250-village-c1000-m4-conn` | every server process may hold 10,000 open connections instead of 1,000 (test 9b) |
 
 The two `-n` setups are for measuring only: copies that are always there are against our rule.
-| `p250-village-c1000-m4-conn` | every server process may hold 10,000 open connections instead of 1,000 (test 9b) |

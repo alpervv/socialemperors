@@ -525,6 +525,96 @@ stays the same, one step lower: do 4 copies serve twice the logins of 2?
 | During the overload | The command group still misses its target with 4,000 playing (it still has too little CPU), but its copies keep passing their health checks more of the time, and fewer requests fail than 72 % | As many requests fail as before, and the copies are "not ready" as long as before |
 | After the load ends | All command copies are ready within one minute | They stay "not ready" for minutes again |
 
+## 8, 9 and 9b. Results (2026-12-06 and 2026-12-07)
+
+- Data, test 8: `results/20261206-195457-p250-village-c1000-n4`, `…-222441-p250-village-c1000-n2`. Test 9:
+  `…-204922-p250-village-c1000-m4` (control), `…-225817-p250-village-c1000-m4` (attacks),
+  `…-213900-p250-village-c1000-m4` (actions every 15 s), `…-233438-p250-village-c1000-m4-cm6` (the same with up to 6
+  command copies). Test 9b: `results/20261207-001559-p250-village-c1000-m4-conn`.
+- All seven runs: "the commands were refused" 0, no CPU warning of Locust. One run each, so every result below is one
+  run. From the second series on, `after-the-run/ready.txt` records the ready copies after the load.
+- Two runs did not happen at first: the run with 8 copies (no more than six nodes, see test 8) and the first try of
+  the attacks run (the load balancer answered 503 at the first request, Locust stopped; it ran on the second try).
+- Not checked in these runs: the CPU of Redis (our expectation in test 8). `usage.csv` does not record it.
+
+### Test 8: simply more CPU for the village group
+
+| Village copies (1 CPU each, fixed) | Served at 8 per s asked | at 16 | at 24 | Failed requests at 16 / at 24 |
+|---|--:|--:|--:|--:|
+| 2 | 6.2 | 2.2 | 0.5 | 67 % / 80 % |
+| 4 | 8.0 | 10.3 | 6.4 | 0 / 15 % |
+
+- **4 copies: right.** They kept pace at 8 per second and not at 16 (10.3 served, own village 16 s).
+- **2 copies: right.** Their best was 6.2 logins per second (we said 4.5 to 6, wrong above 7). So twice the copies
+  served 1.7 times the logins at the best step. More CPU for the village group buys logins nearly in proportion.
+- **Past its limit a group does not just stay at its limit, it serves less.** With 16 asked, 2 copies served 2.2; with
+  24 asked, 4 copies served 6.4 and 2 copies 0.5. The copies failed their health checks (0 of 4 and 0 of 2 ready at
+  times) and the players' retries added load, as in test 4.
+- **The next limit: not shown.** We expected the config group to give up at 24 per second. It did not (p95 650 ms, no
+  errors), but the village group had already broken down there, so only 20 logins per second reached it. At 8 per
+  second the config group missed its target once (1,600 ms) while its second copy was starting.
+- **What stops "just add CPU" on our account:** 8 copies need more than six nodes, and the cluster could not add
+  them. The project may use 8 external IP addresses in the region; six nodes, the Redis VM and the Locust VM use them
+  all. Bigger nodes or nodes without external addresses would be the way around it; we did not try.
+
+### Test 9: other players
+
+With all 4,000 playing (in the attacks run also with 2,000):
+
+| Run | Pushes per s | Attacks or searches per s | Command p95 | PvP p95 | Failed |
+|---|--:|--:|--:|--:|--:|
+| Control | 138 | 1.5 | 89 ms | 25 ms | 0 |
+| Attacks at 40 %, 2,000 playing | 123 | 19 | 62 ms | 720 to 1,000 ms | 0 |
+| Attacks at 40 %, 4,000 playing | 179 | 37 | 4,200 ms | 30 s | 16 % (98 % of the searches) |
+| Actions every 15 s | 238 | 1.2 | 30 s | 25 ms | 72 % |
+| Actions every 15 s, command up to 6 copies | 266 | 1.2 | 4,100 ms | 41 ms | 0 |
+
+- **Attacks, pvp group: wrong.** We expected it to hold. With 19 attacks per second (2,000 playing) its three copies
+  of 0.25 CPU used 0.43 of their 0.75 CPU and already missed the target (p95 720 to 1,000 ms against 500). With 37
+  searches per second (4,000 playing) they were at 0.73 of 0.75 CPU, failed their health checks (0 of 3 ready at
+  times), and 98 % of the searches failed. So the pvp group does become the bottleneck: at about 13 times the attacks
+  of our usual mix it misses its target, at about 25 times it breaks down. In our usual mix it uses 4 % of its CPU.
+- **The shields did not stop the attacks in time.** What we wrote before the run was too strong: 6,244 attacks began
+  in the run, more than the 4,000 players, and only 432 searches found nobody. The limit we saw locally with 300
+  players is there, but with 4,000 players the pvp group broke down before it was reached.
+- **Attacks, other groups: wrong for command.** Each attack adds two pushes, so the command group got 179 pushes per
+  second instead of 138 and missed its target with 4,000 playing (p95 4,200 ms, no errors). The village group met its
+  targets in the playing parts.
+- **Actions every 15 s: right.** With 4,000 playing the command group was at its 1.5 CPU, its copies failed their
+  health checks (0 to 2 of 3 ready), and 72 % of the pushes failed. With 2,000 playing (135 pushes per second, the
+  same as 4,000 players in the usual mix) it was fine: p95 53 ms.
+- **Up to 6 command copies: half right.** No request failed any more, but the pushes were still slow (p95 4,100 ms).
+  Only 4 of the 6 copies could start: the fifth and sixth found no room on six nodes, and a seventh node is not
+  possible (see test 8). Four copies used 1.84 of their 2.0 CPU.
+
+### Test 9b: the connection limit
+
+| | 1,000 connections (test 9) | 10,000 connections |
+|---|--:|--:|
+| Requests that failed with 4,000 playing | 72 % | 2.6 % |
+| Command p95 with 4,000 playing | 30 s | 29 s |
+| Command copies ready during the overload | 0 to 2 of 3 | 0 to 2 of 3 |
+| Command copies ready again after the load ended | after 5.5 minutes | at once (3 of 3 at the first look, 18 s after) |
+
+- **During the overload: right.** The group still had too little CPU and the pushes were as slow, but far fewer
+  failed. The copies still dropped out of the load balancer at times.
+- **After the load: right.** No copy hung.
+- One run of each. It supports our explanation of the hang (a copy at 1,000 open connections takes no new one until
+  idle connections time out after 620 seconds); it is not proof. In the attacks run the pvp copies were ready 30
+  seconds after the load with the old limit, so not every overload ends in a hang.
+
+Findings:
+
+- More CPU for the village group buys logins nearly in proportion (1.7 times for twice the copies), until the account
+  allows no more nodes. Our six-node limit came from external IP addresses, not from CPU quota.
+- Which group is the bottleneck depends on what the players do. With our mix it is the village group. With twice the
+  pushes it is the command group; with about 13 to 25 times the attacks it is the pvp group, and the attacks' extra
+  pushes hurt the command group too. The command group has the least room: 4,000 players in our usual mix use 56 %
+  of its CPU.
+- The fix for a group that gives up is to let it grow, but on our account it then competes for the same six nodes.
+- A copy that hangs at no CPU after an overload is probably at gunicorn's limit of 1,000 open connections. Raising
+  the limit removed the hang in one run and needs no new image.
+
 ## Open
 
 - Run the two missing runs (second run of setups 1 and 2).
@@ -539,6 +629,9 @@ stays the same, one step lower: do 4 copies serve twice the logins of 2?
   failed requests (test 7). Not tested on its own.
 - Check the T2D price on the bill for 6 December (the list price is used so far).
 - Why the only config copy in T's run 1 (test 7) stopped answering for about four minutes at almost no CPU, with the
-  gunicorn change in place (monitoring review).
+  gunicorn change in place (monitoring review). Test 9b gives a likely cause: 1,000 open connections. Make
+  `--worker-connections 10000` the default (`base`)? Repeat the test with more than one run.
+- The pvp group at 0.25 CPU misses its target at 0.43 of its 0.75 CPU (test 9): small copies are paused midway, as
+  the village copies of 0.5 CPU were. Not tested with 0.5 CPU.
 - A copy that hangs leaves the load balancer but is not restarted: the liveness probe checks only the TCP port. A
   liveness check on `/healthz`, with more patience than the readiness check, could restart it.

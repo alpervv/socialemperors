@@ -1,0 +1,21 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,04000 ramp|play page,CatchResponseError('the page is not complete'),1,2026-12-06T20:04:39Z,2026-12-06T20:04:39Z
+POST,04000 ramp|own village,"CatchResponseError('unexpected answer, JSONDecodeError')",3,2026-12-06T20:04:42Z,2026-12-06T20:07:04Z
+POST,04000 ramp|visit,CatchResponseError('HTTP 503'),33,2026-12-06T20:03:50Z,2026-12-06T20:04:28Z
+POST,04000 hold|opponent village,CatchResponseError('HTTP 504'),20,2026-12-06T20:05:14Z,2026-12-06T20:07:00Z
+GET,04000 ramp|login page,CatchResponseError('the page is not complete'),3,2026-12-06T20:05:02Z,2026-12-06T20:07:02Z
+GET,04000 ramp|ranking page,CatchResponseError('HTTP 504'),6,2026-12-06T20:04:29Z,2026-12-06T20:05:09Z
+POST,04000 ramp|login,CatchResponseError('HTTP 504'),457,2026-12-06T20:04:27Z,2026-12-06T20:07:01Z
+POST,04000 ramp|visit,CatchResponseError('HTTP 504'),38,2026-12-06T20:04:27Z,2026-12-06T20:05:11Z
+POST,04000 ramp|login,CatchResponseError('HTTP 503'),151,2026-12-06T20:03:48Z,2026-12-06T20:04:28Z
+POST,04000 ramp|own village,CatchResponseError('HTTP 503'),67,2026-12-06T20:03:49Z,2026-12-06T20:04:28Z
+GET,04000 ramp|ranking page,CatchResponseError('HTTP 503'),1,2026-12-06T20:03:58Z,2026-12-06T20:03:58Z
+GET,04000 ramp|login page,CatchResponseError('HTTP 504'),2017,2026-12-06T20:04:27Z,2026-12-06T20:07:03Z
+GET,04000 hold|ranking page,CatchResponseError('HTTP 504'),4,2026-12-06T20:05:12Z,2026-12-06T20:05:48Z
+GET,04000 ramp|play page,CatchResponseError('HTTP 503'),87,2026-12-06T20:03:49Z,2026-12-06T20:04:27Z
+GET,04000 ramp|play page,CatchResponseError('HTTP 504'),527,2026-12-06T20:04:27Z,2026-12-06T20:07:04Z
+POST,04000 ramp|own village,CatchResponseError('HTTP 504'),298,2026-12-06T20:04:27Z,2026-12-06T20:07:04Z
+POST,04000 ramp|opponent village,CatchResponseError('HTTP 504'),8,2026-12-06T20:04:28Z,2026-12-06T20:05:09Z
+GET,04000 ramp|login page,CatchResponseError('HTTP 503'),340,2026-12-06T20:03:49Z,2026-12-06T20:04:28Z
+POST,04000 ramp|opponent village,CatchResponseError('HTTP 503'),8,2026-12-06T20:03:53Z,2026-12-06T20:04:26Z
+POST,04000 hold|visit,CatchResponseError('HTTP 504'),84,2026-12-06T20:05:12Z,2026-12-06T20:07:02Z
