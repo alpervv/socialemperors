@@ -5,6 +5,11 @@ The handoff of 2 December is in the history of this file (`git log -p project/HA
 
 Branch: `infra-ibrahim`. It is `infra` plus the work of 3 to 5 December. Not merged into `infra` yet.
 
+**Since then (7 December).** This file is the state of 5 December; `loadtest/TESTLOG.md` is up to date. Tests 6 and 7
+and the monitoring review are done (in `infra` and here). Tests 8, 9, 9b and 9c (simply more CPU, other mixes of what
+players do, the hang at 1,000 connections) are in this branch only. Report and slides are written; they are not in
+the repo. Of the open list below, items 2, 3 and 4 are done.
+
 ## Rules
 
 - The game must not be on the public internet. The instructor allowed it under a hard-to-guess address. That address

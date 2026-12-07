@@ -1,0 +1,19 @@
+NAME                                  STATUS   ROLES    AGE     VERSION               INTERNAL-IP   EXTERNAL-IP      OS-IMAGE                             KERNEL-VERSION      CONTAINER-RUNTIME
+node/gke-cmpe48a-game-947d7117-4zdg   Ready    <none>   13m     v1.36.4-gke.2377003   10.10.0.220   35.240.90.186    Container-Optimized OS from Google   6.12.110+ (amd64)   containerd://2.2.7
+node/gke-cmpe48a-game-947d7117-7fnz   Ready    <none>   8m42s   v1.36.4-gke.2377003   10.10.0.222   35.195.58.220    Container-Optimized OS from Google   6.12.110+ (amd64)   containerd://2.2.7
+node/gke-cmpe48a-game-947d7117-lm2l   Ready    <none>   17m     v1.36.4-gke.2377003   10.10.0.219   34.76.225.110    Container-Optimized OS from Google   6.12.110+ (amd64)   containerd://2.2.7
+node/gke-cmpe48a-game-947d7117-qqdv   Ready    <none>   3h28m   v1.36.4-gke.2377003   10.10.0.217   34.140.143.100   Container-Optimized OS from Google   6.12.110+ (amd64)   containerd://2.2.7
+node/gke-cmpe48a-game-947d7117-rb8v   Ready    <none>   3h35m   v1.36.4-gke.2377003   10.10.0.215   34.156.244.32    Container-Optimized OS from Google   6.12.110+ (amd64)   containerd://2.2.7
+node/gke-cmpe48a-game-947d7117-wxmd   Ready    <none>   10m     v1.36.4-gke.2377003   10.10.0.221   34.14.76.184     Container-Optimized OS from Google   6.12.110+ (amd64)   containerd://2.2.7
+
+NAME                           READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                                                                                                               SELECTOR
+deployment.apps/game-command   0/3     3            0           18m   game         europe-west1-docker.pkg.dev/cmpe48a-se-962b12/cmpe48a/game@sha256:b97ac30854ca9327fed2b2b6d6c4801d8637abddc6c8858b280f8e5933ffd6a9   app=game,group=command
+deployment.apps/game-config    3/3     3            3           18m   game         europe-west1-docker.pkg.dev/cmpe48a-se-962b12/cmpe48a/game@sha256:b97ac30854ca9327fed2b2b6d6c4801d8637abddc6c8858b280f8e5933ffd6a9   app=game,group=config
+deployment.apps/game-pvp       1/1     1            1           18m   game         europe-west1-docker.pkg.dev/cmpe48a-se-962b12/cmpe48a/game@sha256:b97ac30854ca9327fed2b2b6d6c4801d8637abddc6c8858b280f8e5933ffd6a9   app=game,group=pvp
+deployment.apps/game-village   3/4     4            3           18m   game         europe-west1-docker.pkg.dev/cmpe48a-se-962b12/cmpe48a/game@sha256:b97ac30854ca9327fed2b2b6d6c4801d8637abddc6c8858b280f8e5933ffd6a9   app=game,group=village
+
+NAME                                               REFERENCE                 TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/game-command   Deployment/game-command   cpu: 16%/60%   1         3         3          18m
+horizontalpodautoscaler.autoscaling/game-config    Deployment/game-config    cpu: 2%/60%    1         3         3          18m
+horizontalpodautoscaler.autoscaling/game-pvp       Deployment/game-pvp       cpu: 15%/60%   1         3         1          18m
+horizontalpodautoscaler.autoscaling/game-village   Deployment/game-village   cpu: 4%/60%    1         4         4          18m
