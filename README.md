@@ -2,7 +2,7 @@
 
 This fork is our term project for CMPE 48A (Cloud Computing) at Boğaziçi University, Fall 2026.
 
-Team: Alper Vural, İbrahim Fırat Yoğurtçi
+Team: Alper Vural, İbrahim Fırat Yoğurtçu
 
 We moved the Social Empires server to Google Cloud and load-tested it with Locust to find where it slows down: game servers on Kubernetes (GKE), the player database (Redis) on a Compute Engine VM, game files in Cloud Storage, two Cloud Run functions, and a global Application Load Balancer in front.
 
