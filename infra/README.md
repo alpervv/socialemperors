@@ -3,15 +3,17 @@
 | | |
 |---|---|
 | `terraform/` | the network, the cluster, the Redis VM, the Locust VM, the buckets, the functions, the load balancer, the dashboard |
-| `k8s/` | the four server groups. `template` is one group, `base` is all four, `setups` has the six test setups |
+| `k8s/` | the four server groups. `template` is one group, `base` is all four, `setups` has every setup we tested ([list](k8s/setups/README.md)) |
 | `functions/` | the code of the two functions |
 | `deploy.sh` | builds the image and puts the game on the cluster |
 | `upload_assets.sh` | copies the game files to the static bucket |
 | `loadtest.sh` | runs one load test |
+| `sample_usage.sh` | during a run, writes each pod's CPU, the nodes and the copies of each group every 15 seconds |
 | `seed_players.sh` | puts the load test's players into the database |
 
-Everything from `terraform apply` on costs money: about $0.27 an hour with two nodes, Redis and the load balancer, and
-$0.52 with four nodes and the Locust VM.
+Everything from `terraform apply` on costs money. By the prices on our bill, the system at rest costs about $0.36 an
+hour (two nodes, the Redis VM, the cluster fee and the load balancer rule) and $0.43 with a third node. A load test
+adds nodes and the Locust VM: about $0.40 to $0.45 for 30 minutes under load.
 
 ## What you need
 
@@ -23,7 +25,9 @@ gcloud auth login
 gcloud auth application-default login
 ```
 
-The project needs a quota of 12 vCPUs (`CPUS_ALL_REGIONS`): four nodes, Redis and Locust.
+With the default `node_max = 4`, the project needs a quota of 12 vCPUs (`CPUS_ALL_REGIONS`): four nodes, Redis and
+Locust. Most of our tests used `node_max = 6` (set it in `terraform.tfvars`), which needs 16 vCPUs and 8 external IP
+addresses in the region. 8 was our project's limit, so more than six nodes were not possible (test 8 in the test log).
 
 ## Setting it up
 
@@ -105,12 +109,17 @@ infra/loadtest.sh c500-w1-m1
 ```
 
 One run takes about 40 minutes, 30 of them under load. The results land in `loadtest/results`, and the first file to
-read is `summary.md`. [The six setups](k8s/setups/README.md) differ in CPU per copy, workers per copy and the most
-copies. Each run starts with new pods, the same 4,000 players in the database and two nodes.
+read is `summary.md`. [The setups](k8s/setups/README.md) differ in CPU per copy, workers per copy and the most
+copies. Each run starts with new pods and the same 4,000 players in the database. It brings the cluster down to two
+nodes first, but GKE's own pods can make a third one necessary, so the number of nodes at the start varied.
 
 A run has five steps of six minutes. In each step, new players log in for about 200 seconds (1, 2, 4, 5 and 8 per
 second), and afterwards everyone plays: 200, 600, 1,400, 2,400 and 4,000 players. The summary judges the two parts of a
 step separately, because logging in is far more work for the servers than playing.
+
+That is the default load. Later tests set theirs with options after the setup name, for example
+`VILLAGES=varied infra/loadtest.sh p250-village-c1000-m4 --login-rates 2,4,6,8,10,12 --step-seconds 300 --settle 10`.
+The test log gives the setup and options of every test.
 
 Afterwards run `infra/deploy.sh` with the last digest (it is in the run's `run.txt`) to have the normal setup back, and
 set `locust_enabled = false`.

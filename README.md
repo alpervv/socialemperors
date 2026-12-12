@@ -10,14 +10,21 @@ This branch, `infra`, is the default branch of the fork and has all of our work.
 
 | Where | What |
 |---|---|
+| [`report`](report) | the final report (PDF) and the slides |
 | [`infra/README.md`](infra/README.md) | how to set everything up from scratch, step by step, and how to run a load test |
 | [`infra`](infra) | Terraform, Kubernetes manifests and test setups, function code, scripts |
+| [`infra/k8s/setups`](infra/k8s/setups) | every setup we tested and what it changes |
 | [`loadtest/locustfile.py`](loadtest/locustfile.py) | the Locust test |
 | [`loadtest/TESTLOG.md`](loadtest/TESTLOG.md) | every load test behind the load balancer, in the order we ran them: question, setup, result, decision |
 | [`loadtest/results`](loadtest/results) | the raw data of every run |
 | [`loadtest/score.py`](loadtest/score.py) | scores a run by the rules written down in the test log |
 | [`loadtest/experiments`](loadtest/experiments) | stage 1, one copy at a time: plan, results, scripts and raw data |
+| [`loadtest/monitoring`](loadtest/monitoring) | what Cloud Monitoring, Managed Prometheus and Cloud Logging showed for every part during the runs on our project: scripts, data, per-step table |
 | [`project/screenshots`](project/screenshots) | screenshots of the monitoring dashboard during the runs |
+
+### Which setup to use
+
+[`infra/k8s/base`](infra/k8s/base) is the first setup we built: every group 0.5 CPU per copy and at most 3 copies. Our tests support `p250-village-c1000-m4` (setup B of test 6: village 1 CPU per copy and at most 4 copies, command 0.5 CPU, pvp 0.25 CPU) as the better one. To deploy it: `SETUP=setups/p250-village-c1000-m4 infra/deploy.sh`. Tests 9b and 9c found that a copy can hang after an overload while gunicorn allows 1,000 connections per process; `p250-village-c1000-m4-conn` raises that to 10,000. It is not the default yet.
 
 ### What is different from the original
 
@@ -51,68 +58,14 @@ Then open `http://localhost:8080`. Without Docker, `pip install -r requirements.
 
 Saves made with the original server can be copied into Redis with `python tools/import_saves.py saves`.
 
-The original project README continues below.
+### The original project
 
----
-
-![Social Empires](templates/img/logo.png "Social Empires logo")
-
-The Social Empires preservation project by the Social Emperors team.
-This project is dedicated to preserving this Flash game so that it's not lost to time.
-
-[![Downloads](https://img.shields.io/github/downloads/AcidCaos/socialemperors/total?label=downloads%40all)](../../releases/latest)
-[![Discord](https://img.shields.io/discord/984545703558783016?logo=discord&label=Discord&color=blue)](https://discord.gg/zW5gSbQJBw)
-
----
-
-## Latest Release
-
-| Version | Release date | Source | Download |
-| --- | --- | --- | --- |
-| **alpha 0.04a** | September 26, 2025 | :label: [tag](../../releases/tag/0.04a) | :package: [Bundle](../../releases/download/0.04a/social-emperors_0.04a.zip) |
-
-:information_source: For older versions check [this](RELEASES.md).
-
-## Reporting Bugs and Contacting
-
-:speech_balloon: Check our [Discord group](https://discord.gg/zW5gSbQJBw)
-
-:paw_prints: The project [Contributors](../../contributors)
-
-## How to Install on Windows
-
-- Download a flash-compatible browser. :flashlight: **Recommended:** [FlashBrowser](https://github.com/radubirsan/FlashBrowser/releases/latest). Alternatives can be found [here](FLASH.md).
-- Download the latest Bundle version from the [Latest Release](#latest-release) section.
-- Extract the downloaded zip file to a suitable location.
-
-## How to Play
-
-- Run the *social-emperors* executable.
-- Open your flash browser and navigate to `http://127.0.0.1:5050/`.
-
-:information_source: To play on GNU/Linux check [this page](LINUX.md).
-
-## Tools
-
-:penguin: [Social Empires on GNU/Linux](LINUX.md)
-
-:flashlight: [Flash Continuation](FLASH.md) documentation
-
-## On archives and accessibility to digital heritage
-
-- [Exemption to PCCPSACT](https://www.federalregister.gov/documents/2018/10/26/2018-23241/exemption-to-prohibition-on-circumvention-of-copyright-protection-systems-for-access-control), exemptions to the provision of the Digital Millennium Copyright Act (“DMCA”). 
-- [EFGAMP](https://efgamp.eu/), the European Federation of Video Game Archives, Museums and Preservation projects.
-- [UNESCO PERSIST Programme](https://unescopersist.org/), helps ensure that digital information can continue to be accessed in the future.
-- [The Internet Archive](https://archive.org/), a digital library of Internet sites and other cultural artifacts in digital form.
-- [BlueMaxima's Flashpoint](https://bluemaxima.org/flashpoint/), the webgame preservation project.
-- [Adobe Flash Player Archive](https://archive.org/download/flashplayerarchive/), the Adobe Inc. archive.org Flash Player Archive.
-
----
-
-## License [![GPL v3](https://img.shields.io/badge/GPL%20v3-blue)](http://www.gnu.org/licenses/gpl-3.0)
+The game server comes from the Social Empires preservation project by the Social Emperors team ([AcidCaos/socialemperors](https://github.com/AcidCaos/socialemperors)), which keeps this Flash game playable. Its desktop bundle, release notes and guides for Flash players are in that repository; this fork keeps what the cloud version needs.
 
 ```
 Social Empires preservation project.
 Copyright (C) 2022  The Social Emperors team
 See the GNU General Public License <https://www.gnu.org/licenses/>.
 ```
+
+License: GPL v3, see [LICENSE](LICENSE).

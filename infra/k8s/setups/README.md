@@ -1,7 +1,8 @@
-# The six test setups
+# The test setups
 
 The name says CPU per copy (millicores), gunicorn workers per copy, and the most copies of each group. `c500-w1-m3` is
-the same as `../base`, which is what normally runs.
+the same as `../base`, which is what normally runs. The table has the first six setups; the ones made for later tests
+follow further below.
 
 | | 1 copy at most | 3 copies at most |
 |---|---|---|
