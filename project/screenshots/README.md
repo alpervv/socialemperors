@@ -2,14 +2,12 @@
 
 One load test per set, three pictures each (top, middle and bottom of the dashboard). Taken on 5 December 2026.
 The times in the pictures are UTC+3; the times in the file names and in `loadtest/TESTLOG.md` are UTC.
-The number at the start of a name is the test in `loadtest/TESTLOG.md`; `0` is the first try on GKE (before stage 1)
-and `S` is all of stage 1 (`loadtest/experiments`). Tests 2 to 5 come from one project (dark theme); the first try,
-stage 1 and test 6 from the other (light theme, without the Google Cloud bar).
+The number at the start of a name is the test in `loadtest/TESTLOG.md`; `0` is the first try on GKE. Tests 2 to 5 come
+from one project (dark theme); the first try and test 6 from the other (light theme, without the Google Cloud bar).
 
 | Files | Test | Data |
 |---|---|---|
 | `0-first-gke-run_…` | first try on GKE, village 0.5 CPU x 3: village p95 30 s and server errors | `loadtest/results/20261201-092504-c500-w1-m3` |
-| `S-stage1-one-copy_…` | stage 1, one copy at a time without the load balancer, 1 Dec 14:40 to 2 Dec 00:25 UTC: the load balancer charts are empty | `loadtest/experiments/results` |
 | `2-village-05cpu-x3_…` | village 0.5 CPU x 3: the system gives up | `loadtest/results/20261204-012714-village-c500-m3` |
 | `3-three-copies-from-start_…` | village 1 CPU, three copies from the start: no jumps | `loadtest/results/20261204-071458-village-c1000-n3` |
 | `4-gradual-logins_…` | village 1 CPU x 3, logins rise slowly | `loadtest/results/20261204-081302-village-c1000-m3` |

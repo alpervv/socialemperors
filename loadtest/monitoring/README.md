@@ -5,8 +5,8 @@ to see every part of the system, not only what Locust saw. Read on 6 December 20
 otherwise.
 
 Runs: the first try (`20261201-092504-c500-w1-m3`), test 6 (`20261205-141525`, `-150601`, `-161612`, `-170300`) and
-test 7 (`20261206-135020`, `-143547`, `-151402`, `-155902`); their Locust results are in `../results/`. Stage 1 is left
-out (it ran without the load balancer and has its own sampler in `../experiments/`). Tests 1 to 5 ran on the other
+test 7 (`20261206-135020`, `-143547`, `-151402`, `-155902`); their Locust results are in `../results/`. The single-copy
+measurements in `../experiments/` are left out (they ran without the load balancer and have their own sampler). Tests 1 to 5 ran on the other
 project, which we cannot read.
 
 ## Files

@@ -18,7 +18,7 @@ This branch, `infra`, is the default branch of the fork and has all of our work.
 | [`loadtest/TESTLOG.md`](loadtest/TESTLOG.md) | every load test behind the load balancer, in the order we ran them: question, setup, result, decision |
 | [`loadtest/results`](loadtest/results) | the raw data of every run |
 | [`loadtest/score.py`](loadtest/score.py) | scores a run by the rules written down in the test log |
-| [`loadtest/experiments`](loadtest/experiments) | stage 1, one copy at a time: plan, results, scripts and raw data |
+| [`loadtest/experiments`](loadtest/experiments) | measurements of one server copy at a time, made before the load tests (the request costs in section 2.1 of the report): plan, results, scripts and raw data |
 | [`loadtest/monitoring`](loadtest/monitoring) | what Cloud Monitoring, Managed Prometheus and Cloud Logging showed for every part during the runs on our project: scripts, data, per-step table |
 | [`project/screenshots`](project/screenshots) | screenshots of the monitoring dashboard during the runs |
 
